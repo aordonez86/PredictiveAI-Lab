@@ -1,0 +1,107 @@
+{
+  "policy": {
+    "50": [
+      [
+        110,
+        7
+      ],
+      [
+        100,
+        3
+      ],
+      [
+        90,
+        7
+      ],
+      [
+        70,
+        7
+      ]
+    ],
+    "70": [
+      [
+        120,
+        7
+      ],
+      [
+        100,
+        7
+      ],
+      [
+        90,
+        7
+      ],
+      [
+        80,
+        7
+      ]
+    ],
+    "90": [
+      [
+        120,
+        14
+      ],
+      [
+        130,
+        3
+      ],
+      [
+        120,
+        7
+      ],
+      [
+        110,
+        7
+      ]
+    ]
+  },
+  "metrics": {
+    "fixed": {
+      "seller_mean": 16.7084,
+      "buyer_mean": 9.9784,
+      "agreement_rate": 0.5068,
+      "joint_surplus": 26.6868,
+      "pareto_rate": 0.4538,
+      "mean_rounds": 2.8674
+    },
+    "concession": {
+      "seller_mean": 20.8314,
+      "buyer_mean": 12.913,
+      "agreement_rate": 0.8036,
+      "joint_surplus": 33.7444,
+      "pareto_rate": 0.6546,
+      "mean_rounds": 3.1706
+    },
+    "q_learning": {
+      "seller_mean": 20.3802,
+      "buyer_mean": 13.476,
+      "agreement_rate": 0.7846,
+      "joint_surplus": 33.8562,
+      "pareto_rate": 0.6344,
+      "mean_rounds": 2.8088
+    },
+    "q_learning_minus_fixed": {
+      "seller_difference": 3.6718,
+      "approx_95_ci": [
+        3.3441235978229256,
+        3.999476402177075
+      ]
+    },
+    "q_learning_minus_concession": {
+      "seller_difference": -0.4512,
+      "approx_95_ci": [
+        -0.6906265607563586,
+        -0.2117734392436413
+      ]
+    },
+    "nash_full_information": {
+      "seller_mean": 18.2036,
+      "buyer_mean": 18.6232,
+      "joint_surplus": 36.8268
+    }
+  },
+  "training_episodes": 60000,
+  "test_episodes": 5000,
+  "training_seed": 42,
+  "test_seed": 20261129
+}

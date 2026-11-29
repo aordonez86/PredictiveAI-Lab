@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pactum — Negotiation Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#141816;--ink:#edefe9;--muted:#b6c1b8;--accent:#e3bb7b;--line:#45534a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-monospace,"Courier New",monospace}
+main{max-width:1040px;margin:auto;padding:clamp(18px,5vw,52px)}
+header{border-bottom:1px solid var(--line);padding-bottom:22px}
+header small{color:var(--accent);letter-spacing:.09em}
+h1{font-size:clamp(48px,9vw,86px);letter-spacing:-.08em;line-height:1;margin:12px 0}
+h2{font-size:19px;font-weight:600;margin:0 0 15px}
+p,small{color:var(--muted)}
+section{border-bottom:1px solid var(--line);padding:24px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:block;color:var(--muted)}
+select,input,button{font:inherit;color:var(--ink);background:#1d2520;border:1px solid #66756a;border-radius:3px;min-height:44px;padding:8px}
+label input,label select{width:100%;margin-top:5px}
+button{cursor:pointer}
+button.primary{background:var(--accent);color:#172019;border-color:var(--accent)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.offer strong{display:block;font-size:clamp(23px,5vw,40px);color:var(--accent);line-height:1.25}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:9px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+li{margin-bottom:6px}
+#status{color:var(--accent);min-height:2em}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.offer{grid-template-columns:1fr 1fr}th,td{padding:6px}}
+</style>
+</head>
+<body><main>
+<header><small>LABORATORIO DE NEGOCIACIÓN / SIMULACIÓN</small><h1>Pactum.</h1><p>Cuatro rondas. Un comprador. Un vendedor. El objetivo es alcanzar un acuerdo que te convenga.</p></header>
+<section><h2>01 / Configura tu negociación</h2>
+<div class="grid">
+<label>Valor del pedido para ti (unidades)<input id="value" type="number" min="75" max="155" step="1" value="125"></label>
+<label>Urgencia (costo diario)<select id="urgency"><option value="0">Baja · 0</option><option value="1" selected>Media · 1</option><option value="3">Alta · 3</option></select></label>
+<label>Costo base del vendedor<select id="cost"><option>50</option><option selected>70</option><option>90</option></select></label>
+<label>Estrategia del vendedor<select id="policy"><option value="q_learning">Q-learning entrenado</option><option value="concession">Concesión progresiva</option><option value="fixed">Precio fijo</option></select></label>
+</div>
+<p>El vendedor conoce su costo y la ronda. Tú conoces tu valoración y urgencia. Todos los parámetros son sintéticos.</p><button id="start" class="primary">Iniciar negociación</button>
+</section>
+<section><h2>02 / Mesa de negociación</h2>
+<p id="status" role="status">Configura una partida para empezar.</p>
+<div class="offer"><div><small>Oferta</small><strong id="price">—</strong></div><div><small>Entrega (días)</small><strong id="days">—</strong></div><div><small>Tu utilidad</small><strong id="utility">—</strong></div></div>
+<div class="actions"><button id="accept" class="primary" disabled>Aceptar</button><button id="reject" disabled>Rechazar / siguiente ronda</button><button id="walk" disabled>Retirarme</button></div>
+<ol id="history"></ol><p id="outcome"></p>
+</section>
+<section><h2>03 / Evaluación del agente</h2><p>5.000 escenarios sintéticos reservados para evaluación. Los valores incluyen negociaciones sin acuerdo, con utilidad cero.</p>
+<div class="scroll"><table><thead><tr><th>Estrategia</th><th>Acuerdos</th><th>Util. vendedor</th><th>Util. comprador</th><th>Excedente total</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p id="result"></p>
+</section>
+<section><h2>04 / Modelo de decisión</h2><p>Vendedor: precio − costo base − recargo por entrega. Comprador: valor − precio − urgencia × (días − 3). Sin acuerdo, ambas partes reciben cero.</p><p>La solución de negociación de Nash mostrada al finalizar maximiza el producto de ambas utilidades con información completa sobre el escenario. El agente entrenado no dispone de esa información. La simulación no estima cómo se comportará un cliente real.</p></section>
+</main>
+<script id="model" type="application/json">{"policy":{"50":[[110,7],[100,3],[90,7],[70,7]],"70":[[120,7],[100,7],[90,7],[80,7]],"90":[[120,14],[130,3],[120,7],[110,7]]},"metrics":{"fixed":{"seller_mean":16.7084,"buyer_mean":9.9784,"agreement_rate":0.5068,"joint_surplus":26.6868,"pareto_rate":0.4538,"mean_rounds":2.8674},"concession":{"seller_mean":20.8314,"buyer_mean":12.913,"agreement_rate":0.8036,"joint_surplus":33.7444,"pareto_rate":0.6546,"mean_rounds":3.1706},"q_learning":{"seller_mean":20.3802,"buyer_mean":13.476,"agreement_rate":0.7846,"joint_surplus":33.8562,"pareto_rate":0.6344,"mean_rounds":2.8088},"q_learning_minus_fixed":{"seller_difference":3.6718,"approx_95_ci":[3.3441235978229256,3.999476402177075]},"q_learning_minus_concession":{"seller_difference":-0.4512,"approx_95_ci":[-0.6906265607563586,-0.2117734392436413]},"nash_full_information":{"seller_mean":18.2036,"buyer_mean":18.6232,"joint_surplus":36.8268}},"training_episodes":60000,"test_episodes":5000,"training_seed":42,"test_seed":20261129}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('model').textContent);
+const el=id=>document.getElementById(id);
+const rush={3:18,7:7,14:0};
+const offers=[];
+for(let p=60;p<=140;p+=10)for(const d of [3,7,14])offers.push([p,d]);
+let game=null;
+const seller=(a,g)=>a[0]-g.cost-rush[a[1]];
+const buyer=(a,g)=>g.value-a[0]-g.urgency*(a[1]-3);
+function affordable(g){return offers.filter(a=>seller(a,g)>=0);}
+function choose(g){
+ if(g.policy==='q_learning')return data.policy[String(g.cost)][g.turn];
+ const target=g.policy==='fixed'?110:140-20*g.turn;
+ return affordable(g).reduce((best,a)=>Math.abs(a[0]-target)+Math.abs(a[1]-7)<Math.abs(best[0]-target)+Math.abs(best[1]-7)?a:best);
+}
+function nash(g){
+ const valid=affordable(g).filter(a=>buyer(a,g)>=0);
+ return valid.reduce((best,a)=>{
+  if(!best)return a;
+  const product=x=>seller(x,g)*buyer(x,g), total=x=>seller(x,g)+buyer(x,g);
+  return product(a)>product(best)||(product(a)===product(best)&&total(a)>total(best))?a:best;
+ },null);
+}
+function locked(active){
+ for(const id of ['accept','reject','walk'])el(id).disabled=!active;
+ for(const id of ['value','urgency','cost','policy'])el(id).disabled=active;
+}
+function finish(a,reason){
+ locked(false);el('status').textContent=reason;
+ const ref=nash(game);
+ el('outcome').textContent=(a?'Utilidad final · comprador '+buyer(a,game)+' / vendedor '+seller(a,game):'Sin acuerdo · utilidad 0 para ambas partes.')
+ +' Referencia Nash con información completa: '+(ref?'precio '+ref[0]+', entrega '+ref[1]+' días; utilidades '+buyer(ref,game)+' / '+seller(ref,game)+'.':'no existe acuerdo factible.');
+ game=null;
+}
+function next(){
+ game.offer=choose(game);
+ if(!game.offer){finish(null,'El vendedor se retiró.');return;}
+ const [p,d]=game.offer;
+ el('price').textContent=p;el('days').textContent=d;el('utility').textContent=buyer(game.offer,game);
+ el('status').textContent='RONDA '+(game.turn+1)+' / 4'+(buyer(game.offer,game)<0?' · Esta oferta te genera pérdida.':'');
+ locked(true);
+}
+function log(text){const li=document.createElement('li');li.textContent=text;el('history').append(li);}
+el('start').onclick=()=>{
+ const value=el('value').valueAsNumber;
+ if(!Number.isInteger(value)||value<75||value>155){el('status').textContent='Ingresa un valor entero entre 75 y 155.';return;}
+ game={value,urgency:Number(el('urgency').value),cost:Number(el('cost').value),policy:el('policy').value,turn:0};
+ el('history').replaceChildren();el('outcome').textContent='';next();
+};
+el('accept').onclick=()=>{if(game){log('Ronda '+(game.turn+1)+': aceptaste '+game.offer[0]+' / '+game.offer[1]+' días.');finish(game.offer,'ACUERDO ALCANZADO');}};
+el('reject').onclick=()=>{if(game){log('Ronda '+(game.turn+1)+': rechazaste '+game.offer[0]+' / '+game.offer[1]+' días.');if(++game.turn===4)finish(null,'FIN DE LAS RONDAS');else next();}};
+el('walk').onclick=()=>{if(game)finish(null,'Te retiraste de la negociación.');};
+const fmt=n=>n.toLocaleString('es-CO',{maximumFractionDigits:2,minimumFractionDigits:2});
+for(const [key,label] of [['fixed','Precio fijo'],['concession','Concesión'],['q_learning','Q-learning']]){
+ const m=data.metrics[key],tr=document.createElement('tr');
+ for(const v of [label,fmt(100*m.agreement_rate)+' %',fmt(m.seller_mean),fmt(m.buyer_mean),fmt(m.joint_surplus)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}
+ el('metrics').append(tr);
+}
+const diff=data.metrics.q_learning_minus_concession;
+el('result').textContent='Q-learning frente a concesión: diferencia de utilidad del vendedor '+fmt(diff.seller_difference)+' por negociación (IC 95 % aproximado '+diff.approx_95_ci.map(fmt).join(' a ')+'). El agente prioriza la utilidad del vendedor.';
+</script></body></html>
