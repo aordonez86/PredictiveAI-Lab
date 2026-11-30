@@ -1,0 +1,394 @@
+{
+  "config": {
+    "horizon": 12,
+    "initial_inventory": 40,
+    "budget": 10000000,
+    "unit_extra_cost": 40000,
+    "holding_cost": 2000,
+    "backlog_cost": 15000,
+    "minimum_service": 0.85,
+    "tail_weight": 0.25,
+    "actions": [
+      0,
+      25,
+      50
+    ],
+    "lead_time_days": 1,
+    "recovery_backlog_limit": 10
+  },
+  "synthetic": true,
+  "calibration_seed": 42,
+  "test_seed": 20261130,
+  "calibration_n": 1000,
+  "test_n": 3000,
+  "selected": {
+    "target": 50,
+    "amount": 50
+  },
+  "calibration_pareto": [
+    {
+      "target": 0,
+      "amount": 25,
+      "mean_spent": 4046000,
+      "mean_service": 0.7371541799414232
+    },
+    {
+      "target": 0,
+      "amount": 50,
+      "mean_spent": 4964000,
+      "mean_service": 0.8049733590348411
+    },
+    {
+      "target": 25,
+      "amount": 25,
+      "mean_spent": 4518000,
+      "mean_service": 0.7577041795334094
+    },
+    {
+      "target": 25,
+      "amount": 50,
+      "mean_spent": 5394000,
+      "mean_service": 0.8343218603684361
+    },
+    {
+      "target": 50,
+      "amount": 50,
+      "mean_spent": 6076000,
+      "mean_service": 0.8578137876362305
+    },
+    {
+      "target": 75,
+      "amount": 50,
+      "mean_spent": 6742000,
+      "mean_service": 0.884362264419363
+    },
+    {
+      "target": 100,
+      "amount": 50,
+      "mean_spent": 7380000,
+      "mean_service": 0.8891514228325497
+    }
+  ],
+  "metrics": {
+    "fixed": {
+      "mean_cost": 15152914.333333334,
+      "p90_cost": 37373000,
+      "cvar90_cost": 39548153.333333336,
+      "mean_service": 0.6298068786296833,
+      "mean_spent": 0,
+      "mean_backlog_days": 946.8896666666667,
+      "recovery_censored_rate": 0.5506666666666666
+    },
+    "threshold": {
+      "mean_cost": 12442522.666666666,
+      "p90_cost": 29527000,
+      "cvar90_cost": 31685080,
+      "mean_service": 0.7528167410400671,
+      "mean_spent": 4551666.666666667,
+      "mean_backlog_days": 445.1646666666667,
+      "recovery_censored_rate": 0.3343333333333333
+    },
+    "robust": {
+      "mean_cost": 10700058.666666666,
+      "p90_cost": 20191000,
+      "cvar90_cost": 22113223.333333332,
+      "mean_service": 0.8521341995932304,
+      "mean_spent": 6108666.666666667,
+      "mean_backlog_days": 188.03933333333333,
+      "recovery_censored_rate": 0.31733333333333336
+    }
+  },
+  "sensitivity": {
+    "mild": {
+      "fixed": {
+        "mean_cost": 2234054,
+        "p90_cost": 2946000,
+        "cvar90_cost": 3200160,
+        "mean_service": 0.9997519857410496,
+        "mean_spent": 0,
+        "mean_backlog_days": 0.31,
+        "recovery_censored_rate": 0
+      },
+      "threshold": {
+        "mean_cost": 2555152,
+        "p90_cost": 3266000,
+        "cvar90_cost": 3595240,
+        "mean_service": 0.9999967842147338,
+        "mean_spent": 232000,
+        "mean_backlog_days": 0.004,
+        "recovery_censored_rate": 0
+      },
+      "robust": {
+        "mean_cost": 4247584,
+        "p90_cost": 5456000,
+        "cvar90_cost": 6029480,
+        "mean_service": 1.0,
+        "mean_spent": 1360000,
+        "mean_backlog_days": 0,
+        "recovery_censored_rate": 0
+      }
+    },
+    "moderate": {
+      "fixed": {
+        "mean_cost": 7445562,
+        "p90_cost": 11787000,
+        "cvar90_cost": 13219820,
+        "mean_service": 0.6226387780364204,
+        "mean_spent": 0,
+        "mean_backlog_days": 473.042,
+        "recovery_censored_rate": 0.668
+      },
+      "threshold": {
+        "mean_cost": 6827690,
+        "p90_cost": 8687000,
+        "cvar90_cost": 9471600,
+        "mean_service": 0.9352119241947461,
+        "mean_spent": 4578000,
+        "mean_backlog_days": 78.526,
+        "recovery_censored_rate": 0
+      },
+      "robust": {
+        "mean_cost": 9034534,
+        "p90_cost": 10402000,
+        "cvar90_cost": 10776980,
+        "mean_service": 0.9995437831478021,
+        "mean_spent": 6948000,
+        "mean_backlog_days": 0.558,
+        "recovery_censored_rate": 0
+      }
+    },
+    "severe": {
+      "fixed": {
+        "mean_cost": 35686886,
+        "p90_cost": 40117000,
+        "cvar90_cost": 41891060,
+        "mean_service": 0.2666451685090537,
+        "mean_spent": 0,
+        "mean_backlog_days": 2361.402,
+        "recovery_censored_rate": 1
+      },
+      "threshold": {
+        "mean_cost": 28041042,
+        "p90_cost": 32242000,
+        "cvar90_cost": 34016060,
+        "mean_service": 0.32378720448164877,
+        "mean_spent": 8904000,
+        "mean_backlog_days": 1258.07,
+        "recovery_censored_rate": 1
+      },
+      "robust": {
+        "mean_cost": 18699092,
+        "p90_cost": 22591000,
+        "cvar90_cost": 24166480,
+        "mean_service": 0.5644209039164682,
+        "mean_spent": 10000000,
+        "mean_backlog_days": 557.52,
+        "recovery_censored_rate": 0.94
+      }
+    }
+  },
+  "paired": {
+    "threshold": {
+      "mean_cost_difference": -2710391.6666666665,
+      "ci95": [
+        -2845229.226964726,
+        -2575554.106368607
+      ]
+    },
+    "robust": {
+      "mean_cost_difference": -4452855.666666667,
+      "ci95": [
+        -4776467.644742611,
+        -4129243.6885907236
+      ]
+    }
+  },
+  "demo_scenarios": {
+    "mild": [
+      {
+        "demand": 114,
+        "supply": 119,
+        "disrupted": false
+      },
+      {
+        "demand": 107,
+        "supply": 111,
+        "disrupted": false
+      },
+      {
+        "demand": 114,
+        "supply": 80,
+        "disrupted": true
+      },
+      {
+        "demand": 108,
+        "supply": 93,
+        "disrupted": true
+      },
+      {
+        "demand": 105,
+        "supply": 108,
+        "disrupted": false
+      },
+      {
+        "demand": 99,
+        "supply": 117,
+        "disrupted": false
+      },
+      {
+        "demand": 112,
+        "supply": 115,
+        "disrupted": false
+      },
+      {
+        "demand": 100,
+        "supply": 108,
+        "disrupted": false
+      },
+      {
+        "demand": 89,
+        "supply": 107,
+        "disrupted": false
+      },
+      {
+        "demand": 103,
+        "supply": 112,
+        "disrupted": false
+      },
+      {
+        "demand": 86,
+        "supply": 105,
+        "disrupted": false
+      },
+      {
+        "demand": 115,
+        "supply": 112,
+        "disrupted": false
+      }
+    ],
+    "moderate": [
+      {
+        "demand": 114,
+        "supply": 119,
+        "disrupted": false
+      },
+      {
+        "demand": 107,
+        "supply": 111,
+        "disrupted": false
+      },
+      {
+        "demand": 114,
+        "supply": 54,
+        "disrupted": true
+      },
+      {
+        "demand": 108,
+        "supply": 62,
+        "disrupted": true
+      },
+      {
+        "demand": 105,
+        "supply": 54,
+        "disrupted": true
+      },
+      {
+        "demand": 99,
+        "supply": 58,
+        "disrupted": true
+      },
+      {
+        "demand": 112,
+        "supply": 115,
+        "disrupted": false
+      },
+      {
+        "demand": 100,
+        "supply": 108,
+        "disrupted": false
+      },
+      {
+        "demand": 89,
+        "supply": 107,
+        "disrupted": false
+      },
+      {
+        "demand": 103,
+        "supply": 112,
+        "disrupted": false
+      },
+      {
+        "demand": 86,
+        "supply": 105,
+        "disrupted": false
+      },
+      {
+        "demand": 115,
+        "supply": 112,
+        "disrupted": false
+      }
+    ],
+    "severe": [
+      {
+        "demand": 114,
+        "supply": 119,
+        "disrupted": false
+      },
+      {
+        "demand": 107,
+        "supply": 111,
+        "disrupted": false
+      },
+      {
+        "demand": 114,
+        "supply": 27,
+        "disrupted": true
+      },
+      {
+        "demand": 108,
+        "supply": 31,
+        "disrupted": true
+      },
+      {
+        "demand": 105,
+        "supply": 27,
+        "disrupted": true
+      },
+      {
+        "demand": 99,
+        "supply": 29,
+        "disrupted": true
+      },
+      {
+        "demand": 112,
+        "supply": 29,
+        "disrupted": true
+      },
+      {
+        "demand": 100,
+        "supply": 27,
+        "disrupted": true
+      },
+      {
+        "demand": 89,
+        "supply": 107,
+        "disrupted": false
+      },
+      {
+        "demand": 103,
+        "supply": 112,
+        "disrupted": false
+      },
+      {
+        "demand": 86,
+        "supply": 105,
+        "disrupted": false
+      },
+      {
+        "demand": 115,
+        "supply": 112,
+        "disrupted": false
+      }
+    ]
+  }
+}

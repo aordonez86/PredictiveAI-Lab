@@ -1,0 +1,13 @@
+{
+  "horizon": 12,
+  "initial_inventory": 40,
+  "budget": 10000000,
+  "unit_extra_cost": 40000,
+  "holding_cost": 2000,
+  "backlog_cost": 15000,
+  "minimum_service": 0.85,
+  "tail_weight": 0.25,
+  "actions": [0, 25, 50],
+  "lead_time_days": 1,
+  "recovery_backlog_limit": 10
+}

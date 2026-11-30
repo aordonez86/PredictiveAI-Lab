@@ -1,0 +1,25 @@
+name: Strategic Simulation checks
+on:
+  push:
+    paths: ['strategic-simulation-lab/**', '.github/workflows/strategic-simulation-ci.yml']
+  pull_request:
+    paths: ['strategic-simulation-lab/**', '.github/workflows/strategic-simulation-ci.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: strategic-simulation-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests -v
+      - run: node tests/parity.js
+      - run: python evaluate.py && python build.py && git diff --exit-code -- results.json index.html
