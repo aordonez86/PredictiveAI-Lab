@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORTIS — Continuidad civil</title>
+<style>
+:root{color-scheme:dark;--bg:#101314;--fg:#e2e8e5;--muted:#a3aeab;--line:#39433f;--accent:#e5b77c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}main{max-width:1120px;margin:auto;padding:32px 22px 48px}header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding-bottom:24px}h1{font-size:clamp(44px,9vw,84px);line-height:1;margin:8px 0;letter-spacing:-.075em;font-weight:500}h2{font-size:17px;font-weight:600;margin:0 0 12px}p{color:var(--muted);max-width:85ch;margin:9px 0}.eyebrow{color:var(--accent);letter-spacing:.08em;font-size:12px}.stamp{border:1px solid var(--line);padding:6px 10px;color:var(--accent)}section{border-top:1px solid var(--line);padding:24px 0}label{display:block;margin-bottom:5px}select{background:#1c2321;border:1px solid #73857d;color:var(--fg);font:inherit;padding:9px;max-width:100%}.toolbar{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin:15px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;min-width:650px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--muted)}th:first-child,td:first-child{text-align:left}tr.selected{background:#202a25;color:#cbe8ce}figure{margin:15px 0}canvas{width:100%;height:auto;max-height:400px;display:block;border-bottom:1px solid var(--line)}figcaption{color:var(--muted);font-size:12px;margin-top:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}.bar{height:7px;background:#26332d;margin:6px 0 16px}.bar span{display:block;height:100%;background:#80b99c}.sub{color:var(--muted);font-size:12px}.split{display:flex;justify-content:space-between;gap:12px}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:720px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">APPLIED INTELLIGENCE LAB / CONTINUIDAD CIVIL</div><h1>FORTIS</h1><p>Distribución de personal de reserva entre tres servicios municipales ficticios.</p></div><div class="stamp">SIMULACIÓN SINTÉTICA</div></header>
+<section>
+<h2>Evaluación comparativa</h2>
+<div class="toolbar"><div><label for="regime">Régimen de evaluación</label><select id="regime"><option value="standard">Estándar</option><option value="stress">Mayor demanda</option></select></div><div><label for="policy">Política seleccionada</label><select id="policy"><option value="equal">Reparto igual</option><option value="expected">Mínimo promedio</option><option value="robust">Mínimo CVaR</option></select></div></div>
+<p id="state" role="status">Cargando informe…</p>
+<div class="scroll"><table><thead><tr><th>Política</th><th>Atención (%)</th><th>Pendientes-día</th><th>CVaR 90 %</th><th>Pendientes al cierre</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>CVaR 90 %: promedio del 10 % de mayores pérdidas simuladas. Los valores menores indican menos solicitudes pendientes.</p>
+</section>
+<section class="two">
+<div><h2>Distribución de reserva</h2><div id="allocation"></div><p class="sub">Seis puestos diarios adicionales, mismo presupuesto para todas las políticas.</p></div>
+<div><h2>Carga pendiente por servicio</h2><div id="burden"></div><p id="delta" role="status"></p></div>
+</section>
+<section>
+<h2>Trayectoria de ejemplo</h2><figure><canvas id="chart" width="900" height="300" role="img" aria-label="Evolución de solicitudes pendientes por día para las tres políticas" aria-describedby="trajectory-data"></canvas><figcaption>Un escenario reservado del régimen de mayor demanda. El selector de política cambia el resaltado.</figcaption></figure>
+<details><summary>Datos de la trayectoria</summary><div class="scroll"><table id="trajectory-data"></table></div></details>
+</section>
+<section><h2>Hipótesis y límites</h2><p>Diez días, demanda correlacionada y ausencias simuladas, capacidad diaria fija por puesto. Las solicitudes no atendidas se acumulan. El personal de reserva está disponible durante todo el ejercicio. La evaluación no representa una ciudad, una inundación real ni predice necesidades reales.</p><p>La incertidumbre informada corresponde únicamente al muestreo de estos escenarios artificiales.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), labels={equal:'Reparto igual',expected:'Mínimo promedio',robust:'Mínimo CVaR'}, colors={equal:'#a3aeab',expected:'#80b99c',robust:'#e5b77c'}, services=['Información de vivienda','Registro de asistencia','Reposición de documentos'];
+const fmt=(v,d=1)=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+function node(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function bars(container,values,max,unit){container.replaceChildren();values.forEach((v,i)=>{const row=node(container,'div','');row.className='split';node(row,'span',services[i]);node(row,'strong',fmt(v,unit==='puestos'?0:1)+' '+unit);const b=node(container,'div','');b.className='bar';const s=node(b,'span','');s.style.width=(max?100*v/max:0)+'%'})}
+function chart(data,active){
+ const c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height,p=46;
+ const series=Object.fromEntries(Object.entries(data.example.histories).map(([k,v])=>[k,v.map(x=>x.reduce((a,b)=>a+b,0))]));
+ const top=Math.max(1,...Object.values(series).flat())*1.05;
+ ctx.clearRect(0,0,w,h);ctx.font='12px monospace';ctx.textBaseline='middle';
+ for(let i=0;i<=4;i++){const y=h-p-i*(h-2*p)/4;ctx.strokeStyle='#39433f';ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(w-p,y);ctx.stroke();ctx.fillStyle='#a3aeab';ctx.fillText(Math.round(top*i/4),4,y)}
+ for(let i=0;i<data.days;i++){const x=p+i*(w-2*p)/(data.days-1);ctx.fillStyle='#a3aeab';ctx.fillText(i+1,x-4,h-18)}
+ for(const [key,values] of Object.entries(series)){ctx.strokeStyle=colors[key];ctx.lineWidth=key===active?4:1.6;ctx.beginPath();values.forEach((v,i)=>{const x=p+i*(w-2*p)/(values.length-1), y=h-p-v*(h-2*p)/top;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+ let x=p;for(const key of Object.keys(series)){ctx.fillStyle=colors[key];ctx.fillText(labels[key],x,12);x+=ctx.measureText(labels[key]).width+25}
+ const t=$('trajectory-data');t.replaceChildren();const head=node(t,'tr','');['Día',...Object.keys(series).map(k=>labels[k])].forEach(v=>node(head,'th',v));
+ for(let i=0;i<data.days;i++){const row=node(t,'tr','');[i+1,...Object.values(series).map(v=>v[i])].forEach(v=>node(row,'td',v))}
+}
+fetch('report.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+ function render(){const regime=$('regime').value,key=$('policy').value,results=data.evaluation[regime];$('state').textContent=fmt(data.evaluation_n,0)+' escenarios reservados · '+fmt(data.calibration_n,0)+' escenarios de calibración';
+ $('results').replaceChildren();for(const [name,m] of Object.entries(results)){const r=node($('results'),'tr','');if(name===key)r.className='selected';[labels[name],fmt(m.served_pct),fmt(m.mean_loss),fmt(m.cvar90),fmt(m.mean_final_backlog)].forEach(v=>node(r,'td',v))}
+ bars($('allocation'),data.policies[key],data.reserve,'puestos');const m=results[key];bars($('burden'),m.mean_by_service,Math.max(...Object.values(results).flatMap(v=>v.mean_by_service)),'');$('delta').textContent='Diferencia frente al reparto igual: '+fmt(m.mean_improvement)+' pendientes-día; IC bootstrap 95 % aprox. ['+m.bootstrap_interval.map(v=>fmt(v)).join('; ')+']. Positivo = mejora.';chart(data,key)}
+ $('regime').addEventListener('change',render);$('policy').addEventListener('change',render);render();
+}).catch(()=>{$('state').textContent='No se pudo cargar el informe. Inicia el servidor local según README.'});
+</script>
+</body></html>
