@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEGIS | Civil Intelligence Lab</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{background:#111315;color:#e4e7e5;font:15px/1.6 ui-monospace,monospace;margin:0}main{max-width:1050px;margin:auto;padding:32px 20px}h1{font-size:clamp(32px,7vw,58px);letter-spacing:-.07em;margin:0}h2{font-size:17px}p{max-width:76ch;color:#bbc1bf}.tag{color:#e1bd80}section{border-top:1px solid #414849;padding:20px 0}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px;border-bottom:1px solid #414849;vertical-align:top}label{display:block}select{font:inherit;background:#202527;color:inherit;padding:8px;border:1px solid #78817e}summary{cursor:pointer;padding:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere} .wrap{overflow:auto}
+</style>
+<main><header><div class="tag">APPLIED INTELLIGENCE LAB / EXERCISE</div><h1>AEGIS</h1><p>Verificación documental de servicios civiles. Conjunto sintético, sin alertas reales ni ubicaciones.</p></header>
+<section><h2>Evaluación reservada</h2><p id="metrics" role="status">Cargando informe…</p><div class="wrap"><table id="matrix"></table></div><p>Las coincidencias son candidatas a revisión humana. La puntuación de similitud mide palabras compartidas.</p></section>
+<section><h2>Revisión documental</h2><label for="filter">Filtrar decisión</label><select id="filter"><option value="">Todas</option><option>duplicate_candidate</option><option>review</option><option>unrelated</option></select><div id="examples"></div></section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const add = (parent,tag,value) => {const node=document.createElement(tag);node.textContent=value;parent.append(node);return node};
+fetch('report.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
+ const pct=x=>(100*x).toFixed(1)+'%';
+ el('metrics').textContent=data.n+' pares · Exactitud '+pct(data.accuracy)+' · Base '+pct(data.baseline_accuracy)+' · Umbral '+data.threshold;
+ const header=add(el('matrix'),'tr','');add(header,'th','Real / predicción');data.labels.forEach(x=>add(header,'th',x));
+ data.matrix.forEach((row,i)=>{const tr=add(el('matrix'),'tr','');add(tr,'th',data.labels[i]);row.forEach(x=>add(tr,'td',x))});
+ function render(){el('examples').replaceChildren();data.examples.filter(x=>!el('filter').value||x.decision===el('filter').value).forEach(x=>{
+ const d=add(el('examples'),'details','');add(d,'summary',x.left.id+' · '+x.decision+' · '+pct(x.similarity));
+ add(d,'pre',x.left.source+'\n'+x.left.text+'\n\n'+x.right.source+'\n'+x.right.text+'\n\nEtiqueta: '+x.expected);
+ });if(!el('examples').children.length)add(el('examples'),'p','Sin ejemplos para este filtro.');}
+ el('filter').addEventListener('change',render);render();
+}).catch(()=>{el('metrics').textContent='No se pudo cargar el informe. Inicia el servidor local según el README.'});
+</script>
+</html>

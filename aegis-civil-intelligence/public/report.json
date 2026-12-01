@@ -1,0 +1,535 @@
+{
+  "labels": [
+    "duplicate_candidate",
+    "review",
+    "unrelated"
+  ],
+  "matrix": [
+    [
+      62,
+      41,
+      0
+    ],
+    [
+      0,
+      106,
+      0
+    ],
+    [
+      0,
+      0,
+      91
+    ]
+  ],
+  "n": 300,
+  "accuracy": 0.8633333333333333,
+  "threshold": 0.65,
+  "baseline_accuracy": 0.8433333333333334,
+  "examples": [
+    {
+      "left": {
+        "id": "exercise-0000-a",
+        "period": "exercise-0000",
+        "service": "community centre",
+        "status": "paused",
+        "text": "community centre service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0000-b",
+        "period": "exercise-0000",
+        "service": "community centre",
+        "status": "open",
+        "text": "community centre service status open during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.7777777777777778
+    },
+    {
+      "left": {
+        "id": "exercise-0001-a",
+        "period": "exercise-0001",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0001-b",
+        "period": "exercise-0001-other",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "unrelated",
+      "decision": "unrelated",
+      "similarity": 1.0
+    },
+    {
+      "left": {
+        "id": "exercise-0002-a",
+        "period": "exercise-0002",
+        "service": "waste",
+        "status": "paused",
+        "text": "waste service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0002-b",
+        "period": "exercise-0002",
+        "service": "waste",
+        "status": "paused",
+        "text": "waste service status paused during an unrelated inspection",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.5
+    },
+    {
+      "left": {
+        "id": "exercise-0003-a",
+        "period": "exercise-0003",
+        "service": "community centre",
+        "status": "open",
+        "text": "community centre service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0003-b",
+        "period": "exercise-0003",
+        "service": "community centre",
+        "status": "open",
+        "text": "notice community centre service status open during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "duplicate_candidate",
+      "decision": "duplicate_candidate",
+      "similarity": 0.8888888888888888
+    },
+    {
+      "left": {
+        "id": "exercise-0004-a",
+        "period": "exercise-0004",
+        "service": "community centre",
+        "status": "open",
+        "text": "community centre service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0004-b",
+        "period": "exercise-0004-other",
+        "service": "community centre",
+        "status": "open",
+        "text": "community centre service status open during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "unrelated",
+      "decision": "unrelated",
+      "similarity": 1.0
+    },
+    {
+      "left": {
+        "id": "exercise-0005-a",
+        "period": "exercise-0005",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0005-b",
+        "period": "exercise-0005",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during an unrelated inspection",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.5
+    },
+    {
+      "left": {
+        "id": "exercise-0006-a",
+        "period": "exercise-0006",
+        "service": "community centre",
+        "status": "paused",
+        "text": "community centre service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0006-b",
+        "period": "exercise-0006",
+        "service": "community centre",
+        "status": "paused",
+        "text": "maintenance update: community centre remains paused",
+        "source": "Synthetic source B"
+      },
+      "expected": "duplicate_candidate",
+      "decision": "review",
+      "similarity": 0.4
+    },
+    {
+      "left": {
+        "id": "exercise-0007-a",
+        "period": "exercise-0007",
+        "service": "waste",
+        "status": "open",
+        "text": "waste service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0007-b",
+        "period": "exercise-0007-other",
+        "service": "waste",
+        "status": "open",
+        "text": "waste service status open during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "unrelated",
+      "decision": "unrelated",
+      "similarity": 1.0
+    },
+    {
+      "left": {
+        "id": "exercise-0008-a",
+        "period": "exercise-0008",
+        "service": "waste",
+        "status": "open",
+        "text": "waste service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0008-b",
+        "period": "exercise-0008-other",
+        "service": "waste",
+        "status": "open",
+        "text": "waste service status open during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "unrelated",
+      "decision": "unrelated",
+      "similarity": 1.0
+    },
+    {
+      "left": {
+        "id": "exercise-0009-a",
+        "period": "exercise-0009",
+        "service": "library",
+        "status": "open",
+        "text": "library service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0009-b",
+        "period": "exercise-0009",
+        "service": "library",
+        "status": "open",
+        "text": "library service status open during an unrelated inspection",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.5
+    },
+    {
+      "left": {
+        "id": "exercise-0010-a",
+        "period": "exercise-0010",
+        "service": "water",
+        "status": "open",
+        "text": "water service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0010-b",
+        "period": "exercise-0010",
+        "service": "water",
+        "status": "open",
+        "text": "maintenance update: water remains open",
+        "source": "Synthetic source B"
+      },
+      "expected": "duplicate_candidate",
+      "decision": "review",
+      "similarity": 0.3333333333333333
+    },
+    {
+      "left": {
+        "id": "exercise-0011-a",
+        "period": "exercise-0011",
+        "service": "library",
+        "status": "paused",
+        "text": "library service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0011-b",
+        "period": "exercise-0011-other",
+        "service": "library",
+        "status": "paused",
+        "text": "library service status paused during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "unrelated",
+      "decision": "unrelated",
+      "similarity": 1.0
+    },
+    {
+      "left": {
+        "id": "exercise-0012-a",
+        "period": "exercise-0012",
+        "service": "water",
+        "status": "open",
+        "text": "water service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0012-b",
+        "period": "exercise-0012-other",
+        "service": "water",
+        "status": "open",
+        "text": "water service status open during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "unrelated",
+      "decision": "unrelated",
+      "similarity": 1.0
+    },
+    {
+      "left": {
+        "id": "exercise-0013-a",
+        "period": "exercise-0013",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0013-b",
+        "period": "exercise-0013",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance bulletin",
+        "source": "Synthetic source B"
+      },
+      "expected": "duplicate_candidate",
+      "decision": "duplicate_candidate",
+      "similarity": 0.875
+    },
+    {
+      "left": {
+        "id": "exercise-0014-a",
+        "period": "exercise-0014",
+        "service": "community centre",
+        "status": "open",
+        "text": "community centre service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0014-b",
+        "period": "exercise-0014",
+        "service": "community centre",
+        "status": "open",
+        "text": "community centre service status open during an unrelated inspection",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.5454545454545454
+    },
+    {
+      "left": {
+        "id": "exercise-0015-a",
+        "period": "exercise-0015",
+        "service": "community centre",
+        "status": "paused",
+        "text": "community centre service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0015-b",
+        "period": "exercise-0015",
+        "service": "community centre",
+        "status": "paused",
+        "text": "community centre service status paused during scheduled maintenance bulletin",
+        "source": "Synthetic source B"
+      },
+      "expected": "duplicate_candidate",
+      "decision": "duplicate_candidate",
+      "similarity": 0.8888888888888888
+    },
+    {
+      "left": {
+        "id": "exercise-0016-a",
+        "period": "exercise-0016",
+        "service": "library",
+        "status": "paused",
+        "text": "library service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0016-b",
+        "period": "exercise-0016",
+        "service": "library",
+        "status": "paused",
+        "text": "maintenance update: library remains paused",
+        "source": "Synthetic source B"
+      },
+      "expected": "duplicate_candidate",
+      "decision": "review",
+      "similarity": 0.3333333333333333
+    },
+    {
+      "left": {
+        "id": "exercise-0017-a",
+        "period": "exercise-0017",
+        "service": "waste",
+        "status": "open",
+        "text": "waste service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0017-b",
+        "period": "exercise-0017-other",
+        "service": "waste",
+        "status": "open",
+        "text": "waste service status open during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "unrelated",
+      "decision": "unrelated",
+      "similarity": 1.0
+    },
+    {
+      "left": {
+        "id": "exercise-0018-a",
+        "period": "exercise-0018",
+        "service": "library",
+        "status": "open",
+        "text": "library service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0018-b",
+        "period": "exercise-0018",
+        "service": "library",
+        "status": "open",
+        "text": "maintenance update: library remains open",
+        "source": "Synthetic source B"
+      },
+      "expected": "duplicate_candidate",
+      "decision": "review",
+      "similarity": 0.3333333333333333
+    },
+    {
+      "left": {
+        "id": "exercise-0019-a",
+        "period": "exercise-0019",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0019-b",
+        "period": "exercise-0019",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during an unrelated inspection",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.5
+    },
+    {
+      "left": {
+        "id": "exercise-0020-a",
+        "period": "exercise-0020",
+        "service": "community centre",
+        "status": "paused",
+        "text": "community centre service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0020-b",
+        "period": "exercise-0020-other",
+        "service": "community centre",
+        "status": "paused",
+        "text": "community centre service status paused during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "unrelated",
+      "decision": "unrelated",
+      "similarity": 1.0
+    },
+    {
+      "left": {
+        "id": "exercise-0021-a",
+        "period": "exercise-0021",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0021-b",
+        "period": "exercise-0021",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during an unrelated inspection",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.5
+    },
+    {
+      "left": {
+        "id": "exercise-0022-a",
+        "period": "exercise-0022",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0022-b",
+        "period": "exercise-0022",
+        "service": "water",
+        "status": "open",
+        "text": "water service status open during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.75
+    },
+    {
+      "left": {
+        "id": "exercise-0023-a",
+        "period": "exercise-0023",
+        "service": "water",
+        "status": "open",
+        "text": "water service status open during scheduled maintenance",
+        "source": "Synthetic source A"
+      },
+      "right": {
+        "id": "exercise-0023-b",
+        "period": "exercise-0023",
+        "service": "water",
+        "status": "paused",
+        "text": "water service status paused during scheduled maintenance",
+        "source": "Synthetic source B"
+      },
+      "expected": "review",
+      "decision": "review",
+      "similarity": 0.75
+    }
+  ],
+  "dataset": "Synthetic civil-service notices; no live alerts"
+}

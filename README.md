@@ -63,3 +63,4 @@ My interests combine **mathematics, data science, and real-world AI applications
 | [Cuenta Clara](cuenta-clara/) | Consumer economics | Exact prize accounting, probabilistic baselines and prequential validation | Reproducible audit |
 | [Pactum](pactum-negotiation-lab/) | Negotiation and economics | Q-learning, Nash bargaining, Pareto efficiency and paired simulation | Interactive MVP |
 | [Strategic Simulation Lab](strategic-simulation-lab/) | Business continuity | Scenario simulation, Monte Carlo, CVaR and Pareto trade-offs | Interactive synthetic MVP |
+| [AEGIS](aegis-civil-intelligence/) | Civil-service document review | NLP similarity, synthetic holdout evaluation and human review | Offline prototype |
