@@ -66,3 +66,11 @@ python src/storage.py
 ```
 
 Open [public/storage.html](public/storage.html) through the local HTTP server. The same historical consumption is replayed against 12 hypothetical solar and battery sizes. A causal self-consumption policy is compared with a perfect-foresight linear programming benchmark. The dashboard includes hourly energy balance, equivalent charge cycles, total and incremental battery NPV, and annual savings sensitivity. Under the assumed prices and annualization, all tested batteries have negative incremental NPV compared with the matching PV-only system. See [storage model](docs/STORAGE_MODEL.md) for assumptions and limitations.
+
+## Version 4: multi-business investment portfolio
+
+```sh
+python src/portfolio.py
+```
+
+Open [public/portfolio.html](public/portfolio.html) through the local HTTP server. Three synthetic businesses share a hypothetical capital budget. Exact enumeration compares equal individual ceilings and pooled allocation, selecting on calibration days and evaluating on independently generated days. There is no shared electrical network or market participation. See [portfolio model](docs/PORTFOLIO_MODEL.md).

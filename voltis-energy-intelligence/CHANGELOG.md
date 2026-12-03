@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0
+
+- Add independent synthetic demand profiles for three businesses.
+- Optimize portfolio investment under joint and equal budgets.
+- Add reserved-period evaluation and comparison dashboard.
+
 ## 3.0.0
 
 - Add synthetic solar profiles and causal battery dispatch.
