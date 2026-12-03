@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0
+
+- Add synthetic solar profiles and causal battery dispatch.
+- Compare perfect-foresight LP and twelve configurations.
+- Add investment sensitivity, incremental battery NPV and storage dashboard.
+
 ## 2.0.0
 
 - Add empirical daily-residual scenarios and CVaR scheduling.

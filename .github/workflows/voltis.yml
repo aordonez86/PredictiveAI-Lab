@@ -29,3 +29,5 @@ jobs:
       - run: python -c "import json; r=json.load(open('public/report.json')); assert r['selected']=='ridge'; assert abs(r['summary']['savings_pct']-7.748216)<0.001"
       - run: python src/risk.py
       - run: python -c "import json; r=json.load(open('public/risk.json')); assert r['candidate_count']==240; assert abs(r['summary']['3000']['cvar_3000']['excess_kwh']-4.49)<0.001"
+      - run: python src/storage.py
+      - run: python -c "import json; r=json.load(open('public/storage.json')); assert len(r['configs'])==12; assert all(c['battery_incremental_finance']['npv_cop']<0 for c in r['configs'] if c['capacity_kwh']>0)"

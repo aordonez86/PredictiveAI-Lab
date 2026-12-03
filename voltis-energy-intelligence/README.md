@@ -49,7 +49,7 @@ flowchart TD
 
 ## Scope
 
-Version 1 focuses on the 24-hour forecast and scheduling experiment. Seven-day forecasting, battery dispatch, real tariffs, market participation, industrial control and multi-client aggregation require separate validated inputs and future releases. See [model](docs/MATHEMATICAL_MODEL.md), [architecture](docs/ARCHITECTURE.md), [deployment](docs/DEPLOYMENT.md), and [model card](docs/MODEL_CARD.md).
+Version 1 focuses on the 24-hour forecast and scheduling experiment. Seven-day forecasting, real tariffs, market participation, industrial control and multi-client aggregation require separate validated inputs and future releases. See [model](docs/MATHEMATICAL_MODEL.md), [architecture](docs/ARCHITECTURE.md), [deployment](docs/DEPLOYMENT.md), and [model card](docs/MODEL_CARD.md).
 
 ## Version 2: scheduling under uncertainty
 
@@ -58,3 +58,11 @@ python src/risk.py
 ```
 
 Open [public/risk.html](public/risk.html) through the local HTTP server. Compare reference, point, interval and CVaR schedules for four analytical penalties. Empirical day-level residual scenarios use calibration data exclusively. On the held-out period, CVaR and point scheduling produced identical reported costs and excess, so the added complexity did not demonstrate a benefit under the studied assumptions. See [risk model](docs/RISK_MODEL.md) for definitions, results and limitations.
+
+## Version 3: solar and storage
+
+```sh
+python src/storage.py
+```
+
+Open [public/storage.html](public/storage.html) through the local HTTP server. The same historical consumption is replayed against 12 hypothetical solar and battery sizes. A causal self-consumption policy is compared with a perfect-foresight linear programming benchmark. The dashboard includes hourly energy balance, equivalent charge cycles, total and incremental battery NPV, and annual savings sensitivity. Under the assumed prices and annualization, all tested batteries have negative incremental NPV compared with the matching PV-only system. See [storage model](docs/STORAGE_MODEL.md) for assumptions and limitations.
