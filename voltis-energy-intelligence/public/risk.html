@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VOLTIS | Riesgo</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#111413;color:#e9eae4;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}main{max-width:1100px;margin:auto;padding:32px 20px}h1{font-size:clamp(38px,7vw,72px);font-weight:500;letter-spacing:-.06em;margin:8px 0}h2{font-size:17px}p{color:#adb6af;max-width:85ch}section{border-top:1px solid #424b45;padding:20px 0}a,.accent{color:#e6ba79}label{display:block;margin:10px 0 5px}select{font:inherit;background:#222925;color:inherit;padding:8px;border:1px solid #849187}table{width:100%;min-width:700px;border-collapse:collapse}th,td{padding:10px;text-align:right;border-bottom:1px solid #424b45}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}.bar{background:#26332d;height:8px;margin:4px 0 15px}.bar span{display:block;background:#80b99c;height:100%}.line{display:flex;justify-content:space-between;gap:10px}
+</style></head><body><main>
+<header><div class="accent">VOLTIS / 2.0</div><h1>Riesgo energético</h1><p><a href="index.html">Volver a pronósticos</a></p><p>28 días históricos de prueba. Las tarifas, tareas y penalizaciones son hipotéticas.</p></header>
+<section><h2>Comparación de políticas</h2><label for="penalty">Costo analítico por kWh sobre el límite (COP)</label><select id="penalty"></select><p id="state" role="status">Cargando…</p><div class="scroll"><table><thead><tr><th>Política</th><th>Costo COP</th><th>Exceso kWh</th><th>Días con exceso</th><th>CVaR 90 % COP/día</th></tr></thead><tbody id="summary"></tbody></table></div><p>El CVaR incluye el costo eléctrico simulado y la penalización seleccionada. La penalización es una preferencia analítica, no una tarifa ni una sanción real.</p></section>
+<section><h2>Exceso acumulado sobre el límite hipotético</h2><div id="bars"></div></section>
+<section><h2>Detalle diario</h2><label for="day">Fecha reservada</label><select id="day"></select><div class="scroll"><table><thead><tr><th>Política</th><th>Inicio tarea 1</th><th>Inicio tarea 2</th><th>Costo COP</th><th>Exceso kWh</th><th>Estado</th></tr></thead><tbody id="daily"></tbody></table></div></section>
+<section><h2>Método</h2><p>Se combinan 27 perfiles completos de residuos de calibración con cada pronóstico. Se comparan 240 pares de horarios. La minimización del CVaR usa exclusivamente escenarios de calibración y se evalúa sobre consumo reservado. No garantiza límites físicos. Una coincidencia entre estrategias es un resultado válido.</p></section>
+</main><script>
+const $=id=>document.getElementById(id), fmt=(v,d=2)=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d}), names={reference:'Referencia',point:'Pronóstico puntual',interval:'Margen empírico'};
+function label(k){return names[k]||'Mínimo CVaR'}
+function add(p,tag,t){const e=document.createElement(tag);e.textContent=t;p.append(e);return e}
+function row(p,values){const r=add(p,'tr','');values.forEach(v=>add(r,'td',v))}
+fetch('risk.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(r=>{
+r.penalties.forEach(p=>{const o=add($('penalty'),'option',fmt(p,0));o.value=p});
+r.days.forEach((d,i)=>{const o=add($('day'),'option',d.date);o.value=i});
+$('penalty').value=r.default_penalty;
+function render(){const p=$('penalty').value,s=r.summary[p],d=r.days[Number($('day').value)];
+$('state').textContent=r.calibration_days+' perfiles de calibración · '+r.candidate_count+' horarios · '+r.test_days+' días reservados';
+for(const id of ['summary','daily','bars'])$(id).replaceChildren();
+const max=Math.max(1,...Object.values(s).map(m=>m.excess_kwh));
+for(const [k,m] of Object.entries(s)){row($('summary'),[label(k),fmt(m.bill_cop,0),fmt(m.excess_kwh),m.exceedance_days,fmt(m.cvar90_composite_cop,0)]);const l=add($('bars'),'div','');l.className='line';add(l,'span',label(k));add(l,'span',fmt(m.excess_kwh)+' kWh');const b=add($('bars'),'div','');b.className='bar';add(b,'span','').style.width=100*m.excess_kwh/max+'%';const v=d.policies[k];row($('daily'),[label(k),v.starts[0]+':00',v.starts[1]+':00',fmt(v.bill,0),fmt(v.excess_kwh),v.fallback?'Referencia por inviabilidad':v.exceeded?'Exceso':'Dentro del límite'])}}
+$('penalty').addEventListener('change',render);$('day').addEventListener('change',render);render();
+}).catch(()=>{$('state').textContent='Error al cargar el informe. Inicia el servidor local.'});
+</script></body></html>

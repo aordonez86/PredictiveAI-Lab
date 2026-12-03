@@ -80,7 +80,7 @@ def rounded(value):
     return value
 
 
-def run():
+def run(include_calibration=False):
     meta, dates, y = load_data()
     n = len(y)
     train_end, calibration_end = int(n*.6), int(n*.8)
@@ -119,7 +119,7 @@ def run():
                      "optimized_peak_exceeded": bool(np.max(observed+optimized)>LIMIT)})
     total_base = sum(r["baseline_cost"] for r in rows)
     total_opt = sum(r["optimized_cost"] for r in rows)
-    return {"source": meta["source"], "raw_rows": meta["raw_rows"], "complete_days": n,
+    report = {"source": meta["source"], "raw_rows": meta["raw_rows"], "complete_days": n,
             "split": {"train": train_end-7, "calibration": calibration_end-train_end, "test": n-calibration_end,
                       "test_start": str(dates[calibration_end]), "test_end": str(dates[-1])},
             "calibration_metrics": cal_scores, "test_metrics": results, "selected": winner,
@@ -132,6 +132,9 @@ def run():
                         "baseline_exceedance_days": sum(r["baseline_peak_exceeded"] for r in rows),
                         "optimized_exceedance_days": sum(r["optimized_peak_exceeded"] for r in rows)},
             "days": rows}
+    if include_calibration:
+        report["calibration_residuals"] = (y[train_end:calibration_end]-cal[winner]).tolist()
+    return report
 
 
 if __name__ == "__main__":
