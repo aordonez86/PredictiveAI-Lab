@@ -1,0 +1,175 @@
+{
+  "source": "StitchingNet-Seg v5",
+  "archive_md5": "4a72707e58069a793ebd85287c4e81e9",
+  "size": 112,
+  "audit": {
+    "archive_images": 10836,
+    "decoded": 10836,
+    "excluded_invalid": [],
+    "cross_split_hash_excluded": 1624,
+    "counts": {
+      "train": 5644,
+      "val": 1800,
+      "test": 1768
+    },
+    "class_counts": {
+      "train": {
+        "0": 1110,
+        "5": 568,
+        "4": 659,
+        "1": 631,
+        "10": 674,
+        "3": 706,
+        "2": 654,
+        "7": 642
+      },
+      "val": {
+        "2": 216,
+        "3": 234,
+        "4": 216,
+        "5": 174,
+        "0": 333,
+        "7": 211,
+        "1": 196,
+        "10": 220
+      },
+      "test": {
+        "5": 169,
+        "1": 199,
+        "0": 326,
+        "10": 211,
+        "7": 215,
+        "3": 234,
+        "4": 212,
+        "2": 202
+      }
+    }
+  },
+  "models": {
+    "residual": {
+      "threshold": 0.04,
+      "pixel_confusion_tp_fp_fn_tn": [
+        141287,
+        3758489,
+        233731,
+        18044285
+      ],
+      "pixel_dice": 0.06610236657017858,
+      "defect_image_mean_dice": 0.14935117211115706,
+      "image_auroc": 0.5145716157688283,
+      "image_ap": 0.8043397066829129,
+      "per_fabric_defect_dice": {
+        "I. Jacquard-Poly": {
+          "n": 130,
+          "dice": 0.047462875901796944
+        },
+        "E. Polyester-Poly": {
+          "n": 159,
+          "dice": 0.3131930421947793
+        },
+        "H. Nylon-Core": {
+          "n": 166,
+          "dice": 0.2243448629416523
+        },
+        "G. Chiffon-Poly": {
+          "n": 116,
+          "dice": 0.22145483680303707
+        },
+        "K. Polyester (coated)-Core": {
+          "n": 110,
+          "dice": 0.3366121686574626
+        },
+        "F. Satin-Core": {
+          "n": 64,
+          "dice": 0.22484517430674164
+        },
+        "B. Linen-Poly": {
+          "n": 148,
+          "dice": 0.11008396058393354
+        },
+        "D. Velveteen-Poly": {
+          "n": 149,
+          "dice": 0.06036348477194312
+        },
+        "C. Denim-Poly": {
+          "n": 149,
+          "dice": 0.04591739967165836
+        },
+        "A. Cotton-Poly": {
+          "n": 130,
+          "dice": 0.04185229317047747
+        },
+        "J. Oxford-Core": {
+          "n": 121,
+          "dice": 0.061818252247811435
+        }
+      },
+      "pixel_iou": 0.034180902560465,
+      "pixel_precision": 0.03622951677224538,
+      "pixel_recall": 0.376747249465359
+    },
+    "logistic": {
+      "threshold": 0.9,
+      "pixel_confusion_tp_fp_fn_tn": [
+        38437,
+        164048,
+        336581,
+        21638726
+      ],
+      "pixel_dice": 0.13311446001146315,
+      "defect_image_mean_dice": 0.09132378851540411,
+      "image_auroc": 0.5488500123380105,
+      "image_ap": 0.8372430425693145,
+      "per_fabric_defect_dice": {
+        "I. Jacquard-Poly": {
+          "n": 130,
+          "dice": 0.11177608088457999
+        },
+        "E. Polyester-Poly": {
+          "n": 159,
+          "dice": 0.0
+        },
+        "H. Nylon-Core": {
+          "n": 166,
+          "dice": 0.2788912411548487
+        },
+        "G. Chiffon-Poly": {
+          "n": 116,
+          "dice": 0.04927252857710672
+        },
+        "K. Polyester (coated)-Core": {
+          "n": 110,
+          "dice": 0.2437704988078221
+        },
+        "F. Satin-Core": {
+          "n": 64,
+          "dice": 0.034641503714764266
+        },
+        "B. Linen-Poly": {
+          "n": 148,
+          "dice": 0.010924567043564707
+        },
+        "D. Velveteen-Poly": {
+          "n": 149,
+          "dice": 0.020098983452186466
+        },
+        "C. Denim-Poly": {
+          "n": 149,
+          "dice": 0.07239634997353009
+        },
+        "A. Cotton-Poly": {
+          "n": 130,
+          "dice": 0.0028386505527235235
+        },
+        "J. Oxford-Core": {
+          "n": 121,
+          "dice": 0.16815683385313482
+        }
+      },
+      "pixel_iou": 0.07130295733732048,
+      "pixel_precision": 0.18982640689433786,
+      "pixel_recall": 0.10249374696681227
+    }
+  },
+  "test_defect_prevalence": 0.8156108597285068
+}

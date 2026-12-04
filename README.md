@@ -66,3 +66,4 @@ My interests combine **mathematics, data science, and real-world AI applications
 | [AEGIS](aegis-civil-intelligence/) | Civil-service document review | NLP similarity, synthetic holdout evaluation and human review | Offline prototype |
 | [FORTIS](fortis-service-continuity/) | Civil service continuity | Exhaustive integer allocation, Monte Carlo, CVaR and paired bootstrap | Offline synthetic MVP |
 | [VOLTIS](voltis-energy-intelligence/) | Energy analytics | Forecasting, risk, solar storage, investment portfolios and cooperative game theory | Offline MVP v5.0 |
+| [PRISMA](prisma-industrial-vision/) | Industrial visual inspection | Data audit, texture features, supervised pixel classification and localization | Research MVP |
