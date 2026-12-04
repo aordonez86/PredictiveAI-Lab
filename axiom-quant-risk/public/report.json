@@ -1,0 +1,175 @@
+{
+  "coverage_experiment": {
+    "trials": 100,
+    "paths_per_trial": 10000,
+    "covered": {
+      "ordinary": 97,
+      "antithetic": 94
+    }
+  },
+  "synthetic": true,
+  "market": {
+    "spot": 100,
+    "drift": 0.05,
+    "volatility": 0.2,
+    "years": 1
+  },
+  "seed": 2026,
+  "repetitions": 5,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python_version": "3.12.16",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "method": "Shared Gaussian draws, same scalar Welford kernel; I/O and random generation excluded.",
+  "rows": [
+    {
+      "paths": 10000,
+      "cpp": {
+        "analytic_mean": 105.12710963760242,
+        "analytic_variance": 451.0288078157967,
+        "ordinary": {
+          "mean": 105.16405437396216,
+          "se": 0.21101202196635177,
+          "ci_low": 104.75047841060315,
+          "ci_high": 105.57763033732117,
+          "independent_units": 10000,
+          "paths": 10000,
+          "median_ms": 0.083602
+        },
+        "antithetic": {
+          "mean": 105.08978696054993,
+          "se": 0.04142888020265609,
+          "ci_low": 105.0085878474329,
+          "ci_high": 105.17098607366695,
+          "independent_units": 5000,
+          "paths": 10000,
+          "median_ms": 0.054831
+        }
+      },
+      "python": {
+        "ordinary": {
+          "mean": 105.16405437396216,
+          "se": 0.21101202196635177,
+          "ci_low": 104.75047841060315,
+          "ci_high": 105.57763033732117,
+          "independent_units": 10000,
+          "paths": 10000,
+          "median_ms": 1.0443030000146791
+        },
+        "antithetic": {
+          "mean": 105.08978696054993,
+          "se": 0.04142888020265609,
+          "ci_low": 105.0085878474329,
+          "ci_high": 105.17098607366695,
+          "independent_units": 5000,
+          "paths": 10000,
+          "median_ms": 0.8219860000053814
+        }
+      },
+      "speedup": {
+        "ordinary": 12.491363843145848,
+        "antithetic": 14.99126406604624
+      },
+      "variance_reduction": 25.942272001874432
+    },
+    {
+      "paths": 100000,
+      "cpp": {
+        "analytic_mean": 105.12710963760242,
+        "analytic_variance": 451.0288078157967,
+        "ordinary": {
+          "mean": 105.15420600013583,
+          "se": 0.0669122232080292,
+          "ci_low": 105.02306045252259,
+          "ci_high": 105.28535154774907,
+          "independent_units": 100000,
+          "paths": 100000,
+          "median_ms": 0.871444
+        },
+        "antithetic": {
+          "mean": 105.10687998634025,
+          "se": 0.01320839026215133,
+          "ci_low": 105.08099201713269,
+          "ci_high": 105.1327679555478,
+          "independent_units": 50000,
+          "paths": 100000,
+          "median_ms": 0.497773
+        }
+      },
+      "python": {
+        "ordinary": {
+          "mean": 105.15420600013583,
+          "se": 0.0669122232080292,
+          "ci_low": 105.02306045252259,
+          "ci_high": 105.28535154774907,
+          "independent_units": 100000,
+          "paths": 100000,
+          "median_ms": 9.898862000000008
+        },
+        "antithetic": {
+          "mean": 105.10687998634025,
+          "se": 0.01320839026215133,
+          "ci_low": 105.08099201713269,
+          "ci_high": 105.1327679555478,
+          "independent_units": 50000,
+          "paths": 100000,
+          "median_ms": 7.957298000007995
+        }
+      },
+      "speedup": {
+        "ordinary": 11.359148723268516,
+        "antithetic": 15.985796738690116
+      },
+      "variance_reduction": 25.66321929527904
+    },
+    {
+      "paths": 1000000,
+      "cpp": {
+        "analytic_mean": 105.12710963760242,
+        "analytic_variance": 451.0288078157967,
+        "ordinary": {
+          "mean": 105.15958088661364,
+          "se": 0.0212307166237481,
+          "ci_low": 105.11796944666511,
+          "ci_high": 105.20119232656216,
+          "independent_units": 1000000,
+          "paths": 1000000,
+          "median_ms": 7.919508
+        },
+        "antithetic": {
+          "mean": 105.11662583779517,
+          "se": 0.004176258710038886,
+          "ci_low": 105.10844052113337,
+          "ci_high": 105.12481115445696,
+          "independent_units": 500000,
+          "paths": 1000000,
+          "median_ms": 5.252477
+        }
+      },
+      "python": {
+        "ordinary": {
+          "mean": 105.15958088661364,
+          "se": 0.0212307166237481,
+          "ci_low": 105.11796944666511,
+          "ci_high": 105.20119232656216,
+          "independent_units": 1000000,
+          "paths": 1000000,
+          "median_ms": 105.73357299995223
+        },
+        "antithetic": {
+          "mean": 105.11662583779517,
+          "se": 0.004176258710038886,
+          "ci_low": 105.10844052113337,
+          "ci_high": 105.12481115445696,
+          "independent_units": 500000,
+          "paths": 1000000,
+          "median_ms": 82.05845499998077
+        }
+      },
+      "speedup": {
+        "ordinary": 13.351027993147078,
+        "antithetic": 15.622810913780445
+      },
+      "variance_reduction": 25.843689731129576
+    }
+  ]
+}
