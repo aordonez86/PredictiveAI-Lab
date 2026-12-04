@@ -35,3 +35,4 @@ jobs:
       - run: python -c "import json; r=json.load(open('public/portfolio.json')); assert r['combinations']==343; assert all(v['pooled']['capex_cop']<=int(b) for b,v in r['budgets'].items())"
       - run: python src/aggregation.py
       - run: python -c "import json; r=json.load(open('public/aggregation.json')); assert r['selected_fee']==0.2; assert r['test_periods']==120; assert abs(r['scenarios']['1.0']['0.2']['evaluation']['profitable_fraction']-119/120)<0.00001"
+      - run: python src/colombia.py

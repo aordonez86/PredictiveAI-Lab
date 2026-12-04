@@ -82,3 +82,7 @@ python src/aggregation.py
 ```
 
 Open [public/aggregation.html](public/aggregation.html) through the local HTTP server. The new simulator uses a synthetic group discount, commission sensitivity, an empirical break-even fee selection rule, exact Shapley values and a max-min coalition-slack linear program. It evaluates 120 independent synthetic periods and reports customer savings separately from aggregator margin. Under the base assumptions, the selected 20% fee covers the illustrative operating cost on 119 of 120 test periods; a 50% discount reduction eliminates that viability. See [aggregation model](docs/AGGREGATION_MODEL.md).
+
+## Colombia tariff validation
+
+Run `python src/colombia.py`, then open `/colombia.html` on the local server. The EPM historical industrial/commercial regulated tariff snapshot (2016–2021, CC BY-SA 4.0) and separate official November 2026 reference are used for an illustrative replay. A constant unit price offers no pure time-shifting saving. See [provenance and limits](docs/COLOMBIA_VALIDATION.md).

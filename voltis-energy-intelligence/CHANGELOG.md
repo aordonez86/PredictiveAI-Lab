@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.1.0
+
+- Add attributed EPM historical tariffs and November 2026 reference.
+- Compare flat-rate replay against earlier hypothetical time-shifting assumptions.
+
 ## 5.0.0
 
 - Add hypothetical collective procurement and commission sensitivity.
