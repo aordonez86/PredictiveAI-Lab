@@ -1,0 +1,123 @@
+{
+  "synthetic": true,
+  "n": 240,
+  "groups": 60,
+  "reference_defects": 38,
+  "independent_inspectors": {
+    "agreement": 0.7666666666666667,
+    "kappa": 0.37096321258073595
+  },
+  "disagreements": 56,
+  "manual": {
+    "tp": 36,
+    "fn": 2,
+    "fp": 24,
+    "tn": 178,
+    "fnr": 0.05263157894736842,
+    "fpr": 0.1188118811881188
+  },
+  "assisted": {
+    "tp": 36,
+    "fn": 2,
+    "fp": 16,
+    "tn": 186,
+    "fnr": 0.05263157894736842,
+    "fpr": 0.07920792079207921
+  },
+  "timing": {
+    "manual_mean_seconds": 24.280375,
+    "assisted_mean_seconds": 19.58095833333333,
+    "paired_mean_seconds_saved": 4.699416666666667,
+    "group_bootstrap_95_interval": [
+      4.268873958333334,
+      5.116657291666668
+    ]
+  },
+  "paired_error_differences": {
+    "fnr_assisted_minus_manual_ci95": [
+      -0.07317073170731707,
+      0.07692307692307691
+    ],
+    "fpr_assisted_minus_manual_ci95": [
+      -0.09903465346534654,
+      0.020073394495412768
+    ],
+    "valid_bootstrap_fnr": 1000,
+    "valid_bootstrap_fpr": 1000
+  },
+  "order": {
+    "manual_first": {
+      "n": 125,
+      "mean_seconds_saved": 4.59512
+    },
+    "assisted_first": {
+      "n": 115,
+      "mean_seconds_saved": 4.812782608695652
+    }
+  },
+  "materials": {
+    "cotton": {
+      "n": 80,
+      "manual": {
+        "tp": 13,
+        "fn": 1,
+        "fp": 7,
+        "tn": 59,
+        "fnr": 0.07142857142857142,
+        "fpr": 0.10606060606060606
+      },
+      "assisted": {
+        "tp": 13,
+        "fn": 1,
+        "fp": 6,
+        "tn": 60,
+        "fnr": 0.07142857142857142,
+        "fpr": 0.09090909090909091
+      }
+    },
+    "denim": {
+      "n": 80,
+      "manual": {
+        "tp": 14,
+        "fn": 0,
+        "fp": 7,
+        "tn": 59,
+        "fnr": 0.0,
+        "fpr": 0.10606060606060606
+      },
+      "assisted": {
+        "tp": 13,
+        "fn": 1,
+        "fp": 5,
+        "tn": 61,
+        "fnr": 0.07142857142857142,
+        "fpr": 0.07575757575757576
+      }
+    },
+    "satin": {
+      "n": 80,
+      "manual": {
+        "tp": 9,
+        "fn": 1,
+        "fp": 10,
+        "tn": 60,
+        "fnr": 0.1,
+        "fpr": 0.14285714285714285
+      },
+      "assisted": {
+        "tp": 10,
+        "fn": 0,
+        "fp": 5,
+        "tn": 65,
+        "fnr": 0.0,
+        "fpr": 0.07142857142857142
+      }
+    }
+  },
+  "sample_planning": {
+    "zero_misses_for_5pct_upper_bound": 59,
+    "zero_false_rejects_for_5pct_upper_bound": 59,
+    "confidence": 0.95,
+    "independent_items_assumption": true
+  }
+}

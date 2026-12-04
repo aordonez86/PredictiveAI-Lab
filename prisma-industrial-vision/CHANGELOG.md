@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.0.0
+
+- Add prospective paired workshop inspection protocol and CSV contract.
+- Add agreement, group bootstrap, error-rate differences and sample planning.
+- Add local pilot dashboard and synthetic example.
+
 ## 4.0.0
 
 - Add calibrated review thresholds and hypothetical cost/prevalence sensitivity.

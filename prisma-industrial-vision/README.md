@@ -61,3 +61,7 @@ Open `/advanced.html` on the same local server. Includes compact U-Net, normal-o
 Two complete CPU runs produced identical reported v2 metrics. The U-Net suffered a sharp Dice drop on darkened images (0.3511 to 0.1311 on the same 256-image subset). MC variance did not provide monotonic risk–coverage improvement. Calibrated Brier score was 0.1482 vs 0.1504 for constant prevalence.
 
 In the hypothetical cost scenario with COP 20,000 omission, 5,000 false rejection and 2,000 review costs, unconstrained minimization rejects all 1,768 test items and falsely rejects 326. The calibration-constrained policy (FNR and FPR ≤5% on calibration) reviews 1,754, with no simulated false decisions under assumed perfect review. It costs COP 3,508,000 vs COP 3,536,000 for full manual review. This small simulated benefit does not justify autonomous inspection; a prospective external sample and cost validation are essential.
+
+## Version 5: prospective workshop pilot
+
+Run `python src/pilot.py`, then open `/pilot.html` on the local server. It analyzes 240 synthetic paired inspection records with group bootstrap, reference-based error metrics, inter-inspector agreement, material and order breakdowns and exact zero-failure sample planning. Import authorized local CSV records via the CLI and load the aggregate JSON locally. This is a pilot protocol and analysis tool, not an executed real workshop pilot. See [pilot protocol](docs/PILOT_PROTOCOL.md).
