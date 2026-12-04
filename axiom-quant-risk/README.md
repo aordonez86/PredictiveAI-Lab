@@ -49,3 +49,32 @@ European option pricing, portfolio risk measures and optimization, parallel benc
 ### Measured reference run
 
 At 1,000,000 paths the analytic mean is 105.12710964. Ordinary Monte Carlo estimates 105.15958089 (SE 0.02123072); antithetic estimates 105.11662584 (SE 0.00417626). The empirical estimator variance ratio is 25.84. The antithetic 95% interval happens to miss the analytic mean in this single draw; across 100 seeded trials, empirical coverage is 97/100 ordinary and 94/100 antithetic. In the recorded GNU 14.2.0 run, C++ scalar kernels were about 13.35× and 15.62× faster than the corresponding Python scalar loops. Exact timings are machine-specific.
+
+## Versions 2–5
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+./build/axiom_advanced > public/advanced.json
+```
+
+Open `/advanced.html` on the local HTTP server. Version 2 compares European call/put Black–Scholes and risk-neutral antithetic MC. Version 3 evaluates correlated three-asset synthetic returns, empirical VaR/CVaR with fractional tail mass, and exact grid optimization using separate calibration and test seeds. Version 4 compares serial vs deterministic fixed-block parallel Welford reduction. Version 5 exposes the same C++ engine to Python via pybind11.
+
+Optional binding build (Python and its development headers must be available):
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pybind11==2.13.6
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAXIOM_PYTHON=ON -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"
+cmake --build build --parallel
+PYTHONPATH=build python scripts/test_bindings.py -v
+PYTHONPATH=build python scripts/python_example.py
+```
+
+[Spanish mathematical and C++ learning guide](docs/LEARNING_GUIDE_ES.md). All inputs remain synthetic. No claims about real market risk, trading outcomes, or investment performance. The grid optimization is discrete, not a continuous solution.
+
+### Advanced measured run
+
+With S=K=100, r=5%, volatility=20%, T=1, Black–Scholes call/put values are 10.45058/5.57353; antithetic MC values are 10.44504/5.57078. In the 50,000 reserved synthetic portfolio scenarios the equal allocation has CVaR95 22.66% and mean return 7.21%; the grid-selected weights (0.6, 0.3, 0.1) have CVaR95 20.40% and mean return 5.59%. Lower tail risk comes with lower simulated mean return. The advanced benchmark records observed thread scaling; the one-worker blocked algorithm may be slower than serial.
