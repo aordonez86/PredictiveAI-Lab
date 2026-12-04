@@ -4,3 +4,5 @@ __pycache__/
 *.zip
 manifest.json
 data/
+
+local_scores.npz

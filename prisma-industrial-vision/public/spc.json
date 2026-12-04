@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "batch_size": 100,
+  "in_control_rate": 0.02,
+  "alpha": 0.01,
+  "alarm_count": 7,
+  "cases": [
+    {
+      "defect_rate": 0.02,
+      "simulated_alarm_rate": 0.0038,
+      "exact_alarm_rate": 0.00406205408010084
+    },
+    {
+      "defect_rate": 0.04,
+      "simulated_alarm_rate": 0.1102,
+      "exact_alarm_rate": 0.106392317904558
+    },
+    {
+      "defect_rate": 0.06,
+      "simulated_alarm_rate": 0.3909,
+      "exact_alarm_rate": 0.3936459674203215
+    },
+    {
+      "defect_rate": 0.1,
+      "simulated_alarm_rate": 0.8811,
+      "exact_alarm_rate": 0.8828443845641155
+    }
+  ],
+  "batches_per_case": 10000
+}

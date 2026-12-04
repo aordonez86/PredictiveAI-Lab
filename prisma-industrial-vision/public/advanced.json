@@ -1,0 +1,429 @@
+{
+  "source": "StitchingNet-Seg v5",
+  "resolution": 112,
+  "train_n": 5644,
+  "validation_n": 900,
+  "calibration_n": 900,
+  "test_n": 1768,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 1.3632275566542889,
+      "validation_loss": 1.2902406207446395
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2039212810117645,
+      "validation_loss": 1.1182945493994088
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0771125699840696,
+      "validation_loss": 1.0043978012841324
+    }
+  ],
+  "models": {
+    "unet": {
+      "threshold": 0.7999999999999999,
+      "pixel_dice": 0.3506171191253287,
+      "pixel_iou": 0.21257472912498987,
+      "defect_image_mean_dice": 0.33023751077542773,
+      "image_auroc": 0.6855168775473737,
+      "image_ap": 0.9125505284300321,
+      "confusion": [
+        147066,
+        316814,
+        227952,
+        21485960
+      ]
+    },
+    "patch_knn": {
+      "threshold": 0.3,
+      "pixel_dice": 0.18972933624511945,
+      "pixel_iou": 0.10480716505209285,
+      "defect_image_mean_dice": 0.16363384311893497,
+      "image_auroc": 0.781440654169822,
+      "image_ap": 0.9434612573737648,
+      "confusion": [
+        100345,
+        582407,
+        274673,
+        21220367
+      ]
+    }
+  },
+  "uncertainty": {
+    "calibration_n": 900,
+    "test_n": 1768,
+    "brier": 0.14819895478990147,
+    "prevalence_baseline_brier": 0.15042126696832578,
+    "stress_n": 256,
+    "stress": {
+      "clean": {
+        "threshold": 0.7999999999999999,
+        "pixel_dice": 0.351139436383795,
+        "pixel_iou": 0.21295884208285765,
+        "defect_image_mean_dice": 0.3291084800764518,
+        "image_auroc": 0.7118125298900048,
+        "image_ap": 0.9102530970254155,
+        "confusion": [
+          22011,
+          47934,
+          33413,
+          3107906
+        ]
+      },
+      "dark": {
+        "threshold": 0.7999999999999999,
+        "pixel_dice": 0.1310856372218476,
+        "pixel_iou": 0.07013999134074181,
+        "defect_image_mean_dice": 0.18762930438624112,
+        "image_auroc": 0.5222381635581061,
+        "image_ap": 0.8429995202311446,
+        "confusion": [
+          17010,
+          187091,
+          38414,
+          2968749
+        ]
+      },
+      "blur": {
+        "threshold": 0.7999999999999999,
+        "pixel_dice": 0.30895388453990325,
+        "pixel_iou": 0.18269985762975108,
+        "defect_image_mean_dice": 0.292327039956841,
+        "image_auroc": 0.6450502152080344,
+        "image_ap": 0.8838607997897625,
+        "confusion": [
+          21174,
+          60471,
+          34250,
+          3095369
+        ]
+      }
+    },
+    "mc_passes": 5,
+    "risk_coverage": [
+      {
+        "coverage": 0.25,
+        "mean_dice_loss": 0.7535553763636861
+      },
+      {
+        "coverage": 0.5,
+        "mean_dice_loss": 0.7062290880512117
+      },
+      {
+        "coverage": 0.75,
+        "mean_dice_loss": 0.7100613025067286
+      },
+      {
+        "coverage": 1.0,
+        "mean_dice_loss": 0.7307789115381655
+      }
+    ],
+    "calibration_summary": {
+      "image_bootstrap_resamples": 500,
+      "calibrated_auc": 0.6855168775473737,
+      "auc_interval": [
+        0.659156399172928,
+        0.7159270419407265
+      ],
+      "brier_interval": [
+        0.1463546340739235,
+        0.14996634560553268
+      ],
+      "reliability_bins": [
+        {
+          "lower": 0.6000000000000001,
+          "upper": 0.7000000000000001,
+          "n": 112,
+          "mean_probability": 0.6514592771741172,
+          "observed_fraction": 0.75
+        },
+        {
+          "lower": 0.7000000000000001,
+          "upper": 0.8,
+          "n": 169,
+          "mean_probability": 0.7593896353696789,
+          "observed_fraction": 0.7218934911242604
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 1487,
+          "mean_probability": 0.8317245609458295,
+          "observed_fraction": 0.8312037659717552
+        }
+      ]
+    }
+  },
+  "economics": [
+    {
+      "prevalence_sensitivity": [
+        {
+          "prevalence": 0.02,
+          "low": 0.8500000000000001,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 396.116504854369,
+          "review_fraction": 0.0,
+          "false_negative_rate": 0.9902912621359223,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.65,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 1902.8748415203831,
+            "review_fraction": 0.9450573930209405,
+            "false_negative_rate": 0.0319001386962552,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "prevalence": 0.05,
+          "low": 0.8500000000000001,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 990.2912621359224,
+          "review_fraction": 0.0,
+          "false_negative_rate": 0.9902912621359223,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.65,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 1922.8312755800991,
+            "review_fraction": 0.945465568441922,
+            "false_negative_rate": 0.0319001386962552,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "prevalence": 0.1,
+          "low": 0.75,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 1909.561532636165,
+          "review_fraction": 0.8597738315053225,
+          "false_negative_rate": 0.09500693481276005,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.65,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 1956.0919990129591,
+            "review_fraction": 0.9461458608102243,
+            "false_negative_rate": 0.0319001386962552,
+            "false_positive_rate": 0.0
+          }
+        }
+      ],
+      "quality_policy": {
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "reviews": 1754,
+        "total_cop": 3508000,
+        "mean_cop": 1984.1628959276018
+      },
+      "quality_thresholds": [
+        0.0,
+        0.8500000000000001
+      ],
+      "calibration_error_limit": 0.05,
+      "fn_cost": 20000,
+      "fp_cost": 5000,
+      "review_cost": 2000,
+      "low": 0.0,
+      "high": 0.0,
+      "binary_threshold": 0.0,
+      "test_n": 1768,
+      "review_policy": {
+        "false_accepts": 0,
+        "false_rejects": 326,
+        "reviews": 0,
+        "total_cop": 1630000,
+        "mean_cop": 921.9457013574661
+      },
+      "binary_policy": {
+        "false_accepts": 0,
+        "false_rejects": 326,
+        "reviews": 0,
+        "total_cop": 1630000,
+        "mean_cop": 921.9457013574661
+      },
+      "all_manual_cop": 3536000
+    },
+    {
+      "prevalence_sensitivity": [
+        {
+          "prevalence": 0.02,
+          "low": 0.8500000000000001,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 990.2912621359225,
+          "review_fraction": 0.0,
+          "false_negative_rate": 0.9902912621359223,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.65,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 1922.0149247381362,
+            "review_fraction": 0.9450573930209405,
+            "false_negative_rate": 0.0319001386962552,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "prevalence": 0.05,
+          "low": 0.75,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 1953.1193893961183,
+          "review_fraction": 0.8578010261821091,
+          "false_negative_rate": 0.09500693481276005,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.65,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 1970.6814836244819,
+            "review_fraction": 0.945465568441922,
+            "false_negative_rate": 0.0319001386962552,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "prevalence": 0.1,
+          "low": 0.0,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 1998.0582524271847,
+          "review_fraction": 0.9990291262135923,
+          "false_negative_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.0,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 1998.0582524271847,
+            "review_fraction": 0.9990291262135923,
+            "false_negative_rate": 0.0,
+            "false_positive_rate": 0.0
+          }
+        }
+      ],
+      "quality_policy": {
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "reviews": 1754,
+        "total_cop": 3508000,
+        "mean_cop": 1984.1628959276018
+      },
+      "quality_thresholds": [
+        0.0,
+        0.8500000000000001
+      ],
+      "calibration_error_limit": 0.05,
+      "fn_cost": 50000,
+      "fp_cost": 5000,
+      "review_cost": 2000,
+      "low": 0.0,
+      "high": 0.0,
+      "binary_threshold": 0.0,
+      "test_n": 1768,
+      "review_policy": {
+        "false_accepts": 0,
+        "false_rejects": 326,
+        "reviews": 0,
+        "total_cop": 1630000,
+        "mean_cop": 921.9457013574661
+      },
+      "binary_policy": {
+        "false_accepts": 0,
+        "false_rejects": 326,
+        "reviews": 0,
+        "total_cop": 1630000,
+        "mean_cop": 921.9457013574661
+      },
+      "all_manual_cop": 3536000
+    },
+    {
+      "prevalence_sensitivity": [
+        {
+          "prevalence": 0.02,
+          "low": 0.8500000000000001,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 396.116504854369,
+          "review_fraction": 0.0,
+          "false_negative_rate": 0.9902912621359223,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.65,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 4738.047020583204,
+            "review_fraction": 0.9450573930209405,
+            "false_negative_rate": 0.0319001386962552,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "prevalence": 0.05,
+          "low": 0.8500000000000001,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 990.2912621359224,
+          "review_fraction": 0.0,
+          "false_negative_rate": 0.9902912621359223,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.65,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 4759.2279809058655,
+            "review_fraction": 0.945465568441922,
+            "false_negative_rate": 0.0319001386962552,
+            "false_positive_rate": 0.0
+          }
+        },
+        {
+          "prevalence": 0.1,
+          "low": 0.8500000000000001,
+          "high": 0.8500000000000001,
+          "expected_cop_per_item": 1980.5825242718447,
+          "review_fraction": 0.0,
+          "false_negative_rate": 0.9902912621359223,
+          "false_positive_rate": 0.0,
+          "guarded": {
+            "low": 0.65,
+            "high": 0.8500000000000001,
+            "expected_cop_per_item": 4794.529581443631,
+            "review_fraction": 0.9461458608102243,
+            "false_negative_rate": 0.0319001386962552,
+            "false_positive_rate": 0.0
+          }
+        }
+      ],
+      "quality_policy": {
+        "false_accepts": 0,
+        "false_rejects": 0,
+        "reviews": 1754,
+        "total_cop": 8770000,
+        "mean_cop": 4960.407239819005
+      },
+      "quality_thresholds": [
+        0.0,
+        0.8500000000000001
+      ],
+      "calibration_error_limit": 0.05,
+      "fn_cost": 20000,
+      "fp_cost": 5000,
+      "review_cost": 5000,
+      "low": 0.0,
+      "high": 0.0,
+      "binary_threshold": 0.0,
+      "test_n": 1768,
+      "review_policy": {
+        "false_accepts": 0,
+        "false_rejects": 326,
+        "reviews": 0,
+        "total_cop": 1630000,
+        "mean_cop": 921.9457013574661
+      },
+      "binary_policy": {
+        "false_accepts": 0,
+        "false_rejects": 326,
+        "reviews": 0,
+        "total_cop": 1630000,
+        "mean_cop": 921.9457013574661
+      },
+      "all_manual_cop": 8840000
+    }
+  ]
+}
