@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.0.0
+
+- Add hypothetical collective procurement and commission sensitivity.
+- Calibrate empirical break-even fees and evaluate independent periods.
+- Add Shapley and max-min coalition stability audit and dashboard.
+
 ## 4.0.0
 
 - Add independent synthetic demand profiles for three businesses.

@@ -65,4 +65,4 @@ My interests combine **mathematics, data science, and real-world AI applications
 | [Strategic Simulation Lab](strategic-simulation-lab/) | Business continuity | Scenario simulation, Monte Carlo, CVaR and Pareto trade-offs | Interactive synthetic MVP |
 | [AEGIS](aegis-civil-intelligence/) | Civil-service document review | NLP similarity, synthetic holdout evaluation and human review | Offline prototype |
 | [FORTIS](fortis-service-continuity/) | Civil service continuity | Exhaustive integer allocation, Monte Carlo, CVaR and paired bootstrap | Offline synthetic MVP |
-| [VOLTIS](voltis-energy-intelligence/) | Energy analytics | Day-ahead forecasting, exact scheduling, temporal validation and hypothetical tariffs | Offline MVP with historical data |
+| [VOLTIS](voltis-energy-intelligence/) | Energy analytics | Forecasting, risk, solar storage, investment portfolios and cooperative game theory | Offline MVP v5.0 |

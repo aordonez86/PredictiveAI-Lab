@@ -74,3 +74,11 @@ python src/portfolio.py
 ```
 
 Open [public/portfolio.html](public/portfolio.html) through the local HTTP server. Three synthetic businesses share a hypothetical capital budget. Exact enumeration compares equal individual ceilings and pooled allocation, selecting on calibration days and evaluating on independently generated days. There is no shared electrical network or market participation. See [portfolio model](docs/PORTFOLIO_MODEL.md).
+
+## Version 5: cooperative procurement economics
+
+```sh
+python src/aggregation.py
+```
+
+Open [public/aggregation.html](public/aggregation.html) through the local HTTP server. The new simulator uses a synthetic group discount, commission sensitivity, an empirical break-even fee selection rule, exact Shapley values and a max-min coalition-slack linear program. It evaluates 120 independent synthetic periods and reports customer savings separately from aggregator margin. Under the base assumptions, the selected 20% fee covers the illustrative operating cost on 119 of 120 test periods; a 50% discount reduction eliminates that viability. See [aggregation model](docs/AGGREGATION_MODEL.md).
