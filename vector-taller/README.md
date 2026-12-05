@@ -46,3 +46,37 @@ Measured with GNU C++ 14.2 on the original corpus. See results.json. Expansion i
 All data are original synthetic examples distributed under the accompanying MIT license. The cards are illustrative and require workshop review before operational use. No employee or customer data are used. This is lexical information retrieval; no trained embedding model or LLM is included. Spanish normalization supports common precomposed accents, not arbitrary Unicode normalization. No stemming, phrase model, persistent index or production UI. The small dataset cannot establish real-world accuracy or scalability.
 
 See [Spanish learning guide](docs/LEARNING_ES.md).
+
+## Version 5.0 — semantic retrieval laboratory
+
+The original C++ and Rust commands above remain supported. The new local app adds character-trigram and word TF-IDF, a 24-dimensional truncated singular-value decomposition (LSA), exact dense cosine retrieval, and approximate candidate selection using 12 random hyperplanes. Python/NumPy implements the new dense path; the lexical API invokes the original C++ executable. Rust validates the input before building the persistent index.
+
+```sh
+python -m pip install -r requirements.txt
+python -m vector.build --corpus /tmp/vector-cards.tsv
+python -m vector.server --corpus /tmp/vector-cards.tsv --lexical-binary /tmp/vector-search
+```
+
+Open http://127.0.0.1:8000. To evaluate and test:
+
+```sh
+python -m vector.evaluate
+VECTOR_BINARY=/tmp/vector-search python -m unittest discover -s tests -p 'test_v5.py'
+```
+
+| Test method | Recall@3 | MRR@3 | Exact top-3 overlap | Mean candidates |
+|---|---:|---:|---:|---:|
+| C++ lexical + glossary | .80 | .80 | — | 40 |
+| Exact LSA | .90 | .90 | 1.00 | 40 |
+| Approximate LSA | 1.00 | .9333 | .7667 | 12 |
+
+Approximate retrieval removed some high-ranked exact hits, accidentally improving relevance on this tiny split. It scans every binary signature and reranks only 12 candidates, so it does not establish sublinear search or a production speedup. Original test labels were already visible during version 5 development; these are retrospective comparisons, not independent validation. Raw local timings in results-v5.json are illustrative and hardware-dependent.
+
+The evidence endpoint returns a verbatim source card and identifier when top similarity reaches an experimental .45 threshold; otherwise it abstains. This extractive approach provides grounded evidence without invoking an LLM. The threshold is not calibrated and a wrong card can pass it. The local HTTP service has no authentication, and binds to loopback only; production hosting requires further work.
+
+Persistent NPZ uses no pickle, stores a corpus hash and rejects stale data. Rebuild after changing the corpus. Only load indexes created locally; they are not signed. The dashboard exposes lexical and both LSA modes.
+
+Research references:
+- [Scikit-learn LSA documentation](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html)
+- [Citation evaluation research](https://aclanthology.org/2024.konvens-main.6/)
+- [Charikar, random-hyperplane hashing (2002)](https://www.cs.princeton.edu/courses/archive/spring04/cos598B/bib/CharikarEstim.pdf)

@@ -21,3 +21,11 @@ jobs:
       - run: g++ -std=c++20 -O2 -Wall -Wextra -Werror src/search.cpp -o /tmp/vector-search
       - run: python3 tests/evaluate.py /tmp/vector-search /tmp/vector-cards.tsv > /tmp/vector-results.json
       - run: diff -u results.json /tmp/vector-results.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m vector.build --corpus /tmp/vector-cards.tsv
+      - run: VECTOR_BINARY=/tmp/vector-search python -m unittest discover -s tests -p 'test_v5.py'
+      - run: python -m vector.evaluate
+      - run: node --check web/app.js
