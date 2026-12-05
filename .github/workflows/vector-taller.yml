@@ -1,0 +1,23 @@
+name: VECTOR Taller
+on:
+  push:
+    paths: ['vector-taller/**', '.github/workflows/vector-taller.yml']
+  pull_request:
+    paths: ['vector-taller/**', '.github/workflows/vector-taller.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vector-taller
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable && rustup default stable
+      - run: cargo test --locked --manifest-path rust/Cargo.toml
+      - run: cargo run --locked --quiet --manifest-path rust/Cargo.toml -- data/cards.tsv > /tmp/vector-cards.tsv
+      - run: cmp data/cards.tsv /tmp/vector-cards.tsv
+      - run: g++ -std=c++20 -O2 -Wall -Wextra -Werror src/search.cpp -o /tmp/vector-search
+      - run: python3 tests/evaluate.py /tmp/vector-search /tmp/vector-cards.tsv > /tmp/vector-results.json
+      - run: diff -u results.json /tmp/vector-results.json

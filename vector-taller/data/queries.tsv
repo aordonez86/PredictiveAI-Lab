@@ -1,0 +1,31 @@
+split	id	query
+dev	C01	arrugas no deseadas costura
+dev	C02	embeber copa manga
+dev	C03	máquina omite puntadas
+dev	C04	se rompe hilo arriba
+dev	C05	canilla hilo inferior roto
+dev	C06	costura se abre
+dev	C07	hilos separados junto unión
+dev	C08	grasa máquina tela
+dev	C09	color diferente entre lotes
+dev	C10	prenda se achica lavado
+dev	C11	prenda torcida urdimbre
+dev	C12	bolitas roce
+dev	C13	borde se deshilacha
+dev	C14	cremallera ondulada
+dev	C15	cierre trabado cursor
+dev	C16	botón se desprende
+dev	C17	ojal abertura deformada
+dev	C18	bajo desnivelado
+dev	C19	puntas cuello diferentes
+dev	C20	bolsillo fuera de marca
+test	C01	la costura queda recogida
+test	C02	quiero recoger la manga en la copa
+test	C40	fruncir falda decorativa
+test	C21	fusión entretela no pega
+test	C22	tela queda brillante al planchar
+test	C23	perforaciones aguja
+test	C25	patrón corte dimensión errada
+test	C29	dirección pelo piezas
+test	C33	elástico girado dentro del canal
+test	C35	interior forro sin holgura

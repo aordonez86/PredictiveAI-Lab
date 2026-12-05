@@ -1,0 +1,41 @@
+id	title	text
+C01	Fruncido involuntario	La costura presenta arrugas no deseadas. Revisar tensión del hilo, presión del prensatelas y alimentación diferencial.
+C02	Embeber copa de manga	Distribuir el exceso de tela de la copa entre piquetes con puntadas largas sin formar pliegues visibles.
+C03	Puntadas saltadas	Revisar aguja doblada, tamaño de aguja y compatibilidad con tejido elástico.
+C04	Rotura del hilo superior	Comprobar enhebrado, rebabas en guías y tensión superior.
+C05	Rotura del hilo inferior	Inspeccionar bobina, canilla y recorrido del hilo inferior.
+C06	Costura abierta	Verificar margen de costura y remate en los extremos.
+C07	Deslizamiento de hilos	Examinar separación de trama junto a la unión y densidad del tejido.
+C08	Manchas de aceite	Separar la pieza, revisar lubricación y registrar máquina de origen.
+C09	Diferencia de tono	Separar lotes de tintura y comprobar color bajo iluminación uniforme.
+C10	Encogimiento	Medir dimensiones antes y después del lavado según protocolo del tejido.
+C11	Torsión de prenda	Comprobar alineación de urdimbre y patrón respecto al hilo.
+C12	Pilling	Evaluar formación de bolitas superficiales por roce durante el uso.
+C13	Deshilachado	Revisar terminación del borde cortado y sobrehilado.
+C14	Cremallera ondulada	Comprobar longitud de cinta y estabilidad de abertura antes de coser.
+C15	Cremallera atascada	Inspeccionar dientes, cursor y tela atrapada en cierre.
+C16	Botón suelto	Verificar puntadas de fijación, remate y resistencia del botón.
+C17	Ojal deformado	Comprobar estabilizador, densidad de puntada y abertura.
+C18	Dobladillo desigual	Medir altura del bajo sobre superficie nivelada y revisar marcado.
+C19	Cuello asimétrico	Comparar puntas del cuello y piquetes en ambos lados.
+C20	Bolsillo desalineado	Verificar posición del bolsillo respecto a marcas del patrón.
+C21	Entretela despegada	Comprobar adhesión de entretela y parámetros de termofijado.
+C22	Brillo por planchado	Revisar marcas brillantes de presión y protección durante planchado.
+C23	Agujero de aguja	Inspeccionar perforaciones permanentes y punta adecuada para tejido.
+C24	Marca de tiza	Comprobar método de eliminación del marcado en retal de prueba.
+C25	Corte fuera de talla	Comparar dimensiones cortadas con tolerancias y patrón aprobado.
+C26	Piquete excesivo	Inspeccionar profundidad de muesca y margen restante.
+C27	Estampado discontinuo	Alinear dibujo de estampado en uniones visibles.
+C28	Rayas desalineadas	Emparejar líneas de rayas entre piezas antes de unir.
+C29	Tejido con pelo	Orientar todas las piezas según dirección del pelo.
+C30	Costura gruesa	Revisar acumulación de capas y escalonado de márgenes.
+C31	Pespunte irregular	Comprobar distancia del pespunte al borde y guía de costura.
+C32	Puntada floja	Revisar equilibrio entre tensión superior e inferior.
+C33	Elástico retorcido	Comprobar orientación del elástico en canal antes de cerrar.
+C34	Pinza con pico	Reducir transición brusca al extremo de la pinza y revisar planchado.
+C35	Forro tirante	Revisar holgura del forro respecto a prenda exterior.
+C36	Barra de refuerzo	Verificar ubicación y densidad de presilla en zonas de carga.
+C37	Etiqueta incorrecta	Contrastar talla y composición de etiqueta con orden de producción.
+C38	Medida fuera de tolerancia	Medir prenda terminada según ficha dimensional.
+C39	Pliegue intencional	Marcar dobleces y fijar pliegues según diseño aprobado.
+C40	Recogido decorativo	Distribuir frunces visibles de manera uniforme según diseño de falda.

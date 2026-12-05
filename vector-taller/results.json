@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "dev": {
+      "queries": 20,
+      "recall_at_3": 1.0,
+      "mrr_at_3": 0.9083333333333334,
+      "misses": []
+    },
+    "test": {
+      "queries": 10,
+      "recall_at_3": 0.8,
+      "mrr_at_3": 0.8,
+      "misses": [
+        "C01",
+        "C22"
+      ]
+    }
+  },
+  "expanded": {
+    "dev": {
+      "queries": 20,
+      "recall_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "misses": []
+    },
+    "test": {
+      "queries": 10,
+      "recall_at_3": 0.8,
+      "mrr_at_3": 0.8,
+      "misses": [
+        "C01",
+        "C22"
+      ]
+    }
+  }
+}
