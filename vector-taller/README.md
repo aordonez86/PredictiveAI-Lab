@@ -81,8 +81,12 @@ Research references:
 - [Citation evaluation research](https://aclanthology.org/2024.konvens-main.6/)
 - [Charikar, random-hyperplane hashing (2002)](https://www.cs.princeton.edu/courses/archive/spring04/cos598B/bib/CharikarEstim.pdf)
 
-### Textile stain guide (5.1)
+### Textile stain guide (5.2)
 
-The web interface includes a separate textile-care catalog of 12 stain categories. Selecting an identified stain and the care/fiber class returns an initial action, precautions and source link. Unknown, wool, silk and dry-clean-only items default to conservative professional referral. It is educational guidance, not a validated industrial cleaning procedure; garment care labels and manufacturer instructions take precedence. No chemical mixtures are recommended.
+The web interface includes a separate textile-care catalog of 20 stain categories. Selecting an identified stain and the care/fiber class returns an initial action, precautions and source link. Unknown, silk, dry-clean-only and couture items default to conservative professional referral. Wash-authorized wool has specific guidance. Age and prior heat exposure affect the advice. It is educational guidance, not a validated industrial cleaning procedure; garment care labels and manufacturer instructions take precedence. No chemical mixtures are recommended.
 
 Sources: [ACI stain guide](https://www.cleaninginstitute.org/cleaning-tips/clothes/stain-removal-guide), [DLI stain guidance](https://dlionline.org/stains/), [Woolmark wool care](https://www.woolmark.com/care/removing-stains-from-wool). Catalog entries are original Spanish summaries. The original synthetic retrieval benchmark remains comparable because the catalog is independent.
+
+International research: [IKW, German stain classification](https://www.ikw.org/haushaltspflege/services/haushaltstipps/flecken-entfernen-von-textilien-textilmoebeln-teppichen), [Kao, Japanese first-aid stain guidance](https://www.kao.com/jp/qa/detail/28818/), [GINETEX, Spanish care symbols](https://www.ginetex.es/etiquetado_productos_textiles/simbolos_de_cuidado/), [CCI, textile conservation](https://www.canada.ca/en/conservation-institute/services/care-objects/textiles-costumes/basic-care-textiles.html). Sources differ in intended use: consumer washables, wool care and museum textiles. The catalog uses conservative original summaries, not comparative efficacy trials.
+
+The stain assistant now lists 139 named materials, fibers and textile structures, plus an unknown option. The fabric selector is independent of care-label permission, age and delicate construction. Structure names without confirmed fiber composition default to conservative guidance. A wash-approved label is required before any wet-treatment guidance. The international sources are not evidence that one product is universally more effective than another.

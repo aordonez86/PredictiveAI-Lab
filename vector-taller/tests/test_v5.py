@@ -52,8 +52,8 @@ class VectorTests(unittest.TestCase):
                     self.assertEqual(json.load(response)['results'][0]['id'], 'C03')
             with urlopen(base + '/stains.json') as response:
                 cards = json.load(response)
-                self.assertEqual(len(cards), 12)
-                self.assertEqual(len({card['id'] for card in cards}), 12)
+                self.assertEqual(len(cards), 20)
+                self.assertEqual(len({card['id'] for card in cards}), 20)
             with urlopen(base + '/stains.js') as response:
                 self.assertIn(b'renderStain', response.read())
             with urlopen(base + '/') as response:

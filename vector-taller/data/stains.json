@@ -1,14 +1,182 @@
 [
- {"id":"M01","name":"Aceite y grasa","aliases":"aceite grasa mantequilla sebo lubricante","action":"Retira el exceso con papel absorbente. En tejido lavable, aplica detergente líquido de ropa según su etiqueta; lava según la etiqueta de la prenda.","avoid":"No frotes ni seques con calor mientras persista la marca.","source":"aci"},
- {"id":"M02","name":"Café y té","aliases":"café té tinto bebida marrón","action":"Absorbe el líquido y enjuaga con agua fresca si la prenda admite lavado. Aplica detergente de ropa según sus instrucciones.","avoid":"No planches ni seques con calor hasta revisar la mancha.","source":"aci"},
- {"id":"M03","name":"Vino y jugo","aliases":"vino tinto jugo fruta zumo bebidas","action":"Absorbe el derrame con un paño blanco. En prendas lavables, enjuaga con agua fresca y aplica detergente según las instrucciones del fabricante.","avoid":"No frotes ni dejes secar con calor.","source":"dli"},
- {"id":"M04","name":"Sangre","aliases":"sangre hemática proteína","action":"Si es tu propia mancha y el tejido es lavable, enjuaga con agua fría y lava según su etiqueta. Para sangre ajena o contaminación laboral, sigue el protocolo de bioseguridad del taller.","avoid":"Evita agua caliente y contacto directo con sangre de origen desconocido.","source":"aci"},
- {"id":"M05","name":"Chocolate","aliases":"chocolate cacao helado","action":"Retira suavemente los sólidos. En tejido lavable, enjuaga con agua fresca y aplica detergente de ropa autorizado por su etiqueta.","avoid":"No rasques agresivamente ni uses calor antes de comprobar el resultado.","source":"aci"},
- {"id":"M06","name":"Barro y tierra","aliases":"barro tierra lodo polvo","action":"Deja secar el barro y retira el exceso suavemente. Si el tejido admite lavado, trata con detergente y lava según su etiqueta.","avoid":"No extiendas el barro húmedo ni cepilles tejidos delicados.","source":"aci"},
- {"id":"M07","name":"Tinta","aliases":"tinta bolígrafo marcador lapicero pluma","action":"Identifica si la tinta es soluble en agua o permanente. Absorbe sin arrastrar. En tejido delicado o tinta desconocida, consulta una lavandería especializada.","avoid":"No improvises con solventes ni apliques calor.","source":"aci"},
- {"id":"M08","name":"Maquillaje","aliases":"maquillaje base labial pintalabios cosmético","action":"Retira el exceso sin extenderlo. Si la tela admite lavado, usa detergente o pretratamiento compatible según sus instrucciones.","avoid":"No frotes ni apliques productos sin probar primero en una zona oculta.","source":"aci"},
- {"id":"M09","name":"Sudor y desodorante","aliases":"sudor desodorante axila amarillento","action":"En prendas lavables, pretrata con detergente de ropa compatible y lava según la etiqueta. Si hay decoloración persistente, solicita evaluación.","avoid":"No presupongas que toda marca amarilla se puede eliminar.","source":"aci"},
- {"id":"M10","name":"Adhesivo y pegamento","aliases":"pegamento adhesivo cola goma etiqueta","action":"Identifica el adhesivo y revisa su ficha técnica. Retira únicamente material suelto sin dañar la fibra. Para residuos adheridos, consulta un especialista.","avoid":"No uses solventes improvisados ni calor; podrían dañar el tejido.","source":"dli"},
- {"id":"M11","name":"Óxido","aliases":"óxido herrumbre metal naranja","action":"Separa la prenda y comprueba si la marca proviene de metal. Consulta tratamiento especializado compatible con la fibra.","avoid":"No uses blanqueador con cloro sobre óxido ni mezcles productos.","source":"aci"},
- {"id":"M12","name":"Mancha sin identificar","aliases":"desconocida marca misterio mancha sin identificar","action":"Registra color, origen probable, antigüedad y etiqueta de cuidado. Absorbe derrames recientes con un paño blanco seco y consulta un especialista antes de tratar.","avoid":"No apliques productos al azar, calor ni fricción.","source":"dli"}
+  {
+    "id": "M01",
+    "name": "Grasa / aceite",
+    "aliases": "aceite grasa mantequilla sebo lubricante",
+    "action": "Retira el exceso con una cuchara roma o paño absorbente. Aplica un pretratador para grasa o detergente líquido apto para la prenda, respetando su etiqueta. Lava y comprueba el resultado antes de secar.",
+    "avoid": "No frotes ni seques con calor mientras persista la marca.",
+    "source": "ikw",
+    "wool_action": "Si es lana lavable, retira el exceso y usa únicamente un detergente aprobado para lana según sus instrucciones. Si queda un halo graso, deriva a limpieza profesional."
+  },
+  {
+    "id": "M02",
+    "name": "Café negro y té",
+    "aliases": "café té tinto bebida marrón",
+    "action": "Absorbe el exceso y enjuaga con agua fría desde el reverso si la tela admite lavado. Pretrata con detergente compatible y lava según la etiqueta.",
+    "avoid": "No planches ni seques con calor hasta revisar la mancha.",
+    "source": "wool",
+    "wool_action": "En lana lavable, diluye la mancha con agua fría y usa detergente para lana según la etiqueta. Si persiste, deriva."
+  },
+  {
+    "id": "M03",
+    "name": "Vino y jugo",
+    "aliases": "vino tinto jugo fruta zumo bebidas",
+    "action": "Absorbe con un paño blanco y transfiere la marca desde el reverso con agua fresca si el tejido lo admite. Lava con detergente compatible.",
+    "avoid": "No frotes ni dejes secar con calor.",
+    "source": "kao",
+    "wool_action": "En lana lavable, enjuaga el exceso y aplica una solución diluida de detergente aprobado para lana según sus instrucciones."
+  },
+  {
+    "id": "M04",
+    "name": "Sangre",
+    "aliases": "sangre hemática proteína",
+    "action": "Para una mancha propia, enjuaga con agua fría desde el reverso y usa un detergente compatible con la etiqueta. Para sangre ajena, evita contacto y sigue el protocolo de bioseguridad.",
+    "avoid": "Evita agua caliente y contacto directo con sangre de origen desconocido.",
+    "source": "aci",
+    "wool_action": "Para lana lavable y sangre propia, absorbe sin frotar y consulta las instrucciones de cuidado para detergente de lana. Para sangre ajena, sigue el protocolo de bioseguridad."
+  },
+  {
+    "id": "M05",
+    "name": "Chocolate y bebidas con leche",
+    "aliases": "chocolate cacao helado",
+    "action": "Retira sólidos sin arrastrar. Absorbe la grasa, enjuaga con agua fresca si es lavable y pretrata con detergente compatible.",
+    "avoid": "No rasques agresivamente ni uses calor antes de comprobar el resultado.",
+    "source": "wool",
+    "wool_action": "Para lana lavable, aplica suavemente detergente diluido aprobado para lana alrededor del borde y absorbe con un paño."
+  },
+  {
+    "id": "M06",
+    "name": "Barro y tierra",
+    "aliases": "barro tierra lodo polvo",
+    "action": "Deja secar el barro y retira el exceso suavemente. Si el tejido admite lavado, trata con detergente y lava según su etiqueta.",
+    "avoid": "No extiendas el barro húmedo ni cepilles tejidos delicados.",
+    "source": "aci",
+    "wool_action": "Absorbe el exceso sin frotar y consulta limpieza profesional si la mancha persiste. Verifica las instrucciones específicas de lana."
+  },
+  {
+    "id": "M07",
+    "name": "Tinta",
+    "aliases": "tinta bolígrafo marcador lapicero pluma",
+    "action": "Identifica si la tinta es acuosa o permanente. Para tinta acuosa en tejido lavable, usa detergente compatible y absorbe con un paño blanco. La tinta permanente requiere tratamiento especializado.",
+    "avoid": "No improvises con solventes ni apliques calor.",
+    "source": "wool",
+    "wool_action": "La tinta acuosa puede tratarse con detergente diluido aprobado para lana si la etiqueta permite lavado. La tinta permanente debe evaluarla un especialista."
+  },
+  {
+    "id": "M08",
+    "name": "Maquillaje",
+    "aliases": "maquillaje base labial pintalabios cosmético",
+    "action": "Retira el exceso sin extenderlo. Si la tela admite lavado, usa detergente o pretratamiento compatible según sus instrucciones.",
+    "avoid": "No frotes ni apliques productos sin probar primero en una zona oculta.",
+    "source": "aci",
+    "wool_action": "Absorbe el exceso sin frotar y consulta limpieza profesional si la mancha persiste. Verifica las instrucciones específicas de lana."
+  },
+  {
+    "id": "M09",
+    "name": "Sudor y desodorante",
+    "aliases": "sudor desodorante axila amarillento",
+    "action": "En prendas lavables, pretrata con detergente de ropa compatible y lava según la etiqueta. Si hay decoloración persistente, solicita evaluación.",
+    "avoid": "No presupongas que toda marca amarilla se puede eliminar.",
+    "source": "aci",
+    "wool_action": "Absorbe el exceso sin frotar y consulta limpieza profesional si la mancha persiste. Verifica las instrucciones específicas de lana."
+  },
+  {
+    "id": "M10",
+    "name": "Adhesivo y pegamento",
+    "aliases": "pegamento adhesivo cola goma etiqueta",
+    "action": "Identifica el adhesivo y revisa su ficha técnica. Retira únicamente material suelto sin dañar la fibra. Para residuos adheridos, consulta un especialista.",
+    "avoid": "No uses solventes improvisados ni calor; podrían dañar el tejido.",
+    "source": "dli",
+    "wool_action": "Absorbe el exceso sin frotar y consulta limpieza profesional si la mancha persiste. Verifica las instrucciones específicas de lana."
+  },
+  {
+    "id": "M11",
+    "name": "Óxido",
+    "aliases": "óxido herrumbre metal naranja",
+    "action": "Separa la prenda y comprueba si la marca proviene de metal. Consulta tratamiento especializado compatible con la fibra.",
+    "avoid": "No uses blanqueador con cloro sobre óxido ni mezcles productos.",
+    "source": "aci",
+    "wool_action": "Absorbe el exceso sin frotar y consulta limpieza profesional si la mancha persiste. Verifica las instrucciones específicas de lana."
+  },
+  {
+    "id": "M12",
+    "name": "Mancha sin identificar",
+    "aliases": "desconocida marca misterio mancha sin identificar",
+    "action": "Registra color, origen probable, antigüedad y etiqueta de cuidado. Absorbe derrames recientes con un paño blanco seco y consulta un especialista antes de tratar.",
+    "avoid": "No apliques productos al azar, calor ni fricción.",
+    "source": "dli",
+    "wool_action": "Absorbe el exceso sin frotar y consulta limpieza profesional si la mancha persiste. Verifica las instrucciones específicas de lana."
+  },
+  {
+    "id": "M13",
+    "name": "Hierba y vegetación",
+    "aliases": "hierba pasto césped clorofila",
+    "action": "Retira restos vegetales y pretrata con un producto específico compatible con tejido lavable. Lava según la etiqueta.",
+    "avoid": "No uses remedios ácidos ni frotes enérgicamente.",
+    "source": "ikw",
+    "wool_action": "Evalúa la compatibilidad con la etiqueta. Absorbe sin frotar y deriva si el origen o acabado es incierto."
+  },
+  {
+    "id": "M14",
+    "name": "Hollín y polvo de carbón",
+    "aliases": "hollín carbón humo polvo negro",
+    "action": "Evita extender partículas. Separa el artículo y solicita evaluación especializada si la contaminación es importante.",
+    "avoid": "No humedezcas ni frotes a ciegas.",
+    "source": "ikw",
+    "wool_action": "Evalúa la compatibilidad con la etiqueta. Absorbe sin frotar y deriva si el origen o acabado es incierto."
+  },
+  {
+    "id": "M15",
+    "name": "Cera",
+    "aliases": "cera vela parafina",
+    "action": "Deja solidificar y retira solamente el exceso superficial con una herramienta roma sin forzar. Consulta un especialista para residuos en la fibra.",
+    "avoid": "Evita aplicar calor sin conocer el acabado y la etiqueta.",
+    "source": "ikw",
+    "wool_action": "Evalúa la compatibilidad con la etiqueta. Absorbe sin frotar y deriva si el origen o acabado es incierto."
+  },
+  {
+    "id": "M16",
+    "name": "Huevo y leche",
+    "aliases": "huevo leche proteína lácteo",
+    "action": "Retira el exceso, enjuaga con agua fría si es lavable y pretrata con detergente compatible. Lava según la etiqueta.",
+    "avoid": "Evita calor inicial. En fibras proteicas, usa únicamente productos indicados para ellas.",
+    "source": "ikw",
+    "wool_action": "Evalúa la compatibilidad con la etiqueta. Absorbe sin frotar y deriva si el origen o acabado es incierto."
+  },
+  {
+    "id": "M17",
+    "name": "Moho y humedad",
+    "aliases": "moho humedad hongos manchas almacenamiento",
+    "action": "Aísla el artículo del resto y evita dispersar residuos. Consulta una limpieza profesional o conservación textil si hay crecimiento visible o fragilidad.",
+    "avoid": "No cepilles en interiores ni mezcles productos.",
+    "source": "cci",
+    "wool_action": "Evalúa la compatibilidad con la etiqueta. Absorbe sin frotar y deriva si el origen o acabado es incierto."
+  },
+  {
+    "id": "M18",
+    "name": "Transferencia de color",
+    "aliases": "desteñido transferencia tinte migración color",
+    "action": "Separa la prenda y registra el color original. Consulta especialista en solidez del tinte antes de un tratamiento correctivo.",
+    "avoid": "Evita blanqueadores improvisados: la pérdida de tinte puede ser irreversible.",
+    "source": "cci",
+    "wool_action": "Evalúa la compatibilidad con la etiqueta. Absorbe sin frotar y deriva si el origen o acabado es incierto."
+  },
+  {
+    "id": "M19",
+    "name": "Brillo, quemadura o decoloración",
+    "aliases": "brillo plancha quemadura decoloración cloro",
+    "action": "Evalúa si es deterioro del tejido o del tinte. Consulta restauración; puede requerir reparación en vez de limpieza.",
+    "avoid": "No repitas calor ni intentes eliminarlo como suciedad.",
+    "source": "cci",
+    "wool_action": "Evalúa la compatibilidad con la etiqueta. Absorbe sin frotar y deriva si el origen o acabado es incierto."
+  },
+  {
+    "id": "M20",
+    "name": "Salsa de soja y condimentos acuosos",
+    "aliases": "soja salsa soya condimento bebida",
+    "action": "Para tejido lavable, humedece levemente con agua y transfiere a un paño absorbente desde el reverso. Retira humedad y lava según la etiqueta.",
+    "avoid": "No frotes. Si contiene aceite, trata como mancha mixta.",
+    "source": "kao",
+    "wool_action": "Evalúa la compatibilidad con la etiqueta. Absorbe sin frotar y deriva si el origen o acabado es incierto."
+  }
 ]
