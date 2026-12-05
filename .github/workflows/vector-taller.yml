@@ -29,3 +29,5 @@ jobs:
       - run: VECTOR_BINARY=/tmp/vector-search python -m unittest discover -s tests -p 'test_v5.py'
       - run: python -m vector.evaluate
       - run: node --check web/app.js
+
+      - run: node --check web/stains.js

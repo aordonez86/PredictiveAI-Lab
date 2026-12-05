@@ -50,6 +50,12 @@ class VectorTests(unittest.TestCase):
             if os.environ.get('VECTOR_BINARY'):
                 with urlopen(base + '/api/search?q=puntadas%20saltadas&mode=lexical') as response:
                     self.assertEqual(json.load(response)['results'][0]['id'], 'C03')
+            with urlopen(base + '/stains.json') as response:
+                cards = json.load(response)
+                self.assertEqual(len(cards), 12)
+                self.assertEqual(len({card['id'] for card in cards}), 12)
+            with urlopen(base + '/stains.js') as response:
+                self.assertIn(b'renderStain', response.read())
             with urlopen(base + '/') as response:
                 self.assertIn(b'VECTOR', response.read())
             with self.assertRaises(HTTPError) as error:

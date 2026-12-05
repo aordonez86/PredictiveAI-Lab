@@ -47,7 +47,9 @@ def handler(index, lexical_binary=None, corpus=None):
                     result = index.answer(query, mode)
                 body = json.dumps(result, ensure_ascii=False).encode()
                 return self.respond(200, body, 'application/json; charset=utf-8')
-            files = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'),
+            if url.path == '/stains.json':
+                return self.respond(200, (ROOT / 'data/stains.json').read_bytes(), 'application/json; charset=utf-8')
+            files = {'/stains.js': ('stains.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'),
                      '/style.css': ('style.css', 'text/css')}
             if url.path not in files:
                 return self.respond(404, b'Not found', 'text/plain')
