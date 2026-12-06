@@ -1,0 +1,7 @@
+{
+  "data": "synthetic",
+  "train": 900,
+  "test": 300,
+  "mae_baseline": 6.385123880173704,
+  "mae_regression": 1.7273403079399736
+}

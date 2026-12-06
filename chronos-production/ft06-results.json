@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/tamy0612/JSPLIB/blob/master/instances/ft06",
+  "known_optimum": 55,
+  "ordered": 71,
+  "shortest": 83,
+  "genetic": [
+    55,
+    55,
+    55,
+    58,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55
+  ]
+}

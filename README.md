@@ -69,3 +69,4 @@ My interests combine **mathematics, data science, and real-world AI applications
 | [PRISMA](prisma-industrial-vision/) | Industrial visual inspection | U-Net, patch anomaly detection, uncertainty, SPC and quality-constrained decision economics | Research MVP v5.0 (pilot protocol) |
 | [AXIOM](axiom-quant-risk/) | Quantitative research | C++20 Monte Carlo, Black-Scholes, CVaR, parallel computing and pybind11 | Research MVP v5.0 |
 | [VECTOR Taller](vector-taller/) | Garment workshop knowledge retrieval | Rust ingestion, C++20 TF-IDF, LSA, approximate retrieval, evidence API, dashboard and textile stain guide | Research MVP v5.2 |
+| [CHRONOS](chronos-production/) | Manufacturing operations | C++20 job-shop scheduling, Rust validation, genetic search, synthetic duration regression and FT06 benchmark | Research MVP v1.0 |

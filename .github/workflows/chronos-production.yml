@@ -1,0 +1,28 @@
+name: CHRONOS production scheduling
+on:
+  push:
+    paths: ['chronos-production/**', '.github/workflows/chronos-production.yml']
+  pull_request:
+    paths: ['chronos-production/**', '.github/workflows/chronos-production.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chronos-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: cargo test --locked --manifest-path rust/Cargo.toml
+      - run: cargo run --locked --quiet --manifest-path rust/Cargo.toml -- data/workshop.txt > /tmp/chronos-input.txt
+      - run: cmp data/workshop.txt /tmp/chronos-input.txt
+      - run: g++ -std=c++20 -O2 -Wall -Wextra -Werror src/main.cpp -o /tmp/chronos
+      - run: /tmp/chronos /tmp/chronos-input.txt genetic 42 100
+      - run: python tests/evaluate.py /tmp/chronos > /tmp/chronos-results.json
+      - run: pip install -r requirements.txt
+      - run: python tests/duration_model.py
+      - run: node --check web/app.js

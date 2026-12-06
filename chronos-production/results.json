@@ -1,0 +1,659 @@
+{
+  "workshop": {
+    "bound": 34,
+    "schedules": {
+      "ordered": {
+        "makespan": 48,
+        "events": [
+          {
+            "job": 0,
+            "step": 0,
+            "machine": 0,
+            "start": 0,
+            "end": 6
+          },
+          {
+            "job": 0,
+            "step": 1,
+            "machine": 1,
+            "start": 6,
+            "end": 10
+          },
+          {
+            "job": 0,
+            "step": 2,
+            "machine": 2,
+            "start": 10,
+            "end": 18
+          },
+          {
+            "job": 0,
+            "step": 3,
+            "machine": 3,
+            "start": 18,
+            "end": 21
+          },
+          {
+            "job": 1,
+            "step": 0,
+            "machine": 0,
+            "start": 6,
+            "end": 9
+          },
+          {
+            "job": 1,
+            "step": 1,
+            "machine": 2,
+            "start": 18,
+            "end": 23
+          },
+          {
+            "job": 1,
+            "step": 2,
+            "machine": 1,
+            "start": 23,
+            "end": 30
+          },
+          {
+            "job": 1,
+            "step": 3,
+            "machine": 3,
+            "start": 30,
+            "end": 32
+          },
+          {
+            "job": 2,
+            "step": 0,
+            "machine": 1,
+            "start": 0,
+            "end": 4
+          },
+          {
+            "job": 2,
+            "step": 1,
+            "machine": 0,
+            "start": 9,
+            "end": 17
+          },
+          {
+            "job": 2,
+            "step": 2,
+            "machine": 3,
+            "start": 21,
+            "end": 26
+          },
+          {
+            "job": 2,
+            "step": 3,
+            "machine": 2,
+            "start": 26,
+            "end": 32
+          },
+          {
+            "job": 3,
+            "step": 0,
+            "machine": 2,
+            "start": 0,
+            "end": 7
+          },
+          {
+            "job": 3,
+            "step": 1,
+            "machine": 0,
+            "start": 17,
+            "end": 21
+          },
+          {
+            "job": 3,
+            "step": 2,
+            "machine": 1,
+            "start": 30,
+            "end": 33
+          },
+          {
+            "job": 3,
+            "step": 3,
+            "machine": 3,
+            "start": 33,
+            "end": 37
+          },
+          {
+            "job": 4,
+            "step": 0,
+            "machine": 0,
+            "start": 21,
+            "end": 26
+          },
+          {
+            "job": 4,
+            "step": 1,
+            "machine": 1,
+            "start": 33,
+            "end": 39
+          },
+          {
+            "job": 4,
+            "step": 2,
+            "machine": 3,
+            "start": 39,
+            "end": 42
+          },
+          {
+            "job": 4,
+            "step": 3,
+            "machine": 2,
+            "start": 42,
+            "end": 46
+          },
+          {
+            "job": 5,
+            "step": 0,
+            "machine": 1,
+            "start": 10,
+            "end": 13
+          },
+          {
+            "job": 5,
+            "step": 1,
+            "machine": 2,
+            "start": 32,
+            "end": 36
+          },
+          {
+            "job": 5,
+            "step": 2,
+            "machine": 0,
+            "start": 36,
+            "end": 43
+          },
+          {
+            "job": 5,
+            "step": 3,
+            "machine": 3,
+            "start": 43,
+            "end": 48
+          }
+        ]
+      },
+      "shortest": {
+        "makespan": 53,
+        "events": [
+          {
+            "job": 1,
+            "step": 0,
+            "machine": 0,
+            "start": 0,
+            "end": 3
+          },
+          {
+            "job": 5,
+            "step": 0,
+            "machine": 1,
+            "start": 0,
+            "end": 3
+          },
+          {
+            "job": 2,
+            "step": 0,
+            "machine": 1,
+            "start": 3,
+            "end": 7
+          },
+          {
+            "job": 5,
+            "step": 1,
+            "machine": 2,
+            "start": 3,
+            "end": 7
+          },
+          {
+            "job": 1,
+            "step": 1,
+            "machine": 2,
+            "start": 7,
+            "end": 12
+          },
+          {
+            "job": 4,
+            "step": 0,
+            "machine": 0,
+            "start": 3,
+            "end": 8
+          },
+          {
+            "job": 0,
+            "step": 0,
+            "machine": 0,
+            "start": 8,
+            "end": 14
+          },
+          {
+            "job": 0,
+            "step": 1,
+            "machine": 1,
+            "start": 14,
+            "end": 18
+          },
+          {
+            "job": 4,
+            "step": 1,
+            "machine": 1,
+            "start": 8,
+            "end": 14
+          },
+          {
+            "job": 4,
+            "step": 2,
+            "machine": 3,
+            "start": 14,
+            "end": 17
+          },
+          {
+            "job": 4,
+            "step": 3,
+            "machine": 2,
+            "start": 17,
+            "end": 21
+          },
+          {
+            "job": 1,
+            "step": 2,
+            "machine": 1,
+            "start": 18,
+            "end": 25
+          },
+          {
+            "job": 1,
+            "step": 3,
+            "machine": 3,
+            "start": 25,
+            "end": 27
+          },
+          {
+            "job": 3,
+            "step": 0,
+            "machine": 2,
+            "start": 21,
+            "end": 28
+          },
+          {
+            "job": 3,
+            "step": 1,
+            "machine": 0,
+            "start": 28,
+            "end": 32
+          },
+          {
+            "job": 3,
+            "step": 2,
+            "machine": 1,
+            "start": 32,
+            "end": 35
+          },
+          {
+            "job": 3,
+            "step": 3,
+            "machine": 3,
+            "start": 35,
+            "end": 39
+          },
+          {
+            "job": 5,
+            "step": 2,
+            "machine": 0,
+            "start": 14,
+            "end": 21
+          },
+          {
+            "job": 5,
+            "step": 3,
+            "machine": 3,
+            "start": 27,
+            "end": 32
+          },
+          {
+            "job": 0,
+            "step": 2,
+            "machine": 2,
+            "start": 28,
+            "end": 36
+          },
+          {
+            "job": 0,
+            "step": 3,
+            "machine": 3,
+            "start": 39,
+            "end": 42
+          },
+          {
+            "job": 2,
+            "step": 1,
+            "machine": 0,
+            "start": 32,
+            "end": 40
+          },
+          {
+            "job": 2,
+            "step": 2,
+            "machine": 3,
+            "start": 42,
+            "end": 47
+          },
+          {
+            "job": 2,
+            "step": 3,
+            "machine": 2,
+            "start": 47,
+            "end": 53
+          }
+        ]
+      },
+      "genetic": {
+        "makespan": 39,
+        "events": [
+          {
+            "job": 1,
+            "step": 0,
+            "machine": 0,
+            "start": 0,
+            "end": 3
+          },
+          {
+            "job": 0,
+            "step": 0,
+            "machine": 0,
+            "start": 3,
+            "end": 9
+          },
+          {
+            "job": 0,
+            "step": 1,
+            "machine": 1,
+            "start": 9,
+            "end": 13
+          },
+          {
+            "job": 0,
+            "step": 2,
+            "machine": 2,
+            "start": 13,
+            "end": 21
+          },
+          {
+            "job": 0,
+            "step": 3,
+            "machine": 3,
+            "start": 21,
+            "end": 24
+          },
+          {
+            "job": 2,
+            "step": 0,
+            "machine": 1,
+            "start": 0,
+            "end": 4
+          },
+          {
+            "job": 3,
+            "step": 0,
+            "machine": 2,
+            "start": 0,
+            "end": 7
+          },
+          {
+            "job": 1,
+            "step": 1,
+            "machine": 2,
+            "start": 7,
+            "end": 12
+          },
+          {
+            "job": 3,
+            "step": 1,
+            "machine": 0,
+            "start": 9,
+            "end": 13
+          },
+          {
+            "job": 3,
+            "step": 2,
+            "machine": 1,
+            "start": 13,
+            "end": 16
+          },
+          {
+            "job": 4,
+            "step": 0,
+            "machine": 0,
+            "start": 13,
+            "end": 18
+          },
+          {
+            "job": 4,
+            "step": 1,
+            "machine": 1,
+            "start": 18,
+            "end": 24
+          },
+          {
+            "job": 1,
+            "step": 2,
+            "machine": 1,
+            "start": 24,
+            "end": 31
+          },
+          {
+            "job": 2,
+            "step": 1,
+            "machine": 0,
+            "start": 18,
+            "end": 26
+          },
+          {
+            "job": 3,
+            "step": 3,
+            "machine": 3,
+            "start": 16,
+            "end": 20
+          },
+          {
+            "job": 4,
+            "step": 2,
+            "machine": 3,
+            "start": 24,
+            "end": 27
+          },
+          {
+            "job": 2,
+            "step": 2,
+            "machine": 3,
+            "start": 27,
+            "end": 32
+          },
+          {
+            "job": 1,
+            "step": 3,
+            "machine": 3,
+            "start": 32,
+            "end": 34
+          },
+          {
+            "job": 2,
+            "step": 3,
+            "machine": 2,
+            "start": 32,
+            "end": 38
+          },
+          {
+            "job": 4,
+            "step": 3,
+            "machine": 2,
+            "start": 27,
+            "end": 31
+          },
+          {
+            "job": 5,
+            "step": 0,
+            "machine": 1,
+            "start": 4,
+            "end": 7
+          },
+          {
+            "job": 5,
+            "step": 1,
+            "machine": 2,
+            "start": 21,
+            "end": 25
+          },
+          {
+            "job": 5,
+            "step": 2,
+            "machine": 0,
+            "start": 26,
+            "end": 33
+          },
+          {
+            "job": 5,
+            "step": 3,
+            "machine": 3,
+            "start": 34,
+            "end": 39
+          }
+        ]
+      }
+    }
+  },
+  "synthetic_benchmark": [
+    {
+      "instance": 0,
+      "bound": 76,
+      "ordered": 115,
+      "shortest": 134,
+      "genetic": [
+        79,
+        82,
+        82,
+        81,
+        79
+      ]
+    },
+    {
+      "instance": 1,
+      "bound": 74,
+      "ordered": 102,
+      "shortest": 87,
+      "genetic": [
+        74,
+        74,
+        74,
+        74,
+        74
+      ]
+    },
+    {
+      "instance": 2,
+      "bound": 83,
+      "ordered": 140,
+      "shortest": 149,
+      "genetic": [
+        93,
+        92,
+        93,
+        94,
+        94
+      ]
+    },
+    {
+      "instance": 3,
+      "bound": 89,
+      "ordered": 122,
+      "shortest": 144,
+      "genetic": [
+        89,
+        93,
+        91,
+        92,
+        92
+      ]
+    },
+    {
+      "instance": 4,
+      "bound": 88,
+      "ordered": 129,
+      "shortest": 125,
+      "genetic": [
+        88,
+        88,
+        88,
+        88,
+        88
+      ]
+    },
+    {
+      "instance": 5,
+      "bound": 93,
+      "ordered": 146,
+      "shortest": 133,
+      "genetic": [
+        97,
+        95,
+        95,
+        95,
+        94
+      ]
+    },
+    {
+      "instance": 6,
+      "bound": 76,
+      "ordered": 126,
+      "shortest": 120,
+      "genetic": [
+        84,
+        79,
+        84,
+        79,
+        81
+      ]
+    },
+    {
+      "instance": 7,
+      "bound": 84,
+      "ordered": 104,
+      "shortest": 133,
+      "genetic": [
+        84,
+        84,
+        84,
+        84,
+        84
+      ]
+    },
+    {
+      "instance": 8,
+      "bound": 80,
+      "ordered": 141,
+      "shortest": 142,
+      "genetic": [
+        90,
+        90,
+        90,
+        90,
+        90
+      ]
+    },
+    {
+      "instance": 9,
+      "bound": 72,
+      "ordered": 105,
+      "shortest": 129,
+      "genetic": [
+        78,
+        79,
+        77,
+        79,
+        79
+      ]
+    }
+  ],
+  "mean_relative_reduction_vs_best_baseline": 0.27428814548388486
+}
