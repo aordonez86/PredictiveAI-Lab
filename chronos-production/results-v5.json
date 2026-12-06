@@ -1,0 +1,909 @@
+{
+  "paired_comparison": {
+    "mean_cost_reduction": 125.37,
+    "bootstrap_95_interval": [
+      73.466,
+      176.7225
+    ],
+    "robust_wins": 70
+  },
+  "scenario": {
+    "description": "Synthetic small manufacturing workshop; time in minutes",
+    "jobs": [
+      {
+        "id": 0,
+        "release": 0,
+        "due": 125,
+        "priority": 3,
+        "quantity": 6,
+        "complexity": 2
+      },
+      {
+        "id": 1,
+        "release": 0,
+        "due": 155,
+        "priority": 1,
+        "quantity": 8,
+        "complexity": 3
+      },
+      {
+        "id": 2,
+        "release": 10,
+        "due": 145,
+        "priority": 2,
+        "quantity": 5,
+        "complexity": 4
+      },
+      {
+        "id": 3,
+        "release": 0,
+        "due": 190,
+        "priority": 1,
+        "quantity": 10,
+        "complexity": 2
+      },
+      {
+        "id": 4,
+        "release": 15,
+        "due": 160,
+        "priority": 2,
+        "quantity": 7,
+        "complexity": 3
+      },
+      {
+        "id": 5,
+        "release": 5,
+        "due": 140,
+        "priority": 3,
+        "quantity": 5,
+        "complexity": 2
+      }
+    ],
+    "workers": [
+      {
+        "id": 0,
+        "skills": [
+          0,
+          1
+        ],
+        "shifts": [
+          [
+            0,
+            120
+          ],
+          [
+            145,
+            300
+          ],
+          [
+            330,
+            600
+          ]
+        ]
+      },
+      {
+        "id": 1,
+        "skills": [
+          1,
+          2,
+          3
+        ],
+        "shifts": [
+          [
+            0,
+            135
+          ],
+          [
+            155,
+            300
+          ],
+          [
+            330,
+            600
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "skills": [
+          0,
+          2,
+          3
+        ],
+        "shifts": [
+          [
+            15,
+            140
+          ],
+          [
+            160,
+            300
+          ],
+          [
+            330,
+            600
+          ]
+        ]
+      }
+    ],
+    "objective": {
+      "makespan": 1,
+      "weighted_tardiness": 2
+    },
+    "downtime_probability": 0.3,
+    "duration_noise_sd": 0.18
+  },
+  "duration_model": {
+    "train": 900,
+    "test": 300,
+    "mae": 1.788051539125582,
+    "baseline_mae": 6.472893342293357
+  },
+  "nominal_durations": [
+    {
+      "job": 0,
+      "step": 0,
+      "minutes": 12
+    },
+    {
+      "job": 0,
+      "step": 1,
+      "minutes": 13
+    },
+    {
+      "job": 0,
+      "step": 2,
+      "minutes": 14
+    },
+    {
+      "job": 0,
+      "step": 3,
+      "minutes": 15
+    },
+    {
+      "job": 1,
+      "step": 0,
+      "minutes": 16
+    },
+    {
+      "job": 1,
+      "step": 1,
+      "minutes": 19
+    },
+    {
+      "job": 1,
+      "step": 2,
+      "minutes": 17
+    },
+    {
+      "job": 1,
+      "step": 3,
+      "minutes": 20
+    },
+    {
+      "job": 2,
+      "step": 0,
+      "minutes": 17
+    },
+    {
+      "job": 2,
+      "step": 1,
+      "minutes": 16
+    },
+    {
+      "job": 2,
+      "step": 2,
+      "minutes": 19
+    },
+    {
+      "job": 2,
+      "step": 3,
+      "minutes": 18
+    },
+    {
+      "job": 3,
+      "step": 0,
+      "minutes": 17
+    },
+    {
+      "job": 3,
+      "step": 1,
+      "minutes": 15
+    },
+    {
+      "job": 3,
+      "step": 2,
+      "minutes": 16
+    },
+    {
+      "job": 3,
+      "step": 3,
+      "minutes": 18
+    },
+    {
+      "job": 4,
+      "step": 0,
+      "minutes": 15
+    },
+    {
+      "job": 4,
+      "step": 1,
+      "minutes": 16
+    },
+    {
+      "job": 4,
+      "step": 2,
+      "minutes": 19
+    },
+    {
+      "job": 4,
+      "step": 3,
+      "minutes": 18
+    },
+    {
+      "job": 5,
+      "step": 0,
+      "minutes": 12
+    },
+    {
+      "job": 5,
+      "step": 1,
+      "minutes": 13
+    },
+    {
+      "job": 5,
+      "step": 2,
+      "minutes": 11
+    },
+    {
+      "job": 5,
+      "step": 3,
+      "minutes": 14
+    }
+  ],
+  "candidates": 63,
+  "pareto": [
+    {
+      "id": 2,
+      "makespan": 192,
+      "weighted_tardiness": 66,
+      "on_time": 0.6666666666666666,
+      "cvar90": 1135.5
+    },
+    {
+      "id": 32,
+      "makespan": 194,
+      "weighted_tardiness": 133,
+      "on_time": 0.6666666666666666,
+      "cvar90": 1020.5
+    }
+  ],
+  "selected": {
+    "deterministic": {
+      "training": {
+        "id": 2,
+        "makespan": 192,
+        "weighted_tardiness": 66,
+        "on_time": 0.6666666666666666,
+        "cvar90": 1135.5
+      },
+      "holdout": {
+        "mean_cost": 810.01,
+        "cvar90": 1277.7,
+        "mean_makespan_feasible": 229.79,
+        "mean_on_time_feasible": 0.3666666666666667,
+        "failed_runs": 0,
+        "runs": 100,
+        "costs": [
+          1004,
+          661,
+          1143,
+          837,
+          853,
+          937,
+          897,
+          648,
+          758,
+          1053,
+          931,
+          796,
+          615,
+          373,
+          584,
+          632,
+          726,
+          654,
+          630,
+          713,
+          565,
+          759,
+          879,
+          928,
+          884,
+          1156,
+          320,
+          1022,
+          768,
+          818,
+          995,
+          644,
+          652,
+          663,
+          1195,
+          674,
+          755,
+          602,
+          718,
+          984,
+          657,
+          716,
+          1007,
+          718,
+          665,
+          1006,
+          935,
+          1184,
+          577,
+          926,
+          1715,
+          951,
+          840,
+          650,
+          985,
+          338,
+          657,
+          347,
+          717,
+          637,
+          534,
+          708,
+          828,
+          771,
+          990,
+          997,
+          1064,
+          650,
+          1149,
+          1195,
+          662,
+          910,
+          330,
+          892,
+          788,
+          695,
+          679,
+          727,
+          759,
+          1068,
+          341,
+          704,
+          662,
+          1033,
+          1568,
+          878,
+          696,
+          631,
+          703,
+          751,
+          993,
+          1007,
+          626,
+          773,
+          671,
+          863,
+          1140,
+          1332,
+          832,
+          747
+        ]
+      },
+      "events": [
+        {
+          "job": 0,
+          "step": 0,
+          "machine": 0,
+          "worker": 0,
+          "start": 0,
+          "end": 12
+        },
+        {
+          "job": 0,
+          "step": 1,
+          "machine": 1,
+          "worker": 0,
+          "start": 12,
+          "end": 25
+        },
+        {
+          "job": 0,
+          "step": 2,
+          "machine": 2,
+          "worker": 1,
+          "start": 25,
+          "end": 39
+        },
+        {
+          "job": 0,
+          "step": 3,
+          "machine": 3,
+          "worker": 1,
+          "start": 39,
+          "end": 54
+        },
+        {
+          "job": 5,
+          "step": 0,
+          "machine": 1,
+          "worker": 0,
+          "start": 25,
+          "end": 37
+        },
+        {
+          "job": 5,
+          "step": 1,
+          "machine": 2,
+          "worker": 2,
+          "start": 39,
+          "end": 52
+        },
+        {
+          "job": 5,
+          "step": 2,
+          "machine": 0,
+          "worker": 0,
+          "start": 52,
+          "end": 63
+        },
+        {
+          "job": 5,
+          "step": 3,
+          "machine": 3,
+          "worker": 1,
+          "start": 63,
+          "end": 77
+        },
+        {
+          "job": 2,
+          "step": 0,
+          "machine": 1,
+          "worker": 0,
+          "start": 63,
+          "end": 80
+        },
+        {
+          "job": 2,
+          "step": 1,
+          "machine": 0,
+          "worker": 0,
+          "start": 80,
+          "end": 96
+        },
+        {
+          "job": 2,
+          "step": 2,
+          "machine": 3,
+          "worker": 1,
+          "start": 96,
+          "end": 115
+        },
+        {
+          "job": 2,
+          "step": 3,
+          "machine": 2,
+          "worker": 1,
+          "start": 115,
+          "end": 133
+        },
+        {
+          "job": 1,
+          "step": 0,
+          "machine": 0,
+          "worker": 2,
+          "start": 15,
+          "end": 31
+        },
+        {
+          "job": 1,
+          "step": 1,
+          "machine": 2,
+          "worker": 2,
+          "start": 52,
+          "end": 71
+        },
+        {
+          "job": 1,
+          "step": 2,
+          "machine": 1,
+          "worker": 0,
+          "start": 96,
+          "end": 113
+        },
+        {
+          "job": 1,
+          "step": 3,
+          "machine": 3,
+          "worker": 2,
+          "start": 115,
+          "end": 135
+        },
+        {
+          "job": 4,
+          "step": 0,
+          "machine": 0,
+          "worker": 0,
+          "start": 37,
+          "end": 52
+        },
+        {
+          "job": 4,
+          "step": 1,
+          "machine": 1,
+          "worker": 1,
+          "start": 80,
+          "end": 96
+        },
+        {
+          "job": 4,
+          "step": 2,
+          "machine": 3,
+          "worker": 1,
+          "start": 155,
+          "end": 174
+        },
+        {
+          "job": 4,
+          "step": 3,
+          "machine": 2,
+          "worker": 1,
+          "start": 174,
+          "end": 192
+        },
+        {
+          "job": 3,
+          "step": 0,
+          "machine": 2,
+          "worker": 1,
+          "start": 0,
+          "end": 17
+        },
+        {
+          "job": 3,
+          "step": 1,
+          "machine": 0,
+          "worker": 2,
+          "start": 96,
+          "end": 111
+        },
+        {
+          "job": 3,
+          "step": 2,
+          "machine": 1,
+          "worker": 0,
+          "start": 145,
+          "end": 161
+        },
+        {
+          "job": 3,
+          "step": 3,
+          "machine": 3,
+          "worker": 2,
+          "start": 174,
+          "end": 192
+        }
+      ]
+    },
+    "robust": {
+      "training": {
+        "id": 32,
+        "makespan": 194,
+        "weighted_tardiness": 133,
+        "on_time": 0.6666666666666666,
+        "cvar90": 1020.5
+      },
+      "holdout": {
+        "mean_cost": 684.64,
+        "cvar90": 1140.7,
+        "mean_makespan_feasible": 218.1,
+        "mean_on_time_feasible": 0.57,
+        "failed_runs": 0,
+        "runs": 100,
+        "costs": [
+          465,
+          492,
+          606,
+          916,
+          916,
+          686,
+          644,
+          503,
+          889,
+          814,
+          1402,
+          644,
+          514,
+          601,
+          473,
+          938,
+          477,
+          604,
+          765,
+          608,
+          462,
+          580,
+          852,
+          692,
+          447,
+          630,
+          446,
+          1048,
+          658,
+          725,
+          603,
+          440,
+          655,
+          478,
+          629,
+          602,
+          470,
+          454,
+          505,
+          652,
+          473,
+          457,
+          1043,
+          644,
+          471,
+          1054,
+          590,
+          638,
+          617,
+          435,
+          992,
+          644,
+          639,
+          806,
+          1012,
+          634,
+          485,
+          602,
+          938,
+          526,
+          474,
+          979,
+          765,
+          600,
+          621,
+          1032,
+          612,
+          661,
+          629,
+          595,
+          605,
+          811,
+          446,
+          655,
+          741,
+          473,
+          641,
+          514,
+          1142,
+          1363,
+          557,
+          568,
+          620,
+          511,
+          994,
+          618,
+          629,
+          1020,
+          815,
+          988,
+          1010,
+          625,
+          456,
+          686,
+          599,
+          655,
+          1291,
+          652,
+          630,
+          496
+        ]
+      },
+      "events": [
+        {
+          "job": 0,
+          "step": 0,
+          "machine": 0,
+          "worker": 0,
+          "start": 0,
+          "end": 12
+        },
+        {
+          "job": 0,
+          "step": 1,
+          "machine": 1,
+          "worker": 0,
+          "start": 12,
+          "end": 25
+        },
+        {
+          "job": 0,
+          "step": 2,
+          "machine": 2,
+          "worker": 1,
+          "start": 25,
+          "end": 39
+        },
+        {
+          "job": 3,
+          "step": 0,
+          "machine": 2,
+          "worker": 1,
+          "start": 0,
+          "end": 17
+        },
+        {
+          "job": 2,
+          "step": 0,
+          "machine": 1,
+          "worker": 0,
+          "start": 25,
+          "end": 42
+        },
+        {
+          "job": 1,
+          "step": 0,
+          "machine": 0,
+          "worker": 2,
+          "start": 15,
+          "end": 31
+        },
+        {
+          "job": 5,
+          "step": 0,
+          "machine": 1,
+          "worker": 0,
+          "start": 42,
+          "end": 54
+        },
+        {
+          "job": 0,
+          "step": 3,
+          "machine": 3,
+          "worker": 1,
+          "start": 39,
+          "end": 54
+        },
+        {
+          "job": 5,
+          "step": 1,
+          "machine": 2,
+          "worker": 1,
+          "start": 54,
+          "end": 67
+        },
+        {
+          "job": 4,
+          "step": 0,
+          "machine": 0,
+          "worker": 2,
+          "start": 31,
+          "end": 46
+        },
+        {
+          "job": 4,
+          "step": 1,
+          "machine": 1,
+          "worker": 0,
+          "start": 54,
+          "end": 70
+        },
+        {
+          "job": 2,
+          "step": 1,
+          "machine": 0,
+          "worker": 2,
+          "start": 46,
+          "end": 62
+        },
+        {
+          "job": 3,
+          "step": 1,
+          "machine": 0,
+          "worker": 2,
+          "start": 62,
+          "end": 77
+        },
+        {
+          "job": 4,
+          "step": 2,
+          "machine": 3,
+          "worker": 1,
+          "start": 70,
+          "end": 89
+        },
+        {
+          "job": 4,
+          "step": 3,
+          "machine": 2,
+          "worker": 1,
+          "start": 89,
+          "end": 107
+        },
+        {
+          "job": 5,
+          "step": 2,
+          "machine": 0,
+          "worker": 0,
+          "start": 77,
+          "end": 88
+        },
+        {
+          "job": 3,
+          "step": 2,
+          "machine": 1,
+          "worker": 0,
+          "start": 88,
+          "end": 104
+        },
+        {
+          "job": 3,
+          "step": 3,
+          "machine": 3,
+          "worker": 2,
+          "start": 104,
+          "end": 122
+        },
+        {
+          "job": 2,
+          "step": 2,
+          "machine": 3,
+          "worker": 1,
+          "start": 155,
+          "end": 174
+        },
+        {
+          "job": 1,
+          "step": 1,
+          "machine": 2,
+          "worker": 1,
+          "start": 107,
+          "end": 126
+        },
+        {
+          "job": 1,
+          "step": 2,
+          "machine": 1,
+          "worker": 0,
+          "start": 145,
+          "end": 162
+        },
+        {
+          "job": 5,
+          "step": 3,
+          "machine": 3,
+          "worker": 2,
+          "start": 89,
+          "end": 103
+        },
+        {
+          "job": 2,
+          "step": 3,
+          "machine": 2,
+          "worker": 1,
+          "start": 174,
+          "end": 192
+        },
+        {
+          "job": 1,
+          "step": 3,
+          "machine": 3,
+          "worker": 2,
+          "start": 174,
+          "end": 194
+        }
+      ]
+    }
+  }
+}

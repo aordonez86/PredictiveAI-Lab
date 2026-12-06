@@ -1,0 +1,19 @@
+{
+  "description": "Synthetic small manufacturing workshop; time in minutes",
+  "jobs": [
+    {"id":0,"release":0,"due":125,"priority":3,"quantity":6,"complexity":2},
+    {"id":1,"release":0,"due":155,"priority":1,"quantity":8,"complexity":3},
+    {"id":2,"release":10,"due":145,"priority":2,"quantity":5,"complexity":4},
+    {"id":3,"release":0,"due":190,"priority":1,"quantity":10,"complexity":2},
+    {"id":4,"release":15,"due":160,"priority":2,"quantity":7,"complexity":3},
+    {"id":5,"release":5,"due":140,"priority":3,"quantity":5,"complexity":2}
+  ],
+  "workers": [
+    {"id":0,"skills":[0,1],"shifts":[[0,120],[145,300],[330,600]]},
+    {"id":1,"skills":[1,2,3],"shifts":[[0,135],[155,300],[330,600]]},
+    {"id":2,"skills":[0,2,3],"shifts":[[15,140],[160,300],[330,600]]}
+  ],
+  "objective":{"makespan":1,"weighted_tardiness":2},
+  "downtime_probability":0.30,
+  "duration_noise_sd":0.18
+}

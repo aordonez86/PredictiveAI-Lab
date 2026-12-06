@@ -26,3 +26,6 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python tests/duration_model.py
       - run: node --check web/app.js
+      - run: python -m chronos.experiment /tmp/chronos > /tmp/chronos-v5.json
+      - run: CHRONOS_BINARY=/tmp/chronos python -m unittest discover -s tests -p test_v5.py
+      - run: node --check web/planning.js

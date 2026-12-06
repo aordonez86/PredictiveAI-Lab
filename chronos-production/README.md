@@ -60,3 +60,41 @@ No personnel availability, shift calendars, due dates, machine breakdowns, setup
 | Lower bound | 34 |
 
 Mean reduction against the stronger heuristic on each of ten synthetic instances: 27.43%. FT06 best 55, optimum 55, ten runs [55, 55, 55, 58, 55, 55, 55, 55, 55, 55]. Synthetic duration MAE: constant baseline 6.385, regression 1.727. See the three results JSON files.
+
+## Version 5.0 — constrained and risk-aware production planning
+
+The original C++ genetic solver and Rust validator remain independently usable. Python extends the serial schedule generator to release dates, due dates, priorities, worker skills, shift intervals and fixed machine routes, with C++ providing one seed chromosome. The original Rust validator covers the classic job-shop instance, not the new JSON scenario configuration.
+
+```sh
+python -m pip install -r requirements.txt
+python -m chronos.experiment /tmp/chronos > results-v5.json
+CHRONOS_BINARY=/tmp/chronos python -m unittest discover -s tests -p test_v5.py
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000/web/planning.html. Choose a policy and view machine or worker allocations, metrics and the Pareto frontier. Modify data/scenario.json and rerun the experiment to recalculate. The dashboard displays precomputed results for the checked-in scenario, not live optimization.
+
+### Stages and differentiators
+
+- 2.0: earliest feasible insertion with simultaneous machine and qualified-worker availability; non-preemptive operations must fit within a shift. Weighted tardiness is measured against job deadlines.
+- 3.0: a synthetic regression model trained on 900 examples predicts operation durations; 300 held-out examples measure error. Predictions feed nominal scheduling.
+- 4.0: paired Monte Carlo duration perturbations and machine downtime. Fixed machine and worker order is replayed without advancing planned starts. A scenario is assumed known during replay, so this is an anticipatory stress test, not a fully online breakdown process. Failed runs count separately and receive an explicit 10,000-unit penalty.
+- 5.0: compare nominal cost minimization and CVaR90 minimization, approximate Pareto frontier, independent 100-scenario evaluation, paired bootstrap interval and Gantt visualization.
+
+The cost is makespan plus twice priority-weighted tardiness by default (configurable in the JSON). CVaR90 averages the highest 10% of empirical costs. The candidate pool includes fixed job order, earliest due date, C++ genetic seed and 60 mutations. Pareto points are non-dominated **within that pool**; no global optimality claim. Twenty scenarios are used for plan selection, with separate seeds for 100 test scenarios. All feasible schedules and replays are independently checked for duration, precedence, resource exclusivity, skills, shifts and downtime. All data and results are synthetic; the cost units are abstract, not COP.
+
+References:
+- [Simulation modeling and analysis of due-date assignment methods and scheduling decision rules](https://www.sciencedirect.com/science/article/pii/S092552731000349X)
+- [Stability-oriented evaluation of rescheduling strategies](https://www.sciencedirect.com/science/article/pii/S0166361507000681)
+
+### Version 5 measured results
+
+| Held-out metric | Nominal policy | Robust policy |
+|---|---:|---:|
+| Mean cost | 810.01 | 684.64 |
+| CVaR90 | 1277.70 | 1140.70 |
+| Mean feasible makespan | 229.79 | 218.10 |
+| Mean feasible on-time fraction | 36.67% | 57.00% |
+| Failed runs | 0 | 0 |
+
+The robust policy reduced mean cost by 125.37 units (paired bootstrap 95% interval 73.47–176.72) and won 70 of 100 scenarios. It has worse nominal weighted tardiness, demonstrating a trade-off. These results describe this simulated scenario and are not evidence of factory savings. Regression MAE 1.788 vs constant baseline 6.473 simulated minutes.
