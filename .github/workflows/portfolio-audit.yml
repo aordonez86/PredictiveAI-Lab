@@ -1,0 +1,47 @@
+name: Portfolio regression audit
+on:
+  push:
+    paths:
+      - '**/tests/test_audit_regressions.py'
+      - 'chronos-production/chronos/audit_comparator.py'
+      - 'tanquea-mejor/lib/model.ts'
+      - '.github/workflows/portfolio-audit.yml'
+  pull_request:
+    paths:
+      - '**/tests/test_audit_regressions.py'
+      - 'chronos-production/chronos/audit_comparator.py'
+      - 'tanquea-mejor/lib/model.ts'
+      - '.github/workflows/portfolio-audit.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install numpy==2.3.5 scikit-learn==1.8.0
+      - run: |
+          for project in sentinel-bogota cuenta-clara pactum-negotiation-lab strategic-simulation-lab aegis-civil-intelligence fortis-service-continuity voltis-energy-intelligence prisma-industrial-vision; do
+            (cd "$project" && python -m unittest discover -s tests -p test_audit_regressions.py) || exit 1
+          done
+      - run: |
+          node --input-type=module -e 'import {estimateCost} from "./tanquea-mejor/lib/model.ts"; import assert from "node:assert/strict"; assert.throws(()=>estimateCost({quantity:1e308,price:2,extraKm:0,kmPerGallon:1,referencePrice:1}),/numeric range/);'
+      - run: node --test bitacora-aseo-urbano/tests/model.test.js
+      - run: node --test andenalpaso/tests/wait.test.js
+      - run: |
+          g++ -std=c++20 -Wall -Wextra -Werror -Iaxiom-quant-risk/include axiom-quant-risk/src/monte_carlo.cpp axiom-quant-risk/tests/test_monte_carlo.cpp -o /tmp/axiom-audit
+          /tmp/axiom-audit
+      - run: |
+          cd chronos-production
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror src/main.cpp -o /tmp/chronos
+          CHRONOS_BINARY=/tmp/chronos python -m unittest discover -s tests -p test_v5.py
+      - run: |
+          cd vector-taller
+          g++ -std=c++20 -O2 -Wall -Wextra -Werror src/search.cpp -o /tmp/vector-search
+          VECTOR_BINARY=/tmp/vector-search python -m unittest discover -s tests -p test_v5.py

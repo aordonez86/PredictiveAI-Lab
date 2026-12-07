@@ -13,6 +13,8 @@ int main(){
         axiom::Market deterministic{100,.05,0,1};
         require(std::abs(axiom::terminal(deterministic,1)-100*std::exp(.05))<1e-12,"zero volatility");
         require(axiom::exact_variance(deterministic)==0,"zero variance");
+        const double large_variance=axiom::exact_variance({1e160,0,1e-10,1});
+        require(std::abs(large_variance/1e300-1)<1e-12,"finite variance with large mean");
         std::array<double,4> draws{-1,0,1,2};
         require(axiom::sample(deterministic,draws,false).standard_error==0,"zero SE");
         axiom::Market m{100,.05,.2,1};

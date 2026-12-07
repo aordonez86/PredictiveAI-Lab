@@ -1,56 +1,33 @@
 # PredictiveAI-Lab
 
-A curated repository of professional projects in **Machine Learning (ML)**, **Deep Learning (DL)**, and **Artificial Intelligence (AI)**.  
-Focused on **predictive analytics** across multiple domains:
+Applied mathematics, machine learning, optimization and software engineering projects by **Alejandro Ordóñez Ocaña**, mathematician (Universidad El Bosque, Bogotá; graduated August 2026).
 
-- 📈 Finance & Cryptocurrency  
-- 🛡️ Security  
-- 🌱 Agriculture  
-- ⚽ Sports Forecasting  
+The portfolio covers mobility, consumer economics, civil-service analytics, industrial operations, energy and quantitative research. Each project documents its reproduction procedure, data provenance, assumptions, experiments and limitations.
 
-Each project demonstrates:
-- Rigorous **mathematical foundations**  
-- Solid **data science methodologies**  
-- Applied **AI solutions** with real-world impact  
+## Research and engineering
 
----
+- Python, R, SQL, TypeScript, JavaScript, C++20 and Rust.
+- Statistical modeling, numerical methods, computer vision, information retrieval, reinforcement learning and operations research.
+- Evidence-first evaluation: distinguish synthetic scenarios, public historical data and validated real-world outcomes.
+- Reproducible experiments, automated tests and clear interfaces. Projects remain research prototypes unless explicitly validated otherwise.
 
-## 📂 Repository Structure
+## Manufacturing research track
 
-PredictiveAI-Lab/
-┣ 📂 finance
-┣ 📂 security
-┣ 📂 agriculture
-┣ 📂 sports
-┣ 📂 crypto
-┣ 📂 notebooks
-┣ 📂 reports
-┣ 📜 README.md
-┗ 📜 LICENSE
+Three complementary decisions form one manufacturing workflow:
 
----
+| Decision | Project | Evidence |
+| --- | --- | --- |
+| Schedule orders and allocate constrained resources | [CHRONOS](chronos-production/) | Synthetic workshop scenarios and a published job-shop benchmark |
+| Inspect garment defects and evaluate human-assisted review | [PRISMA](prisma-industrial-vision/) | Archived research benchmark and synthetic pilot protocol |
+| Retrieve workshop procedures and textile-care guidance | [VECTOR Taller](vector-taller/) | Synthetic retrieval benchmark and sourced textile-care catalog |
 
-## 🚀 Goals
+The projects are separate tools, not a deployed integrated production system. Factory performance requires prospective validation; no private employer data are used.
 
-- Upload **one project per week** exploring predictive ML/DL/AI.  
-- Ensure each project is **well-documented** and **reproducible**.  
-- Build a portfolio that reflects both **technical rigor** and **creative applications**.  
+## Getting started
 
----
+Select a project below and follow its README to install and reproduce its results. Source datasets retain their original terms; see each project for licensing and access details.
 
-## 🛠️ Tech Stack
-
-- **Languages**: Python, R, SQL  
-- **Frameworks**: TensorFlow, PyTorch, scikit-learn, Keras  
-- **Tools**: Pandas, NumPy, Matplotlib, MLFlow, DVC, LaTeX  
-
----
-
-## 🌍 About
-
-I’m **Alejandro Ordóñez Ocaña**, a mathematician in training (Universidad El Bosque, Bogotá) and researcher in applied AI.  
-My interests combine **mathematics, data science, and real-world AI applications** across diverse domains.  
-
+- [Portfolio engineering audit](docs/PORTFOLIO_AUDIT_2026-12-06.md)
 
 ## Applied intelligence projects
 
@@ -65,7 +42,7 @@ My interests combine **mathematics, data science, and real-world AI applications
 | [Strategic Simulation Lab](strategic-simulation-lab/) | Business continuity | Scenario simulation, Monte Carlo, CVaR and Pareto trade-offs | Interactive synthetic MVP |
 | [AEGIS](aegis-civil-intelligence/) | Civil-service document review | NLP similarity, synthetic holdout evaluation and human review | Offline prototype |
 | [FORTIS](fortis-service-continuity/) | Civil service continuity | Exhaustive integer allocation, Monte Carlo, CVaR and paired bootstrap | Offline synthetic MVP |
-| [VOLTIS](voltis-energy-intelligence/) | Energy analytics | Forecasting, risk, solar storage, investment portfolios and cooperative game theory | Offline MVP v5.0 |
+| [VOLTIS](voltis-energy-intelligence/) | Energy analytics | Forecasting, risk, solar storage, investment portfolios and cooperative game theory | Offline MVP v5.1 |
 | [PRISMA](prisma-industrial-vision/) | Industrial visual inspection | U-Net, patch anomaly detection, uncertainty, SPC and quality-constrained decision economics | Research MVP v5.0 (pilot protocol) |
 | [AXIOM](axiom-quant-risk/) | Quantitative research | C++20 Monte Carlo, Black-Scholes, CVaR, parallel computing and pybind11 | Research MVP v5.0 |
 | [VECTOR Taller](vector-taller/) | Garment workshop knowledge retrieval | Rust ingestion, C++20 TF-IDF, LSA, approximate retrieval, evidence API, dashboard and textile stain guide | Research MVP v5.2 |

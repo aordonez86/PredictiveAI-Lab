@@ -37,7 +37,8 @@ double exact_mean(const Market& m) {
 double exact_variance(const Market& m) {
     const double mean=exact_mean(m);
     if(m.years==0||m.volatility==0)return 0;
-    return checked(mean*mean*std::expm1(m.volatility*m.volatility*m.years));
+    const double scale=mean*std::sqrt(std::expm1(m.volatility*m.volatility*m.years));
+    return checked(scale*scale);
 }
 
 Estimate sample(const Market& m, std::span<const double> normals, bool antithetic) {

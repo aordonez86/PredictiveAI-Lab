@@ -6,6 +6,8 @@ from dataclasses import asdict
 from engine import ROOT,load_config,generate,run,fixed,threshold
 
 def summarize(rows):
+    if not rows:
+        raise ValueError("No simulation outcomes")
     costs=sorted(x["cost"] for x in rows)
     tail=costs[-max(1,ceil(len(costs)*.1)):]
     return {"mean_cost":mean(costs),"p90_cost":costs[ceil(.9*len(costs))-1],"cvar90_cost":mean(tail),

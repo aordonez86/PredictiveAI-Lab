@@ -83,6 +83,8 @@ def cvar(values: list[int], alpha: float = 0.9) -> float:
 
 
 def metrics(results: list[dict]) -> dict:
+    if not results or sum(r["demand"] for r in results) <= 0:
+        raise ValueError("Metrics require positive aggregate demand")
     losses = [r["loss"] for r in results]
     return {"mean_loss": statistics.mean(losses), "cvar90": cvar(losses),
             "served_pct": 100 * sum(r["served"] for r in results) / sum(r["demand"] for r in results),

@@ -9,6 +9,8 @@ ROOT=Path(__file__).resolve().parent
 
 
 def train(episodes=60000, seed=42):
+    if type(episodes) is not int or episodes<1:
+        raise ValueError("Positive integer episode count required")
     rng=Random(seed)
     q={(c,t):{a:0.0 for a in feasible(c)} for c in COSTS for t in range(ROUNDS)}
     for i,s in enumerate(generate(seed+1,episodes)):
@@ -27,6 +29,9 @@ def train(episodes=60000, seed=42):
 
 
 def evaluate(policy, scenarios):
+    scenarios=list(scenarios)
+    if not scenarios:
+        raise ValueError("Evaluation requires scenarios")
     results=[play(s,policy) for s in scenarios]
     efficient=[(r[0],r[1]) in frontier(s) for r,s in zip(results,scenarios)]
     return {"seller_mean":mean(r[0] for r in results),"buyer_mean":mean(r[1] for r in results),

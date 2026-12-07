@@ -18,6 +18,8 @@ SOURCES = {
 def load_indicators(path: Path) -> list[dict]:
     with path.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
+    if not rows:
+        raise ValueError("No citywide indicators")
     seen = set()
     for row in rows:
         start = date.fromisoformat(row["period_start"] + "-01")

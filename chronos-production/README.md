@@ -98,3 +98,19 @@ References:
 | Failed runs | 0 | 0 |
 
 The robust policy reduced mean cost by 125.37 units (paired bootstrap 95% interval 73.47–176.72) and won 70 of 100 scenarios. It has worse nominal weighted tardiness, demonstrating a trade-off. These results describe this simulated scenario and are not evidence of factory savings. Regression MAE 1.788 vs constant baseline 6.473 simulated minutes.
+
+### Independent nominal comparator audit (2026-12-06)
+
+The historical v5 results remain unchanged. A supplied chromosome was independently decoded against the recorded nominal durations, with all 24 operations verified. It has makespan 173, zero weighted tardiness and nominal cost 173; this is a feasible comparator, not an optimality certificate.
+
+Run `python -m chronos.audit_comparator > audit-comparator-results.json`. All three fixed plans are evaluated on the same 200 fresh synthetic scenarios (seeds 2000–2199, separate from original tuning and test seeds).
+
+| Plan | Nominal cost | Fresh mean cost | Fresh CVaR90 | Failed replays |
+|---|---:|---:|---:|---:|
+| Historical nominal | 324 | 785.615 | 1191.60 | 0/200 |
+| Historical robust | 460 | 700.845 | 1221.45 | 0/200 |
+| New nominal comparator | 173 | 626.855 | 1417.15 | 0/200 |
+
+The new comparator improves mean cost but has higher tail cost than either historical plan; neither historical policy is universally preferable. The paired mean cost reduction versus historical robust is 73.99 (95% bootstrap interval 36.65–110.46). These are conditional synthetic results; replay assumes outage information in advance, not online rescheduling. The original dashboard displays the historical two-plan experiment. See [audit results](audit-comparator-results.json) for all three plans.
+
+Reference: [Google OR-Tools job-shop model](https://developers.google.com/optimization/scheduling/job_shop). No CP-SAT solve or certified bound was performed in this audit.

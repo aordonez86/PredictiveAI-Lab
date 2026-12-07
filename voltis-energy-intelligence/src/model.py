@@ -41,10 +41,13 @@ def features(dates, y, day):
 
 
 def score(actual, predicted):
-    error = np.asarray(actual) - np.asarray(predicted)
+    actual, predicted = np.asarray(actual), np.asarray(predicted)
+    if actual.shape != predicted.shape or actual.size == 0 or not np.isfinite(actual).all() or not np.isfinite(predicted).all():
+        raise ValueError("Invalid forecast comparison")
+    error = actual - predicted
     return {"mae_kwh": float(np.abs(error).mean()),
             "rmse_kwh": float(np.sqrt(np.mean(error**2))),
-            "wape_pct": float(100 * np.abs(error).sum() / np.sum(actual))}
+            "wape_pct": float(100 * np.abs(error).sum() / np.sum(actual)) if np.sum(actual) > 0 else None}
 
 
 def job_load(starts):

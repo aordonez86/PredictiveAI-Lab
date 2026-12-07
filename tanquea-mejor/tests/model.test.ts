@@ -99,3 +99,15 @@ describe("historical records", () => {
     ).toBe("Registro histórico");
   });
 });
+
+it("rejects overflowing derived costs", () => {
+  expect(() =>
+    estimateCost({
+      quantity: 1e308,
+      price: 2,
+      extraKm: 0,
+      kmPerGallon: 1,
+      referencePrice: 1,
+    }),
+  ).toThrow("Cost exceeds numeric range");
+});

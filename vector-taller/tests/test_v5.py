@@ -18,6 +18,13 @@ class VectorTests(unittest.TestCase):
         cls.corpus = ROOT / 'data/cards.tsv'
         cls.index = Index.build(cls.corpus)
 
+    def test_malformed_corpus(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'bad.tsv'
+            path.write_text('id\ttitle\ttext\nC01\tTitle\tBody\textra\n')
+            with self.assertRaises(ValueError):
+                Index.build(path)
+
     def test_persistence(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'test.npz'

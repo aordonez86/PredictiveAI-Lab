@@ -39,3 +39,9 @@ test("integer break-even and invalid costs",()=>{
  assert.equal(breakEven(0,0,1),0);
  for(const invalid of [0,-1,NaN,Infinity,1.25])assert.throws(()=>breakEven(2,2,invalid));
 });
+
+test("cutoff exactly at seven days includes a point, one second earlier does not",()=>{
+ const d=fresh();d.casos=[d.casos[1]];d.casos[0].visitas=[];
+ d.corte="2026-11-08T14:59:59Z";assert.equal(analyze(d).n,0);
+ d.corte="2026-11-08T15:00:00Z";assert.deepEqual(analyze(d).bounds,[0,1]);
+});

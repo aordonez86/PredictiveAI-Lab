@@ -23,6 +23,15 @@ class ScheduleTests(unittest.TestCase):
         result=replay(scenario,plan,durations,outages)
         verify(scenario,routes,durations,result,outages)
 
+    def test_audit_comparator(self):
+        from chronos.audit_comparator import run
+        report=run()
+        comparator=report['policies']['nominal_comparator']
+        self.assertEqual(comparator['nominal_cost'],173)
+        self.assertEqual(comparator['nominal']['weighted_tardiness'],0)
+        self.assertEqual(len(comparator['events']),24)
+        self.assertTrue(all(p['stress']['runs']==200 for p in report['policies'].values()))
+
     def test_frontier(self):
         a={'makespan':10,'weighted_tardiness':2,'cvar90':15}
         b={'makespan':11,'weighted_tardiness':2,'cvar90':15}

@@ -29,7 +29,7 @@ def read_cards(path):
     with Path(path).open(encoding='utf-8', newline='') as file:
         rows = list(csv.DictReader(file, delimiter='\t'))
     if not rows or any(set(r) != {'id', 'title', 'text'} or
-                       any(not v or not v.strip() for v in r.values()) for r in rows):
+                       any(not isinstance(v, str) or not v.strip() for v in r.values()) for r in rows):
         raise ValueError('Invalid corpus')
     if len({r['id'] for r in rows}) != len(rows):
         raise ValueError('Duplicate IDs')

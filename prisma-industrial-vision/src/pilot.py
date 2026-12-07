@@ -58,7 +58,7 @@ def confusion(reference,prediction):
 def zero_failure_n(rate,confidence=.95):
     if not 0<rate<1 or not 0<confidence<1:
         raise ValueError("Rate and confidence must be in (0,1)")
-    return math.ceil(math.log(1-confidence)/math.log(1-rate))
+    return math.ceil(math.log1p(-confidence)/math.log1p(-rate))
 
 
 def analyze(rows,synthetic=False):

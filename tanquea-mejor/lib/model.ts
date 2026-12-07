@@ -123,5 +123,8 @@ export function estimateCost(input: CostInput) {
     throw new Error("Invalid cost inputs");
   const purchase = quantity * price,
     travel = (extraKm / kmPerGallon) * referencePrice;
-  return { purchase, travel, total: purchase + travel };
+  const total = purchase + travel;
+  if (![purchase, travel, total].every(Number.isFinite))
+    throw new Error("Cost exceeds numeric range");
+  return { purchase, travel, total };
 }

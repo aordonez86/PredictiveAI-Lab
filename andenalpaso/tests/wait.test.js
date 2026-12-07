@@ -14,3 +14,8 @@ for (const [g, mean, p90] of [
 }
 test("Nonpositive intervals rejected", () =>
   assert.throws(() => compareWait([0, 10])));
+
+test("invalid simulation count and nonfinite cycle rejected", () => {
+  for (const n of [0,-1,1.5,Infinity]) assert.throws(()=>compareWait([10],n));
+  assert.throws(()=>compareWait([Number.MAX_VALUE,Number.MAX_VALUE]));
+});

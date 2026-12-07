@@ -72,6 +72,8 @@ def generate(seed: int, count: int) -> list[tuple[Bulletin, Bulletin, str]]:
 
 
 def evaluate(pairs, threshold):
+    if not pairs or not 0 <= threshold <= 1:
+        raise ValueError("Evaluation requires pairs and a threshold in [0, 1]")
     counts = Counter((label, compare(a, b, threshold)) for a, b, label in pairs)
     labels = ["duplicate_candidate", "review", "unrelated"]
     matrix = [[counts[(actual, predicted)] for predicted in labels] for actual in labels]

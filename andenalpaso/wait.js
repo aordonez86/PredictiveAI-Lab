@@ -3,8 +3,12 @@ function compareWait(gaps, count = 20000, seed = 42) {
   if (!gaps.length || gaps.some((x) => !Number.isFinite(x) || x <= 0)) {
     throw new Error("Los intervalos deben ser positivos.");
   }
+  if (!Number.isSafeInteger(count) || count < 1 || count > 1000000) {
+    throw new Error("Número de simulaciones inválido.");
+  }
   const cycle = gaps.reduce((a, b) => a + b, 0);
-  const mean = gaps.reduce((s, h) => s + h * h, 0) / (2 * cycle);
+  if (!Number.isFinite(cycle)) throw new Error("Ciclo fuera de rango.");
+  const mean = gaps.reduce((s, h) => s + (h / cycle) * (h / 2), 0);
   let low = 0,
     high = Math.max(...gaps);
   for (let i = 0; i < 50; i++) {

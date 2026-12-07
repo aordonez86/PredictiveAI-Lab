@@ -22,14 +22,14 @@ def parse(raw):
         if not value.isascii() or not value.isdigit() or len(value)>4:
             raise ValueError("Invalid winning number")
         key=int(row["sorteo"])
-        item=day,int(value[-1])
+        item=day,value.zfill(4)
         if key in draws and draws[key]!=item:
             raise ValueError("Conflicting duplicate draw")
         draws[key]=item
     ordered=sorted(draws.values())
     if len(ordered)<201 or len({d for d,_ in ordered})!=len(ordered):
         raise ValueError("Insufficient or ambiguous chronology")
-    return ordered
+    return [(day,int(number[-1])) for day,number in ordered]
 
 
 def evaluate(series, burn=200):
