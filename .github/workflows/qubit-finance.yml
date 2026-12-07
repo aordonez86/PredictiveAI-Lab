@@ -1,0 +1,28 @@
+name: QUBIT finance research
+on:
+  push:
+    paths: ['qubit-finance/**', '.github/workflows/qubit-finance.yml']
+  pull_request:
+    paths: ['qubit-finance/**', '.github/workflows/qubit-finance.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: qubit-finance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: cargo test --locked --manifest-path rust/Cargo.toml
+      - run: cargo run --locked --quiet --manifest-path rust/Cargo.toml -- data/synthetic.txt > /tmp/qubit-input.txt
+      - run: cmp data/synthetic.txt /tmp/qubit-input.txt
+      - run: g++ -std=c++20 -O2 -Wall -Wextra -Werror src/exact.cpp -o /tmp/qubit-exact
+      - run: /tmp/qubit-exact < /tmp/qubit-input.txt
+      - run: QUBIT_BINARY=/tmp/qubit-exact python -m unittest discover -s tests
+      - run: OPENBLAS_NUM_THREADS=1 python -m qubit.experiment > /tmp/qubit-results.json
+      - run: node --check web/app.js

@@ -1,0 +1,1765 @@
+{
+  "synthetic": true,
+  "portfolio": [
+    {
+      "assets": 6,
+      "seed": 31,
+      "cardinality": 3,
+      "optimum": -0.11876935114218598,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 3.672399998322362e-05,
+      "local_seconds": 0.00046661499999345324,
+      "uniform_feasible": {
+        "feasible_probability": 1.0000000000000002,
+        "optimal_probability": 0.05,
+        "sampled_feasible": 256,
+        "best_gap": 0.0
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 114,
+          "simulator_seconds": 0.1367196550000358,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.6145747563292372,
+              "optimal_probability": 0.03657247992260834,
+              "sampled_feasible": 160,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.59308278233151,
+              "optimal_probability": 0.03525007082349641,
+              "sampled_feasible": 152,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.5204859457221684,
+              "optimal_probability": 0.030723226797970196,
+              "sampled_feasible": 140,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.4035837259999653,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.8146214307788509,
+              "optimal_probability": 0.05130819426748545,
+              "sampled_feasible": 220,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.7737636824128064,
+              "optimal_probability": 0.04871617428642285,
+              "sampled_feasible": 213,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.639229066073534,
+              "optimal_probability": 0.04005645062039211,
+              "sampled_feasible": 177,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.5148065989999964,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0,
+              "optimal_probability": 0.11091496583662697,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9423447740199999,
+              "optimal_probability": 0.10447633545106055,
+              "sampled_feasible": 243,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.7534690624999999,
+              "optimal_probability": 0.0826388739586789,
+              "sampled_feasible": 198,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.5647799070000019,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999996,
+              "optimal_probability": 0.09477665524682798,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9423447740199996,
+              "optimal_probability": 0.08929017669194869,
+              "sampled_feasible": 247,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.7534690624999996,
+              "optimal_probability": 0.07093946894655441,
+              "sampled_feasible": 204,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 6,
+      "seed": 32,
+      "cardinality": 3,
+      "optimum": -0.1136541094813556,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 1.4494999959424604e-05,
+      "local_seconds": 0.0002643830000010894,
+      "uniform_feasible": {
+        "feasible_probability": 1.0000000000000002,
+        "optimal_probability": 0.05,
+        "sampled_feasible": 256,
+        "best_gap": 0.0
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 125,
+          "simulator_seconds": 0.20263601200002768,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.6371356752847469,
+              "optimal_probability": 0.03938930471323604,
+              "sampled_feasible": 158,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.6135734520455134,
+              "optimal_probability": 0.03792182546204487,
+              "sampled_feasible": 148,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.5342940713610276,
+              "optimal_probability": 0.03291064915148659,
+              "sampled_feasible": 131,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.5027343229999701,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.8431313191971985,
+              "optimal_probability": 0.04418791314474451,
+              "sampled_feasible": 219,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.7983637273187936,
+              "optimal_probability": 0.041886153587607194,
+              "sampled_feasible": 214,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6517988363316201,
+              "optimal_probability": 0.03432212817113308,
+              "sampled_feasible": 176,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.5795746439999903,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999999,
+              "optimal_probability": 0.05766391828238963,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9423447740199997,
+              "optimal_probability": 0.05435657481162684,
+              "sampled_feasible": 244,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.7534690624999996,
+              "optimal_probability": 0.04381281817597367,
+              "sampled_feasible": 186,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.3681652189999909,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999999,
+              "optimal_probability": 0.0267178350429556,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9423447740199998,
+              "optimal_probability": 0.025224052663148738,
+              "sampled_feasible": 239,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.7534690624999997,
+              "optimal_probability": 0.02111959748053001,
+              "sampled_feasible": 201,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 6,
+      "seed": 33,
+      "cardinality": 3,
+      "optimum": -0.10417215435286478,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 1.2894000008145667e-05,
+      "local_seconds": 0.0004305240000235244,
+      "uniform_feasible": {
+        "feasible_probability": 1.0000000000000002,
+        "optimal_probability": 0.05,
+        "sampled_feasible": 256,
+        "best_gap": 0.0
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 98,
+          "simulator_seconds": 0.08832782100000713,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.6150245423492228,
+              "optimal_probability": 0.023992746557045967,
+              "sampled_feasible": 163,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.5934148983079613,
+              "optimal_probability": 0.023170989883025246,
+              "sampled_feasible": 155,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.5204718022029974,
+              "optimal_probability": 0.020460632618456362,
+              "sampled_feasible": 142,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 256,
+          "simulator_seconds": 0.2973262570000088,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9412324653616188,
+              "optimal_probability": 0.045339572972303746,
+              "sampled_feasible": 244,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.8887820780573701,
+              "optimal_probability": 0.04280616288710445,
+              "sampled_feasible": 224,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.7167357224687705,
+              "optimal_probability": 0.03451430167102248,
+              "sampled_feasible": 189,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.2874779019999778,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000004,
+              "optimal_probability": 0.06912714304756437,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9423447740200004,
+              "optimal_probability": 0.0651298101781249,
+              "sampled_feasible": 240,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.7534690625000001,
+              "optimal_probability": 0.051834139679888785,
+              "sampled_feasible": 210,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.32185495899994976,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000002,
+              "optimal_probability": 0.10591286628022949,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9423447740200002,
+              "optimal_probability": 0.0997658442345221,
+              "sampled_feasible": 246,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.7534690624999998,
+              "optimal_probability": 0.07893838830965888,
+              "sampled_feasible": 196,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 8,
+      "seed": 31,
+      "cardinality": 4,
+      "optimum": -0.10687535000965809,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 8.802899998272551e-05,
+      "local_seconds": 0.0003842379999809964,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999998,
+        "optimal_probability": 0.014285714285714285,
+        "sampled_feasible": 256,
+        "best_gap": 0.0
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 134,
+          "simulator_seconds": 0.13638378000001694,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.5159900093793773,
+              "optimal_probability": 0.005771743689476255,
+              "sampled_feasible": 135,
+              "best_gap": 0.0037244696881378603
+            },
+            "0.01": {
+              "feasible_probability": 0.4975693024528969,
+              "optimal_probability": 0.0055872693527724265,
+              "sampled_feasible": 121,
+              "best_gap": 0.004185546417147745
+            },
+            "0.05": {
+              "feasible_probability": 0.4369403498359461,
+              "optimal_probability": 0.004993381892343247,
+              "sampled_feasible": 103,
+              "best_gap": 0.003224058641916522
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.28677822599996716,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.6364736390505463,
+              "optimal_probability": 0.010455997691804055,
+              "sampled_feasible": 150,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.6030768235354681,
+              "optimal_probability": 0.009884568889672245,
+              "sampled_feasible": 144,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.4984218874847989,
+              "optimal_probability": 0.008085825310563403,
+              "sampled_feasible": 126,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.30163712199998827,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000002,
+              "optimal_probability": 0.017443251974637617,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.924251408497207,
+              "optimal_probability": 0.016124643897270044,
+              "sampled_feasible": 241,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6930075964843749,
+              "optimal_probability": 0.012140491460213574,
+              "sampled_feasible": 174,
+              "best_gap": 0.003224058641916522
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.3378702800000042,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999997,
+              "optimal_probability": 0.029292598335283193,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9242514084972064,
+              "optimal_probability": 0.027057798841327554,
+              "sampled_feasible": 237,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6930075964843745,
+              "optimal_probability": 0.01998646876336702,
+              "sampled_feasible": 187,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 8,
+      "seed": 32,
+      "cardinality": 4,
+      "optimum": -0.1322837533243626,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 1.6670999968937394e-05,
+      "local_seconds": 0.0004969459999983883,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999998,
+        "optimal_probability": 0.014285714285714285,
+        "sampled_feasible": 256,
+        "best_gap": 0.0
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 114,
+          "simulator_seconds": 0.10790610000003653,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.5974025265058017,
+              "optimal_probability": 0.009418130229111126,
+              "sampled_feasible": 156,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.5700376328561441,
+              "optimal_probability": 0.008987548914404425,
+              "sampled_feasible": 154,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.48236541356759505,
+              "optimal_probability": 0.007596985186688567,
+              "sampled_feasible": 113,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.31595434899998054,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.8578758622297882,
+              "optimal_probability": 0.012563187772036978,
+              "sampled_feasible": 223,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.798413871305659,
+              "optimal_probability": 0.011695257452284773,
+              "sampled_feasible": 206,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.616020243850414,
+              "optimal_probability": 0.009028394311189847,
+              "sampled_feasible": 172,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.28830056500004275,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000002,
+              "optimal_probability": 0.004577108618188159,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9242514084972072,
+              "optimal_probability": 0.004245334085825394,
+              "sampled_feasible": 237,
+              "best_gap": 0.00848403340816617
+            },
+            "0.05": {
+              "feasible_probability": 0.6930075964843748,
+              "optimal_probability": 0.003465406952102824,
+              "sampled_feasible": 175,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.3669533779999483,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000002,
+              "optimal_probability": 0.004484754842597883,
+              "sampled_feasible": 256,
+              "best_gap": 0.00849017662662517
+            },
+            "0.01": {
+              "feasible_probability": 0.9242514084972073,
+              "optimal_probability": 0.00416000052921615,
+              "sampled_feasible": 245,
+              "best_gap": 0.00849017662662517
+            },
+            "0.05": {
+              "feasible_probability": 0.6930075964843749,
+              "optimal_probability": 0.003402037945549893,
+              "sampled_feasible": 182,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 8,
+      "seed": 33,
+      "cardinality": 4,
+      "optimum": -0.11821210366327466,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 1.2575000027936767e-05,
+      "local_seconds": 0.000715165999963574,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999998,
+        "optimal_probability": 0.014285714285714285,
+        "sampled_feasible": 256,
+        "best_gap": 0.0
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 101,
+          "simulator_seconds": 0.10100055699996346,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.583793128633912,
+              "optimal_probability": 0.007286121286229788,
+              "sampled_feasible": 147,
+              "best_gap": 0.005409565509319161
+            },
+            "0.01": {
+              "feasible_probability": 0.5579453215148791,
+              "optimal_probability": 0.006958023657704876,
+              "sampled_feasible": 153,
+              "best_gap": 0.005409565509319161
+            },
+            "0.05": {
+              "feasible_probability": 0.4748485842642336,
+              "optimal_probability": 0.005918376114751398,
+              "sampled_feasible": 127,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.2714750069999923,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.8605160670564509,
+              "optimal_probability": 0.012139480301656144,
+              "sampled_feasible": 227,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.8010869863940626,
+              "optimal_probability": 0.011296654005657535,
+              "sampled_feasible": 216,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6184129892992128,
+              "optimal_probability": 0.008708463170212908,
+              "sampled_feasible": 165,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.27950545600003807,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000004,
+              "optimal_probability": 0.018820701178437264,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9242514084972074,
+              "optimal_probability": 0.017389111086042703,
+              "sampled_feasible": 238,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6930075964843749,
+              "optimal_probability": 0.012925925697477096,
+              "sampled_feasible": 168,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.33830566000000317,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999998,
+              "optimal_probability": 0.032158645688441796,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9242514084972066,
+              "optimal_probability": 0.029703248591236853,
+              "sampled_feasible": 237,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6930075964843745,
+              "optimal_probability": 0.021903927497293654,
+              "sampled_feasible": 178,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 10,
+      "seed": 31,
+      "cardinality": 5,
+      "optimum": -0.12369329801509968,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 1.6465999976844614e-05,
+      "local_seconds": 0.0006266749999781496,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999999,
+        "optimal_probability": 0.003968253968253968,
+        "sampled_feasible": 256,
+        "best_gap": 0.00043000927949139733
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 95,
+          "simulator_seconds": 0.09324817300000632,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.5032379200471799,
+              "optimal_probability": 0.0013328186761434383,
+              "sampled_feasible": 117,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.4810879895182694,
+              "optimal_probability": 0.001280607357690573,
+              "sampled_feasible": 117,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.4112508161178384,
+              "optimal_probability": 0.001122175237474433,
+              "sampled_feasible": 117,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.31870227099994963,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.6606118717732288,
+              "optimal_probability": 0.0036382473012043794,
+              "sampled_feasible": 169,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.6145832360346389,
+              "optimal_probability": 0.003369748023426389,
+              "sampled_feasible": 153,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.4799176206273051,
+              "optimal_probability": 0.002574224549099278,
+              "sampled_feasible": 137,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.34015897500000847,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999998,
+              "optimal_probability": 0.029078148827325272,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9066898783210854,
+              "optimal_probability": 0.026329314233196077,
+              "sampled_feasible": 234,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6406614221730464,
+              "optimal_probability": 0.017979575263431455,
+              "sampled_feasible": 169,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.42660274099995377,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000004,
+              "optimal_probability": 0.04134551443510467,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9066898783210862,
+              "optimal_probability": 0.03742062598498782,
+              "sampled_feasible": 237,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6406614221730469,
+              "optimal_probability": 0.025269138867480972,
+              "sampled_feasible": 175,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 10,
+      "seed": 32,
+      "cardinality": 5,
+      "optimum": -0.1320182836620558,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 1.7151000008652773e-05,
+      "local_seconds": 0.0008449189999737428,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999999,
+        "optimal_probability": 0.003968253968253968,
+        "sampled_feasible": 256,
+        "best_gap": 0.0008365169294257679
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 94,
+          "simulator_seconds": 0.08853398799999468,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.5745641012740144,
+              "optimal_probability": 0.0025425269821411274,
+              "sampled_feasible": 147,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.5431706209928021,
+              "optimal_probability": 0.0024034235066694274,
+              "sampled_feasible": 143,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.4471453266280519,
+              "optimal_probability": 0.001973563236180175,
+              "sampled_feasible": 120,
+              "best_gap": 0.0015882648015349554
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.40425237299996297,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.7957993172001396,
+              "optimal_probability": 0.003184233428111217,
+              "sampled_feasible": 207,
+              "best_gap": 0.0008365169294257679
+            },
+            "0.01": {
+              "feasible_probability": 0.7291754658907765,
+              "optimal_probability": 0.0029250161350427286,
+              "sampled_feasible": 194,
+              "best_gap": 0.0008365169294257679
+            },
+            "0.05": {
+              "feasible_probability": 0.5375020974849569,
+              "optimal_probability": 0.0021763720999784715,
+              "sampled_feasible": 142,
+              "best_gap": 0.0017575125059480223
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.34430070900003784,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999998,
+              "optimal_probability": 0.01441587342469032,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9066898783210854,
+              "optimal_probability": 0.013060426129531103,
+              "sampled_feasible": 229,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6406614221730463,
+              "optimal_probability": 0.009046153976660356,
+              "sampled_feasible": 173,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.46004570200000217,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999998,
+              "optimal_probability": 0.013169848083757313,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9066898783210855,
+              "optimal_probability": 0.011938099955895936,
+              "sampled_feasible": 242,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6406614221730464,
+              "optimal_probability": 0.00838192814786956,
+              "sampled_feasible": 163,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 10,
+      "seed": 33,
+      "cardinality": 5,
+      "optimum": -0.1160182241376666,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 1.4842999974007398e-05,
+      "local_seconds": 0.000645099000053051,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999999,
+        "optimal_probability": 0.003968253968253968,
+        "sampled_feasible": 256,
+        "best_gap": 0.0008539863511095175
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 96,
+          "simulator_seconds": 0.12796669699997665,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.5642536541548758,
+              "optimal_probability": 0.0019283492878444462,
+              "sampled_feasible": 145,
+              "best_gap": 0.0027986906648349574
+            },
+            "0.01": {
+              "feasible_probability": 0.534209747398277,
+              "optimal_probability": 0.0018286527889183105,
+              "sampled_feasible": 141,
+              "best_gap": 0.0028640559862351672
+            },
+            "0.05": {
+              "feasible_probability": 0.4420008970980833,
+              "optimal_probability": 0.0015260203485136807,
+              "sampled_feasible": 114,
+              "best_gap": 0.006185946650858337
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.5694433090000075,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.6523272692931142,
+              "optimal_probability": 0.002519542565602913,
+              "sampled_feasible": 169,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.609795205783664,
+              "optimal_probability": 0.0023551643787573786,
+              "sampled_feasible": 155,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.48293988675564387,
+              "optimal_probability": 0.0018661417219779301,
+              "sampled_feasible": 131,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.46707371200000125,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.999999999999999,
+              "optimal_probability": 0.005834850563903196,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9066898783210848,
+              "optimal_probability": 0.00528634802987018,
+              "sampled_feasible": 230,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6406614221730459,
+              "optimal_probability": 0.00366448028400947,
+              "sampled_feasible": 166,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.372454681000022,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999997,
+              "optimal_probability": 0.009395255738474887,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.9066898783210855,
+              "optimal_probability": 0.008515870435155254,
+              "sampled_feasible": 235,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.6406614221730464,
+              "optimal_probability": 0.005968303499016019,
+              "sampled_feasible": 165,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 12,
+      "seed": 31,
+      "cardinality": 6,
+      "optimum": -0.1160245135541566,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 2.5272000016229867e-05,
+      "local_seconds": 0.001019658000018353,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999999,
+        "optimal_probability": 0.0010822510822510823,
+        "sampled_feasible": 256,
+        "best_gap": 0.003584908672157605
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 93,
+          "simulator_seconds": 0.11781896899998401,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.4942059253948162,
+              "optimal_probability": 0.00041322252214581685,
+              "sampled_feasible": 129,
+              "best_gap": 0.007968013962174614
+            },
+            "0.01": {
+              "feasible_probability": 0.4684272520929666,
+              "optimal_probability": 0.0003928207411905319,
+              "sampled_feasible": 120,
+              "best_gap": 0.006647919101262806
+            },
+            "0.05": {
+              "feasible_probability": 0.3904685626996586,
+              "optimal_probability": 0.0003325356517549222,
+              "sampled_feasible": 95,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.5106355860000349,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.6966448359082149,
+              "optimal_probability": 0.0009514242523161936,
+              "sampled_feasible": 196,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.6345539614612548,
+              "optimal_probability": 0.0008653537476130494,
+              "sampled_feasible": 163,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.46532569014754005,
+              "optimal_probability": 0.0006278518594444361,
+              "sampled_feasible": 109,
+              "best_gap": 0.00393450901797425
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.4446794799999907,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999999,
+              "optimal_probability": 0.0018836620141276098,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.8896427237383369,
+              "optimal_probability": 0.0016775041779489032,
+              "sampled_feasible": 226,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.5951839486618267,
+              "optimal_probability": 0.0011493110418888096,
+              "sampled_feasible": 160,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.6077299770000195,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.9999999999999993,
+              "optimal_probability": 0.0037623536368536054,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.8896427237383364,
+              "optimal_probability": 0.003342802517550153,
+              "sampled_feasible": 230,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.5951839486618264,
+              "optimal_probability": 0.002165112793939414,
+              "sampled_feasible": 156,
+              "best_gap": 0.0011047591487258202
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 12,
+      "seed": 32,
+      "cardinality": 6,
+      "optimum": -0.1407807412116957,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 1.9586000007620896e-05,
+      "local_seconds": 0.0009817499999940082,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999999,
+        "optimal_probability": 0.0010822510822510823,
+        "sampled_feasible": 256,
+        "best_gap": 0.0003524228484769465
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 154,
+          "simulator_seconds": 0.19621805100001666,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.5567609607628958,
+              "optimal_probability": 0.0006650747247380408,
+              "sampled_feasible": 147,
+              "best_gap": 0.010259915511494133
+            },
+            "0.01": {
+              "feasible_probability": 0.5217205895958352,
+              "optimal_probability": 0.000623186324079951,
+              "sampled_feasible": 126,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.4190770270913243,
+              "optimal_probability": 0.0004995090787753898,
+              "sampled_feasible": 114,
+              "best_gap": 0.0055220727631180855
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.4626946430000203,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.4703851183388106,
+              "optimal_probability": 0.00048770985950897665,
+              "sampled_feasible": 122,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.43445503894307064,
+              "optimal_probability": 0.00045137884284522737,
+              "sampled_feasible": 117,
+              "best_gap": 0.006681826837768273
+            },
+            "0.05": {
+              "feasible_probability": 0.34183888919396976,
+              "optimal_probability": 0.0003590375891848394,
+              "sampled_feasible": 98,
+              "best_gap": 0.012514391322488772
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.39061789800001634,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000002,
+              "optimal_probability": 0.02951697489463587,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.8896427237383373,
+              "optimal_probability": 0.026185471140854493,
+              "sampled_feasible": 235,
+              "best_gap": 0.0
+            },
+            "0.05": {
+              "feasible_probability": 0.595183948661827,
+              "optimal_probability": 0.01631675324881166,
+              "sampled_feasible": 161,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.5747946469999761,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000002,
+              "optimal_probability": 0.003510936510004173,
+              "sampled_feasible": 256,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.8896427237383372,
+              "optimal_probability": 0.0031207258157411565,
+              "sampled_feasible": 228,
+              "best_gap": 8.902091762824638e-05
+            },
+            "0.05": {
+              "feasible_probability": 0.595183948661827,
+              "optimal_probability": 0.002042218589751793,
+              "sampled_feasible": 156,
+              "best_gap": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "assets": 12,
+      "seed": 33,
+      "cardinality": 6,
+      "optimum": -0.10442833842911287,
+      "classical_local_gap": 0.0,
+      "exact_seconds": 2.0741000014368183e-05,
+      "local_seconds": 0.000844799000049079,
+      "uniform_feasible": {
+        "feasible_probability": 0.9999999999999999,
+        "optimal_probability": 0.0010822510822510823,
+        "sampled_feasible": 256,
+        "best_gap": 0.0069782898770040375
+      },
+      "methods": {
+        "x_p1": {
+          "objective_calls": 95,
+          "simulator_seconds": 0.10364681900000505,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.5494831214212854,
+              "optimal_probability": 0.000500038511931257,
+              "sampled_feasible": 141,
+              "best_gap": 0.0
+            },
+            "0.01": {
+              "feasible_probability": 0.5155208598590559,
+              "optimal_probability": 0.00046898171789120594,
+              "sampled_feasible": 122,
+              "best_gap": 0.005007944958575039
+            },
+            "0.05": {
+              "feasible_probability": 0.4157517258526836,
+              "optimal_probability": 0.00037921184529002137,
+              "sampled_feasible": 103,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "x_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.4624720219999858,
+          "noise": {
+            "0": {
+              "feasible_probability": 0.5796823294046329,
+              "optimal_probability": 0.0006229658715430386,
+              "sampled_feasible": 151,
+              "best_gap": 0.0010716225105276284
+            },
+            "0.01": {
+              "feasible_probability": 0.5412344692951074,
+              "optimal_probability": 0.0005814363118538784,
+              "sampled_feasible": 142,
+              "best_gap": 0.004625147432774618
+            },
+            "0.05": {
+              "feasible_probability": 0.4294979445633548,
+              "optimal_probability": 0.0004607293463536028,
+              "sampled_feasible": 103,
+              "best_gap": 0.0
+            }
+          }
+        },
+        "xy_p1": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.4177189519999729,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000007,
+              "optimal_probability": 0.0011594011895139991,
+              "sampled_feasible": 256,
+              "best_gap": 0.001582692971113464
+            },
+            "0.01": {
+              "feasible_probability": 0.8896427237383375,
+              "optimal_probability": 0.001032657220729743,
+              "sampled_feasible": 233,
+              "best_gap": 0.0010716225105276284
+            },
+            "0.05": {
+              "feasible_probability": 0.5951839486618272,
+              "optimal_probability": 0.0007101316982553453,
+              "sampled_feasible": 156,
+              "best_gap": 0.0010716225105276284
+            }
+          }
+        },
+        "xy_p2": {
+          "objective_calls": 270,
+          "simulator_seconds": 0.8431501779999735,
+          "noise": {
+            "0": {
+              "feasible_probability": 1.0000000000000004,
+              "optimal_probability": 0.0001908955930270833,
+              "sampled_feasible": 256,
+              "best_gap": 0.0010716225105276284
+            },
+            "0.01": {
+              "feasible_probability": 0.8896427237383374,
+              "optimal_probability": 0.00017809516304663844,
+              "sampled_feasible": 233,
+              "best_gap": 0.0010716225105276284
+            },
+            "0.05": {
+              "feasible_probability": 0.5951839486618271,
+              "optimal_probability": 0.0002518092700831743,
+              "sampled_feasible": 164,
+              "best_gap": 0.001582692971113464
+            }
+          }
+        }
+      }
+    }
+  ],
+  "option": {
+    "reference_price": 7.3288383089068105,
+    "amplitude": 0.1297266894690024,
+    "payoff_scale": 58.21496482286918,
+    "rows": [
+      {
+        "bits": 3,
+        "grover_calls": 7,
+        "classical_samples": 8,
+        "state_preparation_calls": 15,
+        "qae_rmse_exact_distribution": 2.722008553350704,
+        "qae_median_absolute_error": 0.9445827243647162,
+        "payoff_mc_rmse": 4.465691151550756,
+        "bernoulli_mc_rmse": 6.674951239649318
+      },
+      {
+        "bits": 4,
+        "grover_calls": 15,
+        "classical_samples": 16,
+        "state_preparation_calls": 31,
+        "qae_rmse_exact_distribution": 3.7773321884018602,
+        "qae_median_absolute_error": 0.9445827243647162,
+        "payoff_mc_rmse": 2.925900251066522,
+        "bernoulli_mc_rmse": 4.602194640453784
+      },
+      {
+        "bits": 5,
+        "grover_calls": 31,
+        "classical_samples": 32,
+        "state_preparation_calls": 63,
+        "qae_rmse_exact_distribution": 4.945112513495816,
+        "qae_median_absolute_error": 0.9445827243647162,
+        "payoff_mc_rmse": 2.147393230743258,
+        "bernoulli_mc_rmse": 3.416466714242847
+      },
+      {
+        "bits": 6,
+        "grover_calls": 63,
+        "classical_samples": 64,
+        "state_preparation_calls": 127,
+        "qae_rmse_exact_distribution": 4.992524386518189,
+        "qae_median_absolute_error": 0.9445827243647127,
+        "payoff_mc_rmse": 1.4884587912542673,
+        "bernoulli_mc_rmse": 2.3874485498206095
+      },
+      {
+        "bits": 7,
+        "grover_calls": 127,
+        "classical_samples": 128,
+        "state_preparation_calls": 255,
+        "qae_rmse_exact_distribution": 0.13603575623013317,
+        "qae_median_absolute_error": 0.011426124302277074,
+        "payoff_mc_rmse": 1.060479593706389,
+        "bernoulli_mc_rmse": 1.6410254241032953
+      },
+      {
+        "bits": 8,
+        "grover_calls": 255,
+        "classical_samples": 256,
+        "state_preparation_calls": 511,
+        "qae_rmse_exact_distribution": 0.19224077669323625,
+        "qae_median_absolute_error": 0.011426124302277074,
+        "payoff_mc_rmse": 0.7620029508133513,
+        "bernoulli_mc_rmse": 1.1627821485274044
+      }
+    ]
+  },
+  "strike_sensitivity": {
+    "90": {
+      "reference_price": 15.644342312058498,
+      "amplitude": 0.22018426840992064,
+      "payoff_scale": 73.21496482286918,
+      "rows": [
+        {
+          "bits": 3,
+          "grover_calls": 7,
+          "classical_samples": 8,
+          "state_preparation_calls": 15,
+          "qae_rmse_exact_distribution": 12.311997008771256,
+          "qae_median_absolute_error": 5.23914440875577,
+          "payoff_mc_rmse": 5.960595182983472,
+          "bernoulli_mc_rmse": 10.385161727349
+        },
+        {
+          "bits": 4,
+          "grover_calls": 15,
+          "classical_samples": 16,
+          "state_preparation_calls": 31,
+          "qae_rmse_exact_distribution": 12.550565784095044,
+          "qae_median_absolute_error": 6.286179265909098,
+          "payoff_mc_rmse": 4.261579187535843,
+          "bernoulli_mc_rmse": 7.5901413753303935
+        },
+        {
+          "bits": 5,
+          "grover_calls": 31,
+          "classical_samples": 32,
+          "state_preparation_calls": 63,
+          "qae_rmse_exact_distribution": 0.6945136627241241,
+          "qae_median_absolute_error": 0.14427750742283507,
+          "payoff_mc_rmse": 2.955768173211514,
+          "bernoulli_mc_rmse": 5.33104246397124
+        },
+        {
+          "bits": 6,
+          "grover_calls": 63,
+          "classical_samples": 64,
+          "state_preparation_calls": 127,
+          "qae_rmse_exact_distribution": 0.9791829670174312,
+          "qae_median_absolute_error": 0.14427750742283507,
+          "payoff_mc_rmse": 2.057105995839224,
+          "bernoulli_mc_rmse": 3.5909269840901143
+        },
+        {
+          "bits": 7,
+          "grover_calls": 127,
+          "classical_samples": 128,
+          "state_preparation_calls": 255,
+          "qae_rmse_exact_distribution": 1.3678379289823424,
+          "qae_median_absolute_error": 0.14427750742283507,
+          "payoff_mc_rmse": 1.495962270260113,
+          "bernoulli_mc_rmse": 2.70130058552986
+        },
+        {
+          "bits": 8,
+          "grover_calls": 255,
+          "classical_samples": 256,
+          "state_preparation_calls": 511,
+          "qae_rmse_exact_distribution": 1.8403613859410755,
+          "qae_median_absolute_error": 0.14427750742283507,
+          "payoff_mc_rmse": 1.05726024902368,
+          "bernoulli_mc_rmse": 1.8522510703960997
+        }
+      ]
+    },
+    "95": {
+      "reference_price": 12.3677054881995,
+      "amplitude": 0.1868264277202178,
+      "payoff_scale": 68.21496482286918,
+      "rows": [
+        {
+          "bits": 3,
+          "grover_calls": 7,
+          "classical_samples": 8,
+          "state_preparation_calls": 15,
+          "qae_rmse_exact_distribution": 6.96160009006029,
+          "qae_median_absolute_error": 2.673099874907173,
+          "payoff_mc_rmse": 5.381478665763802,
+          "bernoulli_mc_rmse": 8.952240252174574
+        },
+        {
+          "bits": 4,
+          "grover_calls": 15,
+          "classical_samples": 16,
+          "state_preparation_calls": 31,
+          "qae_rmse_exact_distribution": 8.931793910983744,
+          "qae_median_absolute_error": 2.673099874907173,
+          "payoff_mc_rmse": 3.779159074682894,
+          "bernoulli_mc_rmse": 6.332462121919709
+        },
+        {
+          "bits": 5,
+          "grover_calls": 31,
+          "classical_samples": 32,
+          "state_preparation_calls": 63,
+          "qae_rmse_exact_distribution": 8.161333987436176,
+          "qae_median_absolute_error": 2.6730998749071677,
+          "payoff_mc_rmse": 2.727038682154923,
+          "bernoulli_mc_rmse": 4.5522179457451015
+        },
+        {
+          "bits": 6,
+          "grover_calls": 63,
+          "classical_samples": 64,
+          "state_preparation_calls": 127,
+          "qae_rmse_exact_distribution": 1.9053306629194522,
+          "qae_median_absolute_error": 0.2663228274354186,
+          "payoff_mc_rmse": 1.9473815140351036,
+          "bernoulli_mc_rmse": 3.199638400637341
+        },
+        {
+          "bits": 7,
+          "grover_calls": 127,
+          "classical_samples": 128,
+          "state_preparation_calls": 255,
+          "qae_rmse_exact_distribution": 2.5476843823787703,
+          "qae_median_absolute_error": 0.2663228274354186,
+          "payoff_mc_rmse": 1.3232221636960428,
+          "bernoulli_mc_rmse": 2.3135237503861488
+        },
+        {
+          "bits": 8,
+          "grover_calls": 255,
+          "classical_samples": 256,
+          "state_preparation_calls": 511,
+          "qae_rmse_exact_distribution": 2.8388883649060928,
+          "qae_median_absolute_error": 0.2663228274354186,
+          "payoff_mc_rmse": 0.9343001472459462,
+          "bernoulli_mc_rmse": 1.6102628183252894
+        }
+      ]
+    },
+    "100": {
+      "reference_price": 9.091068664340499,
+      "amplitude": 0.14819169717015152,
+      "payoff_scale": 63.21496482286918,
+      "rows": [
+        {
+          "bits": 3,
+          "grover_calls": 7,
+          "classical_samples": 8,
+          "state_preparation_calls": 15,
+          "qae_rmse_exact_distribution": 0.3020363013118725,
+          "qae_median_absolute_error": 0.10705534105857417,
+          "payoff_mc_rmse": 5.063319461664681,
+          "bernoulli_mc_rmse": 7.653834941116779
+        },
+        {
+          "bits": 4,
+          "grover_calls": 15,
+          "classical_samples": 16,
+          "state_preparation_calls": 31,
+          "qae_rmse_exact_distribution": 0.4270609932040254,
+          "qae_median_absolute_error": 0.10705534105857417,
+          "payoff_mc_rmse": 3.6718498569650184,
+          "bernoulli_mc_rmse": 5.59971120656519
+        },
+        {
+          "bits": 5,
+          "grover_calls": 31,
+          "classical_samples": 32,
+          "state_preparation_calls": 63,
+          "qae_rmse_exact_distribution": 0.6034869685699112,
+          "qae_median_absolute_error": 0.10705534105857417,
+          "payoff_mc_rmse": 2.506234474135064,
+          "bernoulli_mc_rmse": 3.8124646301959273
+        },
+        {
+          "bits": 6,
+          "grover_calls": 63,
+          "classical_samples": 64,
+          "state_preparation_calls": 127,
+          "qae_rmse_exact_distribution": 0.8508124154016814,
+          "qae_median_absolute_error": 0.10705534105857417,
+          "payoff_mc_rmse": 1.7888459606966653,
+          "bernoulli_mc_rmse": 2.72245350627273
+        },
+        {
+          "bits": 7,
+          "grover_calls": 127,
+          "classical_samples": 128,
+          "state_preparation_calls": 255,
+          "qae_rmse_exact_distribution": 1.1883261272668366,
+          "qae_median_absolute_error": 0.10705534105857417,
+          "payoff_mc_rmse": 1.2398067639267518,
+          "bernoulli_mc_rmse": 1.8904070746566024
+        },
+        {
+          "bits": 8,
+          "grover_calls": 255,
+          "classical_samples": 256,
+          "state_preparation_calls": 511,
+          "qae_rmse_exact_distribution": 1.5977953801024385,
+          "qae_median_absolute_error": 0.10705534105857417,
+          "payoff_mc_rmse": 0.882508730483774,
+          "bernoulli_mc_rmse": 1.3487394394859504
+        }
+      ]
+    },
+    "105": {
+      "reference_price": 7.3288383089068105,
+      "amplitude": 0.1297266894690024,
+      "payoff_scale": 58.21496482286918,
+      "rows": [
+        {
+          "bits": 3,
+          "grover_calls": 7,
+          "classical_samples": 8,
+          "state_preparation_calls": 15,
+          "qae_rmse_exact_distribution": 2.722008553350704,
+          "qae_median_absolute_error": 0.9445827243647162,
+          "payoff_mc_rmse": 4.2254108369603145,
+          "bernoulli_mc_rmse": 6.8554890326297935
+        },
+        {
+          "bits": 4,
+          "grover_calls": 15,
+          "classical_samples": 16,
+          "state_preparation_calls": 31,
+          "qae_rmse_exact_distribution": 3.7773321884018602,
+          "qae_median_absolute_error": 0.9445827243647162,
+          "payoff_mc_rmse": 3.0122538410295796,
+          "bernoulli_mc_rmse": 4.782930526217463
+        },
+        {
+          "bits": 5,
+          "grover_calls": 31,
+          "classical_samples": 32,
+          "state_preparation_calls": 63,
+          "qae_rmse_exact_distribution": 4.945112513495816,
+          "qae_median_absolute_error": 0.9445827243647162,
+          "payoff_mc_rmse": 2.2167723181949213,
+          "bernoulli_mc_rmse": 3.3680614713361843
+        },
+        {
+          "bits": 6,
+          "grover_calls": 63,
+          "classical_samples": 64,
+          "state_preparation_calls": 127,
+          "qae_rmse_exact_distribution": 4.992524386518189,
+          "qae_median_absolute_error": 0.9445827243647127,
+          "payoff_mc_rmse": 1.4856614949974276,
+          "bernoulli_mc_rmse": 2.40856293999996
+        },
+        {
+          "bits": 7,
+          "grover_calls": 127,
+          "classical_samples": 128,
+          "state_preparation_calls": 255,
+          "qae_rmse_exact_distribution": 0.13603575623013317,
+          "qae_median_absolute_error": 0.011426124302277074,
+          "payoff_mc_rmse": 1.0845298316133885,
+          "bernoulli_mc_rmse": 1.6692471368972108
+        },
+        {
+          "bits": 8,
+          "grover_calls": 255,
+          "classical_samples": 256,
+          "state_preparation_calls": 511,
+          "qae_rmse_exact_distribution": 0.19224077669323625,
+          "qae_median_absolute_error": 0.011426124302277074,
+          "payoff_mc_rmse": 0.7439932910850637,
+          "bernoulli_mc_rmse": 1.2134578893530161
+        }
+      ]
+    },
+    "110": {
+      "reference_price": 5.5666079534731265,
+      "amplitude": 0.10779179171669735,
+      "payoff_scale": 53.21496482286918,
+      "rows": [
+        {
+          "bits": 3,
+          "grover_calls": 7,
+          "classical_samples": 8,
+          "state_preparation_calls": 15,
+          "qae_rmse_exact_distribution": 5.794302980056918,
+          "qae_median_absolute_error": 1.9962207897879978,
+          "payoff_mc_rmse": 3.7447811640222315,
+          "bernoulli_mc_rmse": 5.846221937920511
+        },
+        {
+          "bits": 4,
+          "grover_calls": 15,
+          "classical_samples": 16,
+          "state_preparation_calls": 31,
+          "qae_rmse_exact_distribution": 7.322749268983084,
+          "qae_median_absolute_error": 1.9962207897879978,
+          "payoff_mc_rmse": 2.6166344044350645,
+          "bernoulli_mc_rmse": 4.022009232394856
+        },
+        {
+          "bits": 5,
+          "grover_calls": 31,
+          "classical_samples": 32,
+          "state_preparation_calls": 63,
+          "qae_rmse_exact_distribution": 6.184052834791396,
+          "qae_median_absolute_error": 1.214965858942291,
+          "payoff_mc_rmse": 1.8236007489062278,
+          "bernoulli_mc_rmse": 2.777872357994656
+        },
+        {
+          "bits": 6,
+          "grover_calls": 63,
+          "classical_samples": 64,
+          "state_preparation_calls": 127,
+          "qae_rmse_exact_distribution": 2.5084205984839656,
+          "qae_median_absolute_error": 0.29451465866042437,
+          "payoff_mc_rmse": 1.3191736150229052,
+          "bernoulli_mc_rmse": 1.9670511485678934
+        },
+        {
+          "bits": 7,
+          "grover_calls": 127,
+          "classical_samples": 128,
+          "state_preparation_calls": 255,
+          "qae_rmse_exact_distribution": 2.963769314331687,
+          "qae_median_absolute_error": 0.29451465866042437,
+          "payoff_mc_rmse": 0.9139075747855832,
+          "bernoulli_mc_rmse": 1.4176398005434263
+        },
+        {
+          "bits": 8,
+          "grover_calls": 255,
+          "classical_samples": 256,
+          "state_preparation_calls": 511,
+          "qae_rmse_exact_distribution": 1.6598313212390245,
+          "qae_median_absolute_error": 0.10147725756955861,
+          "payoff_mc_rmse": 0.664798160028624,
+          "bernoulli_mc_rmse": 1.0177518259278713
+        }
+      ]
+    }
+  }
+}

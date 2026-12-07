@@ -1,0 +1,5 @@
+version = 3
+
+[[package]]
+name = "qubit-ingest"
+version = "1.0.0"
