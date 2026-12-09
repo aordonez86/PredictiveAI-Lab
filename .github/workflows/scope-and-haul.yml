@@ -1,0 +1,22 @@
+name: Scope and Haul
+on:
+  push:
+    paths:
+      - 'scope-and-haul/**'
+      - '.github/workflows/scope-and-haul.yml'
+  pull_request:
+    paths:
+      - 'scope-and-haul/**'
+      - '.github/workflows/scope-and-haul.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scope-and-haul/app.mjs
+      - run: node --test scope-and-haul/estimator.test.mjs

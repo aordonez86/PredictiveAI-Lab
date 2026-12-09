@@ -1,0 +1,21 @@
+:root { color-scheme: dark; font-family: ui-monospace, "Courier New", monospace; background: #101416; color: #e8edf0; }
+body { margin: 0; }
+main { max-width: 54rem; margin: auto; padding: 1.5rem; }
+section { border-top: 1px solid #58646a; padding-block: 1rem; }
+p { line-height: 1.55; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; align-items: end; }
+label { display: grid; gap: .4rem; }
+input, button { font: inherit; padding: .6rem; border: 1px solid #67767e; border-radius: .15rem; }
+button { background: #acd2c0; color: #101416; cursor: pointer; }
+:focus-visible { outline: 2px solid #efc87c; outline-offset: 3px; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+dd { margin: 0; }
+table { width: 100%; border-collapse: collapse; font-size: clamp(.7rem, 2vw, 1rem); margin-block: 1rem; }
+caption { text-align: left; padding-bottom: .6rem; }
+th, td { padding: .4rem .2rem; border-bottom: 1px solid #58646a; text-align: right; }
+th:first-child { text-align: left; }
+#total { font-size: 1.3rem; font-weight: bold; }
+@media print {
+  :root { color-scheme: light; color: #000; background: #fff; }
+  .editor { display: none; }
+}

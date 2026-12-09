@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope &amp; Haul | Flooring estimate</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main>
+<header><h1>Scope &amp; Haul</h1><p>Flooring estimate · Ocala, FL · USD</p></header>
+<section class="editor">
+<h2>Job inputs</h2>
+<p>Starting values are synthetic. Replace them with supplier and crew quotes.</p>
+<form id="inputs">
+<label>Floor area (sq ft)<input name="area" type="number" min="0.01" max="100000" step="0.01" value="500" required></label>
+<label>Material waste (%)<input name="waste" type="number" min="0" max="100" step="0.01" value="10" required></label>
+<label>Material cost per sq ft<input name="material" type="number" min="0" step="0.01" value="3.20" required></label>
+<label>Labor cost per sq ft<input name="labor" type="number" min="0" step="0.01" value="2.40" required></label>
+<label>Delivery cost<input name="delivery" type="number" min="0" step="0.01" value="150" required></label>
+<label>Removal and disposal cost<input name="disposal" type="number" min="0" step="0.01" value="240" required></label>
+<label>Extra trip cost<input name="extraTrip" type="number" min="0" step="0.01" value="120" required></label>
+<label>Extra labor cost<input name="extraLabor" type="number" min="0" step="0.01" value="280" required></label>
+<label>Target contribution margin (%)<input name="margin" type="number" min="0" max="99" step="0.01" value="25" required></label>
+<button type="submit">Calculate estimate</button>
+</form>
+<p id="status" role="status"></p>
+<div id="detail" hidden></div>
+<button id="print" type="button" hidden>Print customer estimate</button>
+</section>
+<section id="customer" hidden>
+<h2>Customer estimate</h2>
+<p id="scope"></p>
+<p id="total"></p>
+<p>Before applicable taxes. Subject to site inspection, confirmed measurements and final written scope. Subfloor repairs and additional work require separate pricing.</p>
+</section>
+</main>
+</body>
+</html>
