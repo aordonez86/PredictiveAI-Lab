@@ -1,0 +1,22 @@
+name: Canasta Mayorista
+on:
+  push:
+    paths: ['canasta-mayorista/**', '.github/workflows/canasta-mayorista.yml']
+  pull_request:
+    paths: ['canasta-mayorista/**', '.github/workflows/canasta-mayorista.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: canasta-mayorista
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - run: python canasta.py --output build
+      - run: cmp build/index.html index.html
