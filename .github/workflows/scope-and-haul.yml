@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --check scope-and-haul/app.mjs
-      - run: node --test scope-and-haul/estimator.test.mjs
+      - run: node --test scope-and-haul/*.test.mjs

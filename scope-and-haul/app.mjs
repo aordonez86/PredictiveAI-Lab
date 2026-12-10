@@ -1,3 +1,4 @@
+import { pilot } from './scenario.mjs';
 import { estimate } from './estimator.mjs';
 
 const form = document.querySelector('#inputs');
@@ -9,8 +10,12 @@ const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'U
 const percent = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
 const currency = cents => dollars.format(cents / 100);
 
+const operations = document.querySelector('#operations');
+const delay = document.querySelector('#delay');
+
 function hideEstimate() {
   detail.hidden = customer.hidden = print.hidden = true;
+  operations.textContent = '';
 }
 
 function calculate() {
@@ -18,6 +23,21 @@ function calculate() {
   try {
     const input = Object.fromEntries(new FormData(form));
     const result = estimate(input);
+    if (!delay.value || !delay.checkValidity()) throw new Error('Enter a delivery delay from 0 to 365 days.');
+    const plan = pilot(input, Number(delay.value));
+    operations.textContent = [
+      'PLAN · elapsed days [start, finish)',
+      ...plan.revised.map((task, i) => `${task.id}: ${plan.baseline[i].start}–${plan.baseline[i].finish} → ${task.start}–${task.finish}`),
+      '',
+      'COST CLOSE · original + approved change → actual (variance from revised)',
+      ...plan.costs.map(row => `${row.id}: ${currency(row.budget)} + ${currency(row.change)} → ${currency(row.actual)} (${currency(row.variance)})`),
+      `Total variance: ${currency(plan.costs.reduce((sum, row) => sum + row.variance, 0))}`,
+      '',
+      'DISPATCH · one vehicle, synthetic miles and minutes',
+      ...[['One per trip', plan.solo], ['Consolidated', plan.pooled]].map(([label, route]) =>
+        `${label}: ${route.miles} mi, ${route.emptyMiles} empty mi, ${route.unassigned.length} unassigned, ${route.lateStops} late`),
+      ...plan.pooled.trips.map(trip => trip.map(stop => `${stop.id} at min ${stop.arrival}`).join(' → ')),
+    ].join('\n');
     const rows = result.scenarios.map(item =>
       `<tr><th scope="row">${item.name}</th><td>${currency(item.cost)}</td>
       <td>${currency(item.contribution)}</td><td>${percent.format(item.margin)}</td></tr>`
@@ -49,5 +69,6 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   calculate();
 });
+delay.addEventListener('input', calculate);
 print.addEventListener('click', () => window.print());
 calculate();

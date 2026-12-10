@@ -49,4 +49,4 @@ Select a project below and follow its README to install and reproduce its result
 | [CHRONOS](chronos-production/) | Manufacturing operations | C++20 job-shop scheduling, Rust validation, genetic search, duration regression, shift calendars, CVaR, paired simulation and Pareto frontier | Research MVP v5.0 |
 | [QUBIT](qubit-finance/) | Quantum finance research | C++20 exact selection, Rust validation, QUBO, QAOA statevector mixers, readout noise and ideal amplitude estimation | Research MVP v5.0 |
 | [Canasta Mayorista](canasta-mayorista/) | Food procurement | SIPSA provenance, weekly backtesting and budget intervals | MVP with synthetic benchmark |
-| [Scope & Haul](scope-and-haul/) | Remodeling operations | Flooring estimates, delivery and disposal costing, contribution sensitivity and printable customer estimate | MVP v1.0 |
+| [Scope & Haul](scope-and-haul/) | Remodeling operations | Flooring estimates, dependency scheduling, cost reconciliation and constrained delivery consolidation | MVP v2.0 |

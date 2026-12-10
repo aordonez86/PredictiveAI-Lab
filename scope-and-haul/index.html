@@ -25,6 +25,10 @@
 <label>Target contribution margin (%)<input name="margin" type="number" min="0" max="99" step="0.01" value="25" required></label>
 <button type="submit">Calculate estimate</button>
 </form>
+<details><summary>Operations pilot (synthetic)</summary>
+<label>Delivery delay (elapsed days)<input id="delay" type="number" value="1" min="0" max="365" step="1"></label>
+<pre id="operations" style="white-space: pre-wrap" aria-live="polite"></pre>
+</details>
 <p id="status" role="status"></p>
 <div id="detail" hidden></div>
 <button id="print" type="button" hidden>Print customer estimate</button>
