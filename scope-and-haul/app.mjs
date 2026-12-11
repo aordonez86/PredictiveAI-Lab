@@ -13,6 +13,17 @@ const currency = cents => dollars.format(cents / 100);
 const operations = document.querySelector('#operations');
 const delay = document.querySelector('#delay');
 
+const cartons = document.querySelector('#carton-inputs');
+function syncPurchaseMode() {
+  const byArea = form.elements.purchaseMode.value === 'area';
+  cartons.hidden = cartons.disabled = byArea;
+  for (const name of ['area', 'material']) {
+    const input = form.elements[name];
+    input.disabled = input.closest('label').hidden = !byArea;
+  }
+}
+syncPurchaseMode();
+
 function hideEstimate() {
   detail.hidden = customer.hidden = print.hidden = true;
   operations.textContent = '';
@@ -20,6 +31,10 @@ function hideEstimate() {
 
 function calculate() {
   hideEstimate();
+  if (!form.checkValidity()) {
+    status.textContent = 'Check required fields and numeric limits.';
+    return;
+  }
   try {
     const input = Object.fromEntries(new FormData(form));
     const result = estimate(input);
@@ -38,11 +53,16 @@ function calculate() {
         `${label}: ${route.miles} mi, ${route.emptyMiles} empty mi, ${route.unassigned.length} unassigned, ${route.lateStops} late`),
       ...plan.pooled.trips.map(trip => trip.map(stop => `${stop.id} at min ${stop.arrival}`).join(' → ')),
     ].join('\n');
+    const options = result.purchase ? '<h2>Carton comparison</h2><p>Required, including waste: ' +
+      result.purchase.required.toFixed(2) + ' sq ft.</p><ul>' +
+      [['Shared across rooms', result.purchase.pooled], ['Allocated per room', result.purchase.separate]]
+        .map(([label, row]) => `<li>${label}: ${row.count} cartons · ${currency(row.cost)} · ${row.surplus.toFixed(2)} sq ft above requirement</li>`).join('') +
+      '</ul>' : '';
     const rows = result.scenarios.map(item =>
       `<tr><th scope="row">${item.name}</th><td>${currency(item.cost)}</td>
       <td>${currency(item.contribution)}</td><td>${percent.format(item.margin)}</td></tr>`
     ).join('');
-    detail.innerHTML = `<h2>Internal cost breakdown</h2>
+    detail.innerHTML = `${options}<h2>Internal cost breakdown</h2>
       <dl><dt>Material for ${result.units} sq ft</dt><dd>${currency(result.materials)}</dd>
       <dt>Labor</dt><dd>${currency(result.labor)}</dd>
       <dt>Delivery</dt><dd>${currency(result.delivery)}</dd>
@@ -52,7 +72,7 @@ function calculate() {
       <th scope="col">Contribution</th><th scope="col">Margin</th></tr></thead>
       <tbody>${rows}</tbody></table>`;
     document.querySelector('#scope').textContent =
-      `Flooring replacement for ${Number(input.area)} sq ft, including materials, installation, delivery, removal and disposal.`;
+      `Flooring replacement for ${result.area} sq ft, including materials, installation, delivery, removal and disposal.`;
     document.querySelector('#total').textContent = `Estimated total: ${currency(result.price)}`;
     detail.hidden = customer.hidden = print.hidden = false;
     status.textContent = 'Estimate updated.';
@@ -62,6 +82,7 @@ function calculate() {
 }
 
 form.addEventListener('input', () => {
+  syncPurchaseMode();
   hideEstimate();
   status.textContent = 'Inputs changed. Recalculate before printing.';
 });

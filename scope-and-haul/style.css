@@ -19,3 +19,8 @@ th:first-child { text-align: left; }
   :root { color-scheme: light; color: #000; background: #fff; }
   .editor { display: none; }
 }
+
+[hidden] { display: none !important; }
+fieldset { grid-column: 1 / -1; min-width: 0; border: 1px solid #67767e; }
+fieldset label { margin-block: .6rem; }
+select { font: inherit; padding: .6rem; }

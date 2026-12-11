@@ -1,31 +1,68 @@
-# Scope & Haul
+# PredictiveAI-Lab
 
-A flooring replacement estimator for small remodelers. The first pilot is an unoccupied property in Ocala, Florida. The estimator separates material, labor, delivery and disposal costs, then shows how overruns affect contribution at the original quote price.
+Applied mathematics, machine learning, optimization and software engineering projects by **Alejandro Ordóñez Ocaña**, mathematician (Universidad El Bosque, Bogotá; graduated August 2026).
 
-## Run locally
+The portfolio covers mobility, consumer economics, civil-service analytics, industrial operations, energy and quantitative research. Each project documents its reproduction procedure, data provenance, assumptions, experiments and limitations.
 
-From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and visit http://127.0.0.1:8000. There are no runtime package dependencies. Use the print button to print or save the customer estimate as PDF. The print layout excludes internal costs and margins.
+## Research and engineering
 
-Run `node --test *.test.mjs` with Node.js 22 or later. The browser uses native ES modules. The pure calculator is shared by the UI and the tests.
+- Python, R, SQL, TypeScript, JavaScript, C++20 and Rust.
+- Statistical modeling, numerical methods, computer vision, information retrieval, reinforcement learning and operations research.
+- Evidence-first evaluation: distinguish synthetic scenarios, public historical data and validated real-world outcomes.
+- Reproducible experiments, automated tests and clear interfaces. Projects remain research prototypes unless explicitly validated otherwise.
 
-## Model and worked example
+## Manufacturing research track
 
-Purchase area rounds up to the next square foot after applying waste. Round costs by line to integer cents, then compute the selling price as cost divided by one minus the target margin, rounding up to a cent. Contribution is selling price minus modeled job cost. All scenarios use the same selling price.
+Three complementary decisions form one manufacturing workflow:
 
-The example is synthetic. At 500 sq ft and 10% waste, the estimated cost is $3,350.00 and the price at a 25% target contribution margin is $4,466.67. An extra trip and labor overrun add $400.00, leaving $716.67 of contribution.
+| Decision | Project | Evidence |
+| --- | --- | --- |
+| Schedule orders and allocate constrained resources | [CHRONOS](chronos-production/) | Synthetic workshop scenarios and a published job-shop benchmark |
+| Inspect garment defects and evaluate human-assisted review | [PRISMA](prisma-industrial-vision/) | Archived research benchmark and synthetic pilot protocol |
+| Retrieve workshop procedures and textile-care guidance | [VECTOR Taller](vector-taller/) | Synthetic retrieval benchmark and sourced textile-care catalog |
 
-## Data, limits and pilot
+The projects are separate tools, not a deployed integrated production system. Factory performance requires prospective validation; no private employer data are used.
 
-No external dataset or market rates are bundled. Values are entered manually and stay in the current browser page. Supplier packaging, sales taxes, overhead and permit costs are outside the model. Include known job-specific charges in the applicable cost input and confirm pricing and scope before sharing an estimate. The printable output is an estimate.
+## Getting started
 
-For a private pilot, record the quoted and invoiced costs by category, the absolute error per category and the final contribution. The published example demonstrates the arithmetic. Field accuracy requires closed jobs. An accepted estimate can later seed the work schedule, delivery dates and change-order tracking.
+Select a project below and follow its README to install and reproduce its results. Source datasets retain their original terms; see each project for licensing and access details.
 
-## Operations pilot
+- [Portfolio engineering audit](docs/PORTFOLIO_AUDIT_2026-12-06.md)
 
-Open **Operations pilot (synthetic)** on the quote page. The demo uses the current quote as its original cost baseline. The delay control changes delivery readiness. The finish-to-start schedule allows removal to run independently. Days are elapsed offsets, with exclusive finish dates and no work calendar or crew constraints.
+## Applied intelligence projects
 
-Cost close reports original budget, approved change, actual and variance from revised budget in integer cents. The sample uses simulated invoices. The displayed variance is a cost variance and excludes changes in sales revenue.
+| Project | Domain | Methods | Status |
+| --- | --- | --- | --- |
+| [Tanquea Mejor](tanquea-mejor/) | Mobility and household economics | Open-data validation, geospatial analysis, 2026 regulatory references, historical and monthly price comparison, route-cost optimization | MVP v0.2.0 |
+| [Sentinel Bogotá](sentinel-bogota/) | Public safety and community services | Citywide statistical indicators, survey comparison, data quality, reproducible reporting | MVP v0.3.0 |
+| [Bitácora de Aseo Urbano](bitacora-aseo-urbano/) | Urban sanitation | Episode reconstruction, missing-data bounds and break-even analysis | Offline prototype with synthetic data |
+| [Andén al Paso](andenalpaso/) | Public transit | Route-specific boarding stops, arrival boards and expiring community reports | Bogotá MVP |
+| [Cuenta Clara](cuenta-clara/) | Consumer economics | Exact prize accounting, probabilistic baselines and prequential validation | Reproducible audit |
+| [Pactum](pactum-negotiation-lab/) | Negotiation and economics | Q-learning, Nash bargaining, Pareto efficiency and paired simulation | Interactive MVP |
+| [Strategic Simulation Lab](strategic-simulation-lab/) | Business continuity | Scenario simulation, Monte Carlo, CVaR and Pareto trade-offs | Interactive synthetic MVP |
+| [AEGIS](aegis-civil-intelligence/) | Civil-service document review | NLP similarity, synthetic holdout evaluation and human review | Offline prototype |
+| [FORTIS](fortis-service-continuity/) | Civil service continuity | Exhaustive integer allocation, Monte Carlo, CVaR and paired bootstrap | Offline synthetic MVP |
+| [VOLTIS](voltis-energy-intelligence/) | Energy analytics | Forecasting, risk, solar storage, investment portfolios and cooperative game theory | Offline MVP v5.1 |
+| [PRISMA](prisma-industrial-vision/) | Industrial visual inspection | U-Net, patch anomaly detection, uncertainty, SPC and quality-constrained decision economics | Research MVP v5.0 (pilot protocol) |
+| [AXIOM](axiom-quant-risk/) | Quantitative research | C++20 Monte Carlo, Black-Scholes, CVaR, parallel computing and pybind11 | Research MVP v5.0 |
+| [VECTOR Taller](vector-taller/) | Garment workshop knowledge retrieval | Rust ingestion, C++20 TF-IDF, LSA, approximate retrieval, evidence API, dashboard and textile stain guide | Research MVP v5.2 |
+| [CHRONOS](chronos-production/) | Manufacturing operations | C++20 job-shop scheduling, Rust validation, genetic search, duration regression, shift calendars, CVaR, paired simulation and Pareto frontier | Research MVP v5.0 |
+| [QUBIT](qubit-finance/) | Quantum finance research | C++20 exact selection, Rust validation, QUBO, QAOA statevector mixers, readout noise and ideal amplitude estimation | Research MVP v5.0 |
+| [Canasta Mayorista](canasta-mayorista/) | Food procurement | SIPSA provenance, weekly backtesting and budget intervals | MVP with synthetic benchmark |
+| [Scope & Haul](scope-and-haul/) | Remodeling operations | Flooring estimates, dependency scheduling, cost reconciliation and constrained delivery consolidation | MVP v2.0 |
 
-Haul Window uses a synthetic symmetric matrix where each mile takes one minute. A single vehicle departs from one depot, returns after each trip and can wait before a stop. Service must finish within its window. Exhaustive search supports up to five trusted demo orders, prioritizing served orders, total miles and then empty miles. Both policies use the same vehicle, orders and time limit. The default case compares 72 versus 28 total miles and 36 versus 10 empty miles, with all three orders served. This is a synthetic benchmark, not a field result.
+## Carton purchasing
 
-References: [Buildertrend schedule](https://buildertrend.com/help-article/schedule-overview/), [Buildertrend budget](https://buildertrend.com/help-article/job-costing-budget-overview/), [OR-Tools time windows](https://developers.google.com/optimization/routing/vrptw) and [capacity](https://developers.google.com/optimization/routing/cvrp). The implementation and synthetic data are local; no external service is called.
+Choose a purchase mode to price three rooms using the same flooring SKU. Enter
+the measured area per room and the supplier's coverage and price per carton.
+The waste allowance is applied before rounding. Shared purchasing rounds once
+for the whole job. Separate allocation rounds each room independently.
+The selected strategy updates the material line, selling price and operations
+pilot. Surplus is measured relative to the requirement including waste.
+
+The synthetic example requires 550 sq ft including waste. At 24 sq ft and
+$76.80 per carton, it takes 23 shared cartons ($1,766.40) or 24 separate
+cartons ($1,843.20). The model uses area coverage and does not lay out boards
+or guarantee that offcuts can be reused. Verify product and lot compatibility.
+
+Reference: [Armstrong flooring carton estimating guide](https://www.homedepot.com/hdus/en_US/DTCCOM/HomePage/Brand_Pages/Armstrong/Docs/armstrong_flooring_guide.pdf).
