@@ -66,3 +66,17 @@ cartons ($1,843.20). The model uses area coverage and does not lay out boards
 or guarantee that offcuts can be reused. Verify product and lot compatibility.
 
 Reference: [Armstrong flooring carton estimating guide](https://www.homedepot.com/hdus/en_US/DTCCOM/HomePage/Brand_Pages/Armstrong/Docs/armstrong_flooring_guide.pdf).
+
+## Change order pilot
+
+Calculate the quote, set the delivery delay and accept the estimate. Acceptance
+locks the inputs in memory. Record one proposal with separate incremental cost,
+customer charge and serial days before installation. Pending and rejected orders
+leave the baseline intact. Approval updates the customer printout, projected
+margin and finish day once. The original breakdown and synthetic operations
+scenario stay visible as references. Save a PDF before refreshing the page.
+
+Synthetic example with shared cartons and a one-day delay: adding $240 in cost,
+$320 in revenue and two days moves the quote from $4,475.20 to $4,795.20 and
+the finish from day 4 to day 6. Decisions are local simulations without signatures,
+persistent storage or external notifications.

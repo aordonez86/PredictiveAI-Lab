@@ -47,13 +47,29 @@
 </details>
 <p id="status" role="status"></p>
 <div id="detail" hidden></div>
+<button id="accept" hidden>Accept estimate for this session</button>
+<section id="change" hidden>
+<h2>Change order</h2>
+<p>One order per estimate. Reloading clears this session. Save a PDF before leaving.</p>
+<form id="proposal">
+<label>Additional work<input name="work" required maxlength="120" value="Subfloor repair"></label>
+<label>Added cost (USD)<input name="cost" type="number" min="0" max="1000000" step="0.01" required></label>
+<label>Customer charge (USD)<input name="charge" type="number" min="0" max="1000000" step="0.01" required></label>
+<label>Added elapsed days before installation<input name="days" type="number" min="0" max="365" required></label>
+<button>Record proposal</button>
+</form>
+<p id="review" role="status"></p>
+<button id="approve" hidden>Approve change</button>
+<button id="reject" hidden>Reject change</button>
+</section>
 <button id="print" type="button" hidden>Print customer estimate</button>
 </section>
 <section id="customer" hidden>
 <h2>Customer estimate</h2>
 <p id="scope"></p>
+<p id="approved"></p>
 <p id="total"></p>
-<p>Before applicable taxes. Subject to site inspection, confirmed measurements and final written scope. Subfloor repairs and additional work require separate pricing.</p>
+<p>Before applicable taxes. Subject to site inspection, confirmed measurements and final written scope. Additional work is excluded unless listed as approved.</p>
 </section>
 </main>
 </body>

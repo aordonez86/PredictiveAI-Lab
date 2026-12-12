@@ -1,3 +1,4 @@
+import { propose, decide, current } from './changes.mjs';
 import { pilot } from './scenario.mjs';
 import { estimate } from './estimator.mjs';
 
@@ -24,7 +25,10 @@ function syncPurchaseMode() {
 }
 syncPurchaseMode();
 
+const accept = document.querySelector('#accept');
+let baseline;
 function hideEstimate() {
+  accept.hidden = true;
   detail.hidden = customer.hidden = print.hidden = true;
   operations.textContent = '';
 }
@@ -75,6 +79,8 @@ function calculate() {
       `Flooring replacement for ${result.area} sq ft, including materials, installation, delivery, removal and disposal.`;
     document.querySelector('#total').textContent = `Estimated total: ${currency(result.price)}`;
     detail.hidden = customer.hidden = print.hidden = false;
+    baseline = { price: result.price, cost: result.cost, finish: plan.revised.at(-1).finish };
+    accept.hidden = false;
     status.textContent = 'Estimate updated.';
   } catch (error) {
     status.textContent = error.message;
@@ -93,3 +99,64 @@ form.addEventListener('submit', event => {
 delay.addEventListener('input', calculate);
 print.addEventListener('click', () => window.print());
 calculate();
+
+const proposal = document.querySelector('#proposal');
+const review = document.querySelector('#review');
+const approve = document.querySelector('#approve');
+const reject = document.querySelector('#reject');
+let order;
+
+function lock(fields) {
+  for (const field of fields.elements) field.disabled = true;
+}
+
+accept.onclick = () => {
+  lock(form);
+  delay.disabled = true;
+  accept.hidden = true;
+  document.querySelector('#change').hidden = false;
+  status.textContent = 'Estimate accepted. Breakdown and synthetic pilot above show the original baseline.';
+};
+
+function summary(value) {
+  return [currency(value.price), 'cost ' + currency(value.cost),
+    percent.format((value.price - value.cost) / value.price) + ' margin',
+    'finish day ' + value.finish].join(' · ');
+}
+
+function renderOrder() {
+  const revised = current(order);
+  approve.hidden = reject.hidden = order.state !== 'pending';
+  review.textContent = [
+    order.description + ' — ' + order.state,
+    'Accepted: ' + summary(order.base),
+    'Current: ' + summary(revised),
+  ].join('\n');
+  review.style.whiteSpace = 'pre-line';
+  if (order.state === 'approved') {
+    document.querySelector('#approved').textContent =
+      'Original estimate ' + currency(order.base.price) + '. Approved addition: ' +
+      order.description + ' (+' + currency(order.price) + ', +' + order.days + ' days).';
+    document.querySelector('#total').textContent = 'Revised total: ' + currency(revised.price);
+  }
+}
+
+proposal.onsubmit = event => {
+  event.preventDefault();
+  if (order) return;
+  const values = Object.fromEntries(new FormData(proposal));
+  try {
+    order = propose(baseline, values.work, Math.round(values.cost * 100),
+      Math.round(values.charge * 100), Number(values.days));
+    lock(proposal);
+    renderOrder();
+  } catch (error) {
+    review.textContent = error.message;
+  }
+};
+for (const [button, state] of [[approve, 'approved'], [reject, 'rejected']]) {
+  button.onclick = () => {
+    order = decide(order, state);
+    renderOrder();
+  };
+}
