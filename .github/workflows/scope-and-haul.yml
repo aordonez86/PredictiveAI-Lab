@@ -20,3 +20,10 @@ jobs:
           node-version: '22'
       - run: node --check scope-and-haul/app.mjs
       - run: node --test scope-and-haul/*.test.mjs
+      - name: Verify the saved estimate in Chrome
+        working-directory: scope-and-haul
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.51.1
+          python3 -m http.server 8177 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          node browser.cjs

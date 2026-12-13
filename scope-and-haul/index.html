@@ -11,6 +11,10 @@
 <main>
 <header><h1>Scope &amp; Haul</h1><p>Flooring estimate · Ocala, FL · USD</p></header>
 <section class="editor">
+<h2>Job register</h2>
+<p>Local to this browser. Use demo codes only. Clearing site data removes jobs.</p>
+<label>Open saved job<select id="jobs"><option value="">New estimate</option></select></label>
+<pre id="overview"></pre>
 <h2>Job inputs</h2>
 <p>Starting values are synthetic. Replace them with supplier and crew quotes.</p>
 <form id="inputs">
@@ -47,10 +51,24 @@
 </details>
 <p id="status" role="status"></p>
 <div id="detail" hidden></div>
-<button id="accept" hidden>Accept estimate for this session</button>
+<form id="identity">
+<label>Job ID<input name="id" required maxlength="32" pattern="[A-Za-z0-9_]+"></label>
+<label>Customer code<input name="client" required maxlength="32"></label>
+<label>Supplier code<input name="supplier" required maxlength="32"></label>
+<button id="accept" hidden>Accept and save locally</button>
+</form>
+<details id="bid">
+<summary>BIDWISE · simulated bids</summary>
+<form id="auction">
+<label>Minimum margin (%)<input name="floor" type="number" min="0" max="99" value="15" required></label>
+<label>Synthetic rival minima (% of original quote)<input name="rivals" value="92,95,96,98,99,100,103,105" required></label>
+<button>Compare discounts</button>
+</form>
+<pre id="offers" role="status"></pre>
+</details>
 <section id="change" hidden>
 <h2>Change order</h2>
-<p>One order per estimate. Reloading clears this session. Save a PDF before leaving.</p>
+<p>Resolve the pending order before adding another.</p>
 <form id="proposal">
 <label>Additional work<input name="work" required maxlength="120" value="Subfloor repair"></label>
 <label>Added cost (USD)<input name="cost" type="number" min="0" max="1000000" step="0.01" required></label>
@@ -61,6 +79,24 @@
 <p id="review" role="status"></p>
 <button id="approve" hidden>Approve change</button>
 <button id="reject" hidden>Reject change</button>
+</section>
+<section id="finance" hidden>
+<h2>Receipts</h2>
+<form id="payment">
+<label>Receipt ID<input name="ref" required maxlength="32"></label>
+<label>Received (USD)<input name="amount" type="number" min=".01" step=".01" required></label>
+<button>Record payment</button>
+</form>
+<pre id="receipts"></pre>
+<h2>RECLAIM · unopened cartons</h2>
+<p>One matching SKU, lot and pack size per job. Use positive quantities for surplus and negative for demand. Plans are advisory.</p>
+<form id="inventory">
+<label>SKU / lot / pack code<input name="key" required maxlength="50"></label>
+<label>Net cartons<input name="quantity" type="number" min="-10000" max="10000" required></label>
+<label>Replacement USD / carton<input name="unit" type="number" step=".01" min=".01" max="100000" required></label>
+<button>Save and match</button>
+</form>
+<pre id="matches"></pre>
 </section>
 <button id="print" type="button" hidden>Print customer estimate</button>
 </section>

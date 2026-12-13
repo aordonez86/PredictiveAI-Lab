@@ -1,4 +1,4 @@
-import { propose, decide, current } from './changes.mjs';
+import { propose, decide } from './changes.mjs';
 import { pilot } from './scenario.mjs';
 import { estimate } from './estimator.mjs';
 
@@ -28,6 +28,8 @@ syncPurchaseMode();
 const accept = document.querySelector('#accept');
 let baseline;
 function hideEstimate() {
+  document.querySelector('#offers').textContent = '';
+  baseline = null;
   accept.hidden = true;
   detail.hidden = customer.hidden = print.hidden = true;
   operations.textContent = '';
@@ -100,63 +102,142 @@ delay.addEventListener('input', calculate);
 print.addEventListener('click', () => window.print());
 calculate();
 
-const proposal = document.querySelector('#proposal');
-const review = document.querySelector('#review');
-const approve = document.querySelector('#approve');
-const reject = document.querySelector('#reject');
-let order;
+import { save, readJobs } from './ledger.mjs';
+import { totals, receive, bids, reclaim } from './portfolio.mjs';
 
-function lock(fields) {
-  for (const field of fields.elements) field.disabled = true;
-}
+const el = id => document.getElementById(id);
+const values = id => Object.fromEntries(new FormData(el(id)));
+const cents = amount => Math.round(Number(amount) * 100);
+let job;
+let busy = false;
 
-accept.onclick = () => {
-  lock(form);
-  delay.disabled = true;
-  accept.hidden = true;
-  document.querySelector('#change').hidden = false;
-  status.textContent = 'Estimate accepted. Breakdown and synthetic pilot above show the original baseline.';
-};
-
-function summary(value) {
+function describe(value) {
   return [currency(value.price), 'cost ' + currency(value.cost),
     percent.format((value.price - value.cost) / value.price) + ' margin',
     'finish day ' + value.finish].join(' · ');
 }
 
-function renderOrder() {
-  const revised = current(order);
-  approve.hidden = reject.hidden = order.state !== 'pending';
-  review.textContent = [
-    order.description + ' — ' + order.state,
-    'Accepted: ' + summary(order.base),
-    'Current: ' + summary(revised),
-  ].join('\n');
-  review.style.whiteSpace = 'pre-line';
-  if (order.state === 'approved') {
-    document.querySelector('#approved').textContent =
-      'Original estimate ' + currency(order.base.price) + '. Approved addition: ' +
-      order.description + ' (+' + currency(order.price) + ', +' + order.days + ' days).';
-    document.querySelector('#total').textContent = 'Revised total: ' + currency(revised.price);
+function render(jobList) {
+  const selector = el('jobs');
+  selector.length = 1;
+  const combined = { price: 0, contribution: 0, balance: 0 };
+  for (const item of jobList) {
+    const result = totals(item);
+    selector.add(new Option(item.id + ' · ' + item.client + ' · ' + currency(result.balance) + ' due', item.id));
+    for (const key of Object.keys(combined)) combined[key] += result[key];
+  }
+  el('overview').textContent = jobList.length + ' jobs · contracted ' + currency(combined.price) +
+    ' · projected contribution ' + currency(combined.contribution) + ' · due ' + currency(combined.balance);
+  job = jobList.find(item => item.id === location.hash.slice(1));
+  if (!job) return;
+  selector.value = job.id;
+  for (const field of form.elements) field.disabled = false;
+  delay.disabled = false;
+  for (const [key, value] of Object.entries(job.input)) form.elements.namedItem(key).value = value;
+  delay.value = job.delay;
+  syncPurchaseMode();
+  calculate();
+  for (const field of form.elements) field.disabled = true;
+  delay.disabled = true;
+  el('identity').hidden = true;
+  el('finance').hidden = el('change').hidden = false;
+  status.textContent = job.id + ' · Customer ' + job.client + ' · Supplier ' + job.supplier +
+    '. Estimate and synthetic operations above show the original baseline.';
+  const pending = job.orders.at(-1)?.state === 'pending';
+  el('proposal').hidden = pending;
+  el('approve').hidden = el('reject').hidden = !pending;
+  const result = totals(job);
+  const lines = job.orders.map((item, index) => '#' + (index + 1) + ' ' + item.state + ' · ' +
+    item.description + ' · ' + currency(item.price) + ' · cost ' + currency(item.cost) + ' · +' + item.days + ' days');
+  el('review').textContent = ['Accepted: ' + describe(job.base), ...lines, 'Current: ' + describe(result)].join('\n');
+  el('approved').textContent = ['Job ' + job.id + ' · Original ' + currency(job.base.price),
+    ...job.orders.filter(item => item.state === 'approved').map(item =>
+      'Approved: ' + item.description + ' · +' + currency(item.price) + ' · +' + item.days + ' days')].join('\n');
+  el('total').textContent = 'Current total: ' + currency(result.price);
+  el('receipts').textContent = [...job.payments.map(p => p.ref + ' · ' + currency(p.amount)),
+    'Paid ' + currency(result.paid) + ' · Balance ' + currency(result.balance)].join('\n');
+  const inventory = el('inventory').elements;
+  inventory.key.value = job.key ?? '';
+  inventory.quantity.value = (job.stock ?? 0) - (job.need ?? 0);
+  inventory.unit.value = job.unit ? job.unit / 100 : '';
+  const transfers = reclaim(jobList);
+  el('matches').textContent = [...transfers.map(t => t.from + ' → ' + t.to + ' · ' + t.count + ' cartons'),
+    'Portfolio purchases avoided before transfer costs: ' + currency(transfers.reduce((sum, t) => sum + t.value, 0))].join('\n');
+}
+
+async function update(action) {
+  if (busy) return;
+  busy = true;
+  try {
+    const next = action(structuredClone(job));
+    await save(next);
+    history.replaceState(null, '', '#' + next.id);
+    render(await readJobs());
+    el('payment').reset();
+    el('proposal').reset();
+  } catch (error) {
+    status.textContent = error.message;
+    status.scrollIntoView();
+  } finally {
+    busy = false;
   }
 }
 
-proposal.onsubmit = event => {
+el('jobs').onchange = event => {
+  location.hash = event.target.value;
+  location.reload();
+};
+el('identity').onsubmit = event => {
   event.preventDefault();
-  if (order) return;
-  const values = Object.fromEntries(new FormData(proposal));
+  if (!baseline || job) return;
+  update(() => ({ ...values('identity'), input: values('inputs'), delay: delay.value,
+    base: baseline, orders: [], payments: [] }));
+};
+el('proposal').onsubmit = event => {
+  event.preventDefault();
+  update(next => {
+    const data = values('proposal');
+    next.orders.push(propose(totals(next), data.work, cents(data.cost), cents(data.charge), Number(data.days)));
+    return next;
+  });
+};
+for (const [button, state] of [['approve', 'approved'], ['reject', 'rejected']]) {
+  el(button).onclick = () => update(next => {
+    const index = next.orders.length - 1;
+    next.orders[index] = decide(next.orders[index], state);
+    return next;
+  });
+}
+el('payment').onsubmit = event => {
+  event.preventDefault();
+  update(next => {
+    const data = values('payment');
+    receive(next, data.ref, cents(data.amount));
+    return next;
+  });
+};
+el('inventory').onsubmit = event => {
+  event.preventDefault();
+  update(next => {
+    const data = values('inventory');
+    const key = data.key.trim().toUpperCase();
+    if (!key) throw Error('Specify a material code.');
+    return { ...next, key, stock: Math.max(0, Number(data.quantity)),
+      need: Math.max(0, -Number(data.quantity)), unit: cents(data.unit) };
+  });
+};
+el('auction').onsubmit = event => {
+  event.preventDefault();
   try {
-    order = propose(baseline, values.work, Math.round(values.cost * 100),
-      Math.round(values.charge * 100), Number(values.days));
-    lock(proposal);
-    renderOrder();
+    if (!baseline) throw Error('Recalculate the estimate first.');
+    const data = values('auction');
+    const rows = bids(baseline, Number(data.floor), data.rivals.split(',').map(Number));
+    el('offers').textContent = rows.length ? ['Synthetic scenarios · ranked by expected contribution',
+      ...rows.map(row => row.discount + '% off · ' + currency(row.price) + ' · win ' +
+        percent.format(row.probability) + ' · expected ' + currency(row.expected))].join('\n') :
+      'No discount satisfies this margin floor.';
   } catch (error) {
-    review.textContent = error.message;
+    el('offers').textContent = error.message;
   }
 };
-for (const [button, state] of [[approve, 'approved'], [reject, 'rejected']]) {
-  button.onclick = () => {
-    order = decide(order, state);
-    renderOrder();
-  };
-}
+readJobs().then(render).catch(() => { status.textContent = 'Job register unavailable. Check browser storage.'; });

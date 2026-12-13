@@ -24,3 +24,9 @@ th:first-child { text-align: left; }
 fieldset { grid-column: 1 / -1; min-width: 0; border: 1px solid #67767e; }
 fieldset label { margin-block: .6rem; }
 select { font: inherit; padding: .6rem; }
+
+pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+details, #identity { margin-block: 1.4rem; }
+summary { cursor: pointer; padding: .7rem 0; }
+input, select { min-width: 0; }
+#approved, #review { white-space: pre-line; overflow-wrap: anywhere; }
