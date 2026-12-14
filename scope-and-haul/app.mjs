@@ -118,6 +118,13 @@ function describe(value) {
 }
 
 function render(jobList) {
+  el('balances').textContent = jobList.map(item => {
+    const value = totals(item);
+    return item.id + ' · ' + [value.price, value.paid, value.balance, value.contribution].map(currency).join(' / ');
+  }).join('\n');
+  el('routes').replaceChildren();
+  el('solve').hidden = true;
+  el('plan').textContent = '';
   const selector = el('jobs');
   selector.length = 1;
   const combined = { price: 0, contribution: 0, balance: 0 };

@@ -13,17 +13,27 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: demo
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - run: node --check scope-and-haul/app.mjs
       - run: node --test scope-and-haul/*.test.mjs
       - name: Verify the saved estimate in Chrome
         working-directory: scope-and-haul
         run: |
-          npm install --no-save --ignore-scripts playwright-core@1.51.1
-          python3 -m http.server 8177 --bind 127.0.0.1 &
+          npm install --no-save --ignore-scripts playwright-core@1.51.1 pg@8.16.3
+          export DATABASE_URL=postgres://postgres:demo@127.0.0.1:5432/postgres
+          export SCOPE_TOKEN=$(openssl rand -hex 32)
+          node --experimental-strip-types server.mts &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8177/ -o /dev/null
           trap 'kill $!' EXIT
           node browser.cjs

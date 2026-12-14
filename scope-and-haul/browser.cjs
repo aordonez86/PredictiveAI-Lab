@@ -28,6 +28,19 @@ async function run() {
     await page.waitForSelector('#receipts');
     assert.match(await page.innerText('#receipts'), /4,686.67/);
     assert.match(await page.innerText('#review'), /approved/);
+    if (process.env.SCOPE_TOKEN) {
+      await page.click('#desk summary');
+      await page.fill('#token', process.env.SCOPE_TOKEN);
+      await page.click('#upload');
+      await page.waitForFunction(() => document.querySelector('#feedback').textContent.includes('v1'));
+      const second = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      await second.goto('http://127.0.0.1:8177/');
+      await second.click('#desk summary');
+      await second.fill('#token', process.env.SCOPE_TOKEN);
+      await Promise.all([second.waitForEvent('load'), second.click('#pull')]);
+      await second.waitForFunction(() => document.querySelector('#jobs').options.length === 2);
+      assert.match(await second.innerText('#overview'), /4,686.67/);
+    }
     await page.emulateMedia({media:'print'});
     assert.equal(await page.isVisible('#review'), false);
     assert.equal(await page.isVisible('#total'), true);

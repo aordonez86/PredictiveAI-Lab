@@ -28,3 +28,26 @@ export async function save(job) {
     };
   });
 }
+
+export async function restore(jobs) {
+  const db = await database;
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('jobs', 'readwrite');
+    const store = tx.objectStore('jobs');
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(Error('Local edits detected / Hay cambios locales'));
+    const existing = store.getAll();
+    existing.onsuccess = () => {
+      const incoming = new Map(jobs.map(job => [job.id, job]));
+      for (const old of existing.result) {
+        const next = incoming.get(old.id);
+        if (!next || next.revision < old.revision ||
+            (next.revision === old.revision && JSON.stringify(next) !== JSON.stringify(old))) {
+          tx.abort();
+          return;
+        }
+      }
+      for (const job of jobs) store.put(job);
+    };
+  });
+}

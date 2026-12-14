@@ -1,4 +1,4 @@
-# Scope & Haul 3.0
+# Scope & Haul 4.0
 
 A local flooring contractor pilot for estimating, job tracking, bidding and
 reusing materials. Prices, competitor scenarios and schedules are synthetic.
@@ -46,8 +46,7 @@ playwright-core 1.51.1 and port 8177 as shown in the [workflow](../.github/workf
   up to five orders with capacity and hard time windows. The synthetic comparison
   uses 72 miles independently versus 28 pooled, including 36 versus 10 empty.
 - IndexedDB stores estimates and history locally. Revision checks reject stale
-  writes in one transaction. Clearing browser data removes records. This
-  single-device prototype has no cross-device synchronization or backup.
+  writes in one transaction. Clearing browser data removes records. Use the portfolio panel for explicit backups and shared snapshots.
 
 ## References
 
@@ -56,3 +55,41 @@ playwright-core 1.51.1 and port 8177 as shown in the [workflow](../.github/workf
 [Buildertrend costing](https://buildertrend.com/help-article/job-costing-budget-overview/),
 [OR-Tools routing](https://developers.google.com/optimization/routing/vrptw).
 The demo generates its own examples and redistributes no third-party datasets.
+
+## Portfolio and device transfer
+
+The original IndexedDB database remains available at the same origin. Use
+Portfolio → Backup before changing browsers or hosts. The JSON contains all job
+records in plaintext. Restore accepts version 1 exports up to 2 MB and rejects
+missing local IDs, older revisions or conflicting equal revisions. A newer job
+replaces the older version. Use a single writer and keep both backups before
+switching devices. The English customer estimate is separate from bilingual
+operator controls. Detailed scenario output remains in English.
+
+For a shared demo use Node 24 and PostgreSQL 16 with a dedicated empty database.
+Install the driver with `npm install --no-save --ignore-scripts pg@8.16.3`.
+Set DATABASE_URL in your environment and set SCOPE_TOKEN to a random secret
+of at least 32 characters shared only with authorized demo devices. Start
+`node --experimental-strip-types server.mts` and open http://127.0.0.1:8177.
+The API listens on loopback. Other devices require a trusted HTTPS reverse
+proxy to that same server. Keep credentials outside the repository.
+
+Enter the token in the Portfolio panel. Upload writes a single snapshot.
+Fetch imports the latest snapshot. GET /api/snapshot returns revision and
+payload. PUT requires the last known revision in If-Match and returns 409
+on conflict. Both require a bearer token. No automatic background merge,
+per-user accounts or hosted deployment is included. Use synthetic records.
+The workflow tests a second isolated Chrome session against PostgreSQL.
+
+## RECLAIM Logistics
+
+Save compatible positive and negative inventory on different jobs. Refresh
+routes in Portfolio, then enter each fixed trip cost and per-box handling fee.
+The exact bounded search maximizes avoided purchases less trip and handling
+costs over integer quantities, respecting supply and demand. It can skip
+every route. Each active pair requires one dedicated trip with enough capacity.
+The solver rejects more than one million candidate combinations. It does not
+model shared trucks, stop sequencing or live mileage. The old gross allocation
+is available separately. A synthetic ten-box transfer at $85 each with $180
+fixed cost and $9 handling per box saves $580 net. A $75 destination with
+$10 fixed and identical handling instead yields $650. Run the tests to replay.
