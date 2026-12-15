@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><title>Remnant</title>
+<style>body{background:#101416;color:#abf2d7;font:18px monospace;margin:5%}
+pre{letter-spacing:.42em;line-height:1.08}input{font:inherit}</style>
+<h1>REMNANT / Synthetic marker</h1>
+<label>USD per cell <input id="rate" type="number" min="0" value="1" step=".01"></label><h2>Input order · 11 rows · 45 unused cells</h2><output data-waste="45"></output><pre>AAAABBCCC.
+AAAABBCCC.
+DD..BBCCC.
+DD..BBBB..
+DD..BBBB..
+DDDDEEEEEE
+DDDDEEEEEE
+FF........
+FF........
+FF........
+FF........</pre><h2>Tallest first · 9 rows · 25 unused cells</h2><output data-waste="25"></output><pre>BB..DD..FF
+BB..DD..FF
+BB..DD..FF
+BBBBDDDDFF
+BBBBDDDD..
+CCCAAAA...
+CCCAAAA...
+CCCEEEEEE.
+...EEEEEE.</pre><script>
+const rate=document.querySelector('input');
+rate.oninput=()=>document.querySelectorAll('output').forEach(o=>{
+ o.textContent=rate.validity.valid?'Unused material USD '+(o.dataset.waste*rate.value).toFixed(2):'Check cost';
+});
+rate.oninput();
+</script>
