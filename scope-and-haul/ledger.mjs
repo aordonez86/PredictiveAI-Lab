@@ -29,7 +29,7 @@ export async function save(job) {
   });
 }
 
-export async function restore(jobs) {
+export async function restore(jobs, expected) {
   const db = await database;
   return new Promise((resolve, reject) => {
     const tx = db.transaction('jobs', 'readwrite');
@@ -38,15 +38,8 @@ export async function restore(jobs) {
     tx.onabort = () => reject(Error('Local edits detected / Hay cambios locales'));
     const existing = store.getAll();
     existing.onsuccess = () => {
-      const incoming = new Map(jobs.map(job => [job.id, job]));
-      for (const old of existing.result) {
-        const next = incoming.get(old.id);
-        if (!next || next.revision < old.revision ||
-            (next.revision === old.revision && JSON.stringify(next) !== JSON.stringify(old))) {
-          tx.abort();
-          return;
-        }
-      }
+      if (expected && JSON.stringify(existing.result) !== JSON.stringify(expected)) return tx.abort();
+      if (!expected && existing.result.length) return tx.abort();
       for (const job of jobs) store.put(job);
     };
   });

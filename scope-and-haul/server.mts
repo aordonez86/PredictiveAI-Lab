@@ -2,8 +2,8 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { validate } from './backup.mjs';
 
-const token = process.env.SCOPE_TOKEN;
-if (!token || token.length < 32) throw Error('Set SCOPE_TOKEN to at least 32 random characters');
+import { credentials } from './reconcile.mjs';
+const identify = credentials(process.env.SCOPE_USERS, process.env.SCOPE_TOKEN);
 const { Pool } = await import('pg');
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 await pool.query('CREATE TABLE IF NOT EXISTS scope_snapshot (id int PRIMARY KEY, revision int NOT NULL, payload text)');
@@ -25,7 +25,9 @@ createServer(async (req, res) => {
       res.end(body);
       return;
     }
-    if (req.headers.authorization !== 'Bearer ' + token) return send(401, 'Unauthorized');
+    const user = identify(req.headers.authorization);
+    if (user && req.method === 'PUT' && user.role !== 'editor') return send(403, 'Read only');
+    if (!user) return send(401, 'Unauthorized');
     if (req.method === 'GET') {
       const { rows } = await pool.query('SELECT revision,payload FROM scope_snapshot WHERE id=1');
       res.setHeader('Content-Type', 'application/json');

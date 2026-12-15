@@ -1,4 +1,4 @@
-# Scope & Haul 4.0
+# Scope & Haul 5.0
 
 A local flooring contractor pilot for estimating, job tracking, bidding and
 reusing materials. Prices, competitor scenarios and schedules are synthetic.
@@ -93,3 +93,22 @@ model shared trucks, stop sequencing or live mileage. The old gross allocation
 is available separately. A synthetic ten-box transfer at $85 each with $180
 fixed cost and $9 handling per box saves $580 net. A $75 destination with
 $10 fixed and identical handling instead yields $650. Run the tests to replay.
+
+## 5.0 pilot
+
+For a shared team, set SCOPE_USERS to a JSON array of records with name,
+role (viewer or editor) and key (unique random bearer token, at least
+32 characters). This overrides SCOPE_TOKEN. Viewers can fetch the entire
+team portfolio but cannot publish changes. Local edits remain possible.
+Use separate browser profiles per person, TLS behind a reverse proxy,
+and keep keys outside source control. The server still binds to loopback.
+
+Fetch before editing, then upload. After a 409 fetch again, review and
+upload. Independent changes to receipts, orders and job details merge
+against the last shared copy in browser storage. Conflicting edits within
+a group stop the import. Export both copies and reconcile manually in
+separate profiles. File recovery requires an empty profile. Existing v4
+profiles with divergent copies require manual reconciliation too.
+The summary reports booked contribution before overhead at page load.
+Reload after edits. This synthetic pilot has no hosted service or user
+administration UI.

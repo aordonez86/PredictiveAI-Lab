@@ -31,26 +31,39 @@ action('restore', async () => {
   location.reload();
 });
 
-const versionKey = 'scope.remote.revision';
-async function remote(method, body) {
+const versionKey = 'scope.sync.v5';
+const baseline = () => JSON.parse(localStorage.getItem(versionKey) || '{"revision":0,"jobs":[]}');
+import { reconcile } from './reconcile.mjs';
+import { totals } from './portfolio.mjs';
+const portfolio = (await readJobs()).map(totals);
+const sum = field => money(portfolio.reduce((total, row) => total + row[field], 0));
+get('summary').textContent = 'Contract / Contrato ' + sum('price') +
+  ' · Contribution / Contribución ' + sum('contribution') + ' · Due / Saldo ' + sum('balance');
+async function remote(method, body, revision) {
   const headers = { Authorization: 'Bearer ' + get('token').value,
-    'If-Match': localStorage.getItem(versionKey) || '0' };
+    'If-Match': String(revision ?? 0) };
   const response = await fetch('/api/snapshot', { method, headers, body, redirect: 'error' });
   if (!response.ok) throw Error('API ' + response.status + ' · Check server, key and revision / Revisa servidor, clave y versión');
   return response.json();
 }
 action('upload', async () => {
+  const start = baseline();
+  const known = new Set((await readJobs()).map(job => job.id));
+  if (start.jobs.some(job => !known.has(job.id))) throw Error("Fetch first / Descarga primero");
   const body = await snapshot();
   validate(JSON.parse(body));
-  const revision = await remote('PUT', body);
-  localStorage.setItem(versionKey, revision);
+  const revision = await remote('PUT', body, start.revision);
+  localStorage.setItem(versionKey, JSON.stringify({revision, jobs: JSON.parse(body).jobs}));
   report('Saved / Guardado · v' + revision);
 });
 action('pull', async () => {
   const { payload, revision } = await remote('GET');
   if (!payload) throw Error('Empty server / Servidor vacío');
-  await restore(validate(JSON.parse(payload)));
-  localStorage.setItem(versionKey, revision);
+  const jobs = validate(JSON.parse(payload));
+  const current = await readJobs();
+  const merged = reconcile(baseline().jobs, current, jobs);
+  await restore(validate({version:1, jobs:merged}), current);
+  localStorage.setItem(versionKey, JSON.stringify({revision, jobs}));
   location.reload();
 });
 
@@ -87,4 +100,3 @@ action('loadRoutes', async () => {
     } catch (error) { get('plan').textContent = error.message; }
   };
 });
-
