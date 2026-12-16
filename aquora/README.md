@@ -1,29 +1,32 @@
-# AQUORA
+# AQUORA 2.0
 
-Benchmark hourly consumption alerts for building managers. Use Python
-3.12 in this directory.
+AQUORA benchmarks hourly water-consumption alerts for building managers using
+fully synthetic time series. It evaluates an hourly residual, a trailing mean
+and Isolation Forest across 20 held-out scenarios.
+
+## Reproduce
 
     python -m venv .venv
     . .venv/bin/activate
     pip install -r requirements.txt
+    python -m unittest -v
     python evaluate.py
 
-Open flow.html locally for the forecast and adjustable cost of injected
-water. The cost uses known synthetic excess volume (1.26 cubic metres).
-[Evaluation table](results.md) reports hourly precision and recall,
-false-positive hours, events hit and first-alert delay among detected events.
+Open `flow.html` for the accessible dark interface. `results-v2.json` records
+all generation seeds, a separate bootstrap seed, point estimates and 95%
+bootstrap intervals. CI regenerates and compares the committed artifacts.
 
-The original synthetic generator uses seed 86, two daily demand levels
-and clipped Gaussian noise. The first 28 days fit an hourly median and
-Isolation Forest on residuals and trailing four-hour means. The next
-14 days calibrate each 99th percentile threshold and a nominal 95%
-absolute-error band. The final 28 days include nine isolated 12-hour
-increases of 5, 10 or 20 litres per hour. The normal-hour forecast MAE
-was 3.39 litres and empirical band coverage was 96.8%. See evaluate.py
-for the time split and label checks.
+The first 28 days fit the hourly profile and Isolation Forest. The following
+14 days calibrate thresholds. The final 28 days contain nine non-overlapping
+step or gradual events. All reported detector outcomes use the final window.
+Across 20 scenarios, the trailing mean obtained the highest mean hourly recall
+at 0.572 and the highest mean event recall at 0.867. It also averaged 19.85
+false-positive hours. The normal-hour forecast MAE averaged 3.950 litres and
+the calibrated band covered 0.950 of normal holdout hours.
 
-All three methods flagged each event at least once. The trailing mean
-captured the most affected hours but also produced 18 false-positive
-hours. This single seed omits sensor gaps and seasonal drift. Field
-validation requires authorized readings and independently verified events.
-No external water records. [scikit-learn license](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING).
+These results describe the generator in `aquora.py`. They do not estimate
+performance on meters, buildings or verified leaks. The simulator omits sensor
+outages, tariffs, holidays and long-term drift. Field use requires authorized
+meter data, verified event labels and threshold recalibration. Dependency
+license information is available in the
+[scikit-learn repository](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING).
