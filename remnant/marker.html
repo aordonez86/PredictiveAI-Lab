@@ -1,8 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Remnant</title>
-<style>body{background:#101416;color:#abf2d7;font:18px monospace;margin:5%}
-pre{letter-spacing:.42em;line-height:1.08}input{font:inherit}</style>
-<h1>REMNANT / Synthetic marker</h1>
-<label>USD per cell <input id="rate" type="number" min="0" value="1" step=".01"></label><h2>Input order · 11 rows · 45 unused cells</h2><output data-waste="45"></output><pre>AAAABBCCC.
+<!doctype html><meta charset="utf-8"><title>REMNANT 2.0</title><style>body{background:#0b1012;color:#e2eae7;font:16px monospace;margin:4%}table{border-collapse:collapse}td,th{padding:.6rem;border-bottom:1px solid #344}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}section{border-top:1px solid #566;padding:.4rem}pre{color:#8ce2c7}</style><h1>REMNANT / Discrete marker benchmark</h1><p>30 original synthetic cases · seed 86 · lower bound equals ceil(occupied area / width)</p><table><tr><th>Policy</th><th>Mean rows</th><th>Mean gap</th><th>Best ties</th></tr><tr><td>input</td><td>16.733</td><td>5.333</td><td>5/30</td></tr><tr><td>height</td><td>15.633</td><td>4.233</td><td>10/30</td></tr><tr><td>area</td><td>15.167</td><td>3.767</td><td>14/30</td></tr><tr><td>span</td><td>15.433</td><td>4.033</td><td>10/30</td></tr><tr><td>local</td><td>14.567</td><td>3.167</td><td>28/30</td></tr></table><main><section><h2>input</h2><pre>AAAABBCCC.
 AAAABBCCC.
 DD..BBCCC.
 DD..BBBB..
@@ -12,7 +8,8 @@ DDDDEEEEEE
 FF........
 FF........
 FF........
-FF........</pre><h2>Tallest first · 9 rows · 25 unused cells</h2><output data-waste="25"></output><pre>BB..DD..FF
+FF........
+</pre></section><section><h2>height</h2><pre>BB..DD..FF
 BB..DD..FF
 BB..DD..FF
 BBBBDDDDFF
@@ -20,10 +17,35 @@ BBBBDDDD..
 CCCAAAA...
 CCCAAAA...
 CCCEEEEEE.
-...EEEEEE.</pre><script>
-const rate=document.querySelector('input');
-rate.oninput=()=>document.querySelectorAll('output').forEach(o=>{
- o.textContent=rate.validity.valid?'Unused material USD '+(o.dataset.waste*rate.value).toFixed(2):'Check cost';
-});
-rate.oninput();
-</script>
+...EEEEEE.
+</pre></section><section><h2>area</h2><pre>BB..DDCCC.
+BB..DDCCC.
+BB..DDCCC.
+BBBBDDDD..
+BBBBDDDD..
+EEEEEEAAAA
+EEEEEEAAAA
+FF........
+FF........
+FF........
+FF........
+</pre></section><section><h2>span</h2><pre>BB..DDCCC.
+BB..DDCCC.
+BB..DDCCC.
+BBBBDDDD..
+BBBBDDDD..
+EEEEEEAAAA
+EEEEEEAAAA
+FF........
+FF........
+FF........
+FF........
+</pre></section><section><h2>local</h2><pre>BBEEEEEE..
+BBEEEEEE..
+BB..DDAAAA
+BBBBDDAAAA
+BBBBDD..FF
+CCC.DDDDFF
+CCC.DDDDFF
+CCC.....FF
+</pre></section></main><p>Sample views use the six-piece fixture. Benchmark claims come from results-v2.json.</p>
