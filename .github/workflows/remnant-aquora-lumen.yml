@@ -1,0 +1,40 @@
+name: REMNANT AQUORA LUMEN
+on:
+  push:
+    paths: ['remnant/**', 'aquora/**', 'lumen/**', '.github/workflows/remnant-aquora-lumen.yml']
+  pull_request:
+    paths: ['remnant/**', 'aquora/**', 'lumen/**', '.github/workflows/remnant-aquora-lumen.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: aquora/requirements.txt
+      - run: pip install -r aquora/requirements.txt
+      - name: REMNANT
+        working-directory: remnant
+        run: |
+          g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic pack.cpp -o pack
+          python -m unittest -v
+          python benchmark.py
+          python dashboard.py
+          git diff --exit-code results-v2.json marker.html
+      - name: AQUORA
+        working-directory: aquora
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          git diff --exit-code results-v2.json results.md flow.html
+      - name: LUMEN
+        working-directory: lumen
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          git diff --exit-code results.json results.md decisions-example.json index.html
