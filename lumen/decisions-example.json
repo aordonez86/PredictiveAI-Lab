@@ -1,0 +1,66 @@
+{
+  "synthetic": true,
+  "selected_equity_bonus": 500,
+  "sample": [
+    {
+      "student": "S001",
+      "session": 1,
+      "reason": "eligible preference 1; urgency 5"
+    },
+    {
+      "student": "S002",
+      "session": 15,
+      "reason": "eligible preference 1; urgency 4"
+    },
+    {
+      "student": "S003",
+      "session": 7,
+      "reason": "eligible preference 1; urgency 4"
+    },
+    {
+      "student": "S004",
+      "session": 14,
+      "reason": "eligible preference 1; urgency 1"
+    },
+    {
+      "student": "S005",
+      "session": 16,
+      "reason": "eligible preference 1; urgency 2"
+    },
+    {
+      "student": "S006",
+      "session": 19,
+      "reason": "eligible preference 2; urgency 5"
+    },
+    {
+      "student": "S007",
+      "session": 5,
+      "reason": "eligible preference 2; urgency 1"
+    },
+    {
+      "student": "S008",
+      "session": 6,
+      "reason": "eligible preference 1; urgency 3"
+    },
+    {
+      "student": "S009",
+      "session": 11,
+      "reason": "eligible preference 1; urgency 5"
+    },
+    {
+      "student": "S010",
+      "session": 12,
+      "reason": "eligible preference 2; urgency 1"
+    },
+    {
+      "student": "S011",
+      "session": 3,
+      "reason": "eligible preference 1; urgency 1"
+    },
+    {
+      "student": "S012",
+      "session": 9,
+      "reason": "eligible preference 1; urgency 3"
+    }
+  ]
+}
