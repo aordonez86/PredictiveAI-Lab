@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "station_coordinates": "official metadata",
+  "concentrations": "synthetic",
+  "seed": 86,
+  "hours": 24,
+  "stations": 5,
+  "leave_one_station_out_mae": 3.264,
+  "routes": [
+    {
+      "start_hour": 7,
+      "route": "east",
+      "exposure": 24.359,
+      "mean_spread": 0.851,
+      "max_nearest_km": 2.803
+    },
+    {
+      "start_hour": 7,
+      "route": "central",
+      "exposure": 26.106,
+      "mean_spread": 0.856,
+      "max_nearest_km": 3.484
+    },
+    {
+      "start_hour": 7,
+      "route": "west",
+      "exposure": 27.761,
+      "mean_spread": 0.937,
+      "max_nearest_km": 2.963
+    },
+    {
+      "start_hour": 12,
+      "route": "east",
+      "exposure": 32.738,
+      "mean_spread": 1.005,
+      "max_nearest_km": 2.803
+    },
+    {
+      "start_hour": 12,
+      "route": "central",
+      "exposure": 34.739,
+      "mean_spread": 0.88,
+      "max_nearest_km": 3.484
+    },
+    {
+      "start_hour": 12,
+      "route": "west",
+      "exposure": 35.438,
+      "mean_spread": 0.719,
+      "max_nearest_km": 2.963
+    },
+    {
+      "start_hour": 18,
+      "route": "east",
+      "exposure": 30.547,
+      "mean_spread": 1.45,
+      "max_nearest_km": 2.803
+    },
+    {
+      "start_hour": 18,
+      "route": "central",
+      "exposure": 31.872,
+      "mean_spread": 1.3,
+      "max_nearest_km": 3.484
+    },
+    {
+      "start_hour": 18,
+      "route": "west",
+      "exposure": 32.584,
+      "mean_spread": 1.004,
+      "max_nearest_km": 2.963
+    }
+  ]
+}

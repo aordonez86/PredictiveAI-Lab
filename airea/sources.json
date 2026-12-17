@@ -1,0 +1,7 @@
+{
+  "accessed": "2026-12-17",
+  "station_metadata": "https://www.ambientebogota.gov.co/es/web/sda/estaciones-rmcab",
+  "official_data_portal": "https://iboca.ambientebogota.gov.co/publicaciones/176/consulta-de-datos/",
+  "historical_report": "https://iboca.ambientebogota.gov.co/loader.php?iframe=1&lFuncion=historicalReport&lServicio=IBOCA",
+  "measurement_status": "Synthetic concentrations only. No official concentration records are redistributed in this MVP."
+}
