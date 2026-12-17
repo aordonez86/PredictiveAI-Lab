@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "synthetic_messages": 1000,
+  "train_messages": 700,
+  "test_messages": 300,
+  "held_out_families": [
+    "delivery",
+    "family",
+    "government"
+  ],
+  "threshold": 0.5,
+  "abstention_confidence": 0.75,
+  "results": [
+    {
+      "model": "Transparent rules",
+      "precision": 0.4471,
+      "recall": 0.2533,
+      "f1": 0.3234,
+      "pr_auc": 0.5852,
+      "abstention_coverage": 0.4733,
+      "selective_accuracy": 0.7254
+    },
+    {
+      "model": "Word TF-IDF",
+      "precision": 0.9645,
+      "recall": 0.9067,
+      "f1": 0.9347,
+      "pr_auc": 0.9853,
+      "abstention_coverage": 0.68,
+      "selective_accuracy": 0.9951
+    },
+    {
+      "model": "Character TF-IDF",
+      "precision": 0.8811,
+      "recall": 0.84,
+      "f1": 0.8601,
+      "pr_auc": 0.9649,
+      "abstention_coverage": 0.63,
+      "selective_accuracy": 1.0
+    }
+  ]
+}
