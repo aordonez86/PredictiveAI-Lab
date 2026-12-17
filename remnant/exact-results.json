@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "seed": 4,
+  "cases": 12,
+  "certification": "exact discrete placement for the declared grid model",
+  "rows": [
+    {
+      "case": 0,
+      "exact_rows": 6,
+      "local_rows": 7,
+      "heuristic_gap": 1,
+      "nodes": 191
+    },
+    {
+      "case": 1,
+      "exact_rows": 4,
+      "local_rows": 4,
+      "heuristic_gap": 0,
+      "nodes": 5
+    },
+    {
+      "case": 2,
+      "exact_rows": 6,
+      "local_rows": 6,
+      "heuristic_gap": 0,
+      "nodes": 650
+    },
+    {
+      "case": 3,
+      "exact_rows": 6,
+      "local_rows": 6,
+      "heuristic_gap": 0,
+      "nodes": 314
+    },
+    {
+      "case": 4,
+      "exact_rows": 7,
+      "local_rows": 7,
+      "heuristic_gap": 0,
+      "nodes": 1256
+    },
+    {
+      "case": 5,
+      "exact_rows": 5,
+      "local_rows": 5,
+      "heuristic_gap": 0,
+      "nodes": 6
+    },
+    {
+      "case": 6,
+      "exact_rows": 4,
+      "local_rows": 4,
+      "heuristic_gap": 0,
+      "nodes": 5
+    },
+    {
+      "case": 7,
+      "exact_rows": 7,
+      "local_rows": 7,
+      "heuristic_gap": 0,
+      "nodes": 188
+    },
+    {
+      "case": 8,
+      "exact_rows": 4,
+      "local_rows": 4,
+      "heuristic_gap": 0,
+      "nodes": 171
+    },
+    {
+      "case": 9,
+      "exact_rows": 8,
+      "local_rows": 9,
+      "heuristic_gap": 1,
+      "nodes": 539
+    },
+    {
+      "case": 10,
+      "exact_rows": 5,
+      "local_rows": 5,
+      "heuristic_gap": 0,
+      "nodes": 13
+    },
+    {
+      "case": 11,
+      "exact_rows": 4,
+      "local_rows": 4,
+      "heuristic_gap": 0,
+      "nodes": 5
+    }
+  ],
+  "summary": {
+    "exact_matches": 10,
+    "mean_gap": 0.167,
+    "max_gap": 1,
+    "total_nodes": 3343
+  }
+}
