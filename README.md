@@ -50,7 +50,9 @@ Select a project below and follow its README to install and reproduce its result
 | [QUBIT](qubit-finance/) | Quantum finance research | C++20 exact selection, Rust validation, QUBO, QAOA statevector mixers, readout noise and ideal amplitude estimation | Research MVP v5.0 |
 | [Canasta Mayorista](canasta-mayorista/) | Food procurement | SIPSA provenance, weekly backtesting and budget intervals | MVP with synthetic benchmark |
 | [Scope & Haul](scope-and-haul/) | Remodeling operations | Team access, conflict-aware snapshots, contribution tracking and logistics optimization | MVP v5.0 |
-| [REMNANT](remnant/) | Textile cutting | C++20 strip packing, geometric reconstruction, lower bounds and frozen multi-policy benchmark | Synthetic MVP v2.0 |
+| [REMNANT](remnant/) | Textile cutting | C++20 strip packing, exact small-instance certificates and frozen heuristic benchmark | Synthetic MVP v3.0 |
 | [AQUORA](aquora/) | Water management | Temporal holdout, calibrated anomaly detectors and multi-seed bootstrap evaluation | Synthetic MVP v2.0 |
 | [LUMEN](lumen/) | Education access | Min-cost flow, seeded baselines and aggregate allocation-equity audit | Synthetic MVP v1.0 |
+| [CUSTODIA](custodia/) | Defensive digital safety | Synthetic Spanish message audit, calibrated classifiers, abstention and local redaction | Research MVP v1.0 |
+| [AIREA](airea/) | Air-quality decisions | Official station metadata, synthetic exposure interpolation and uncertainty indicators | Synthetic MVP v1.0 |
 
