@@ -1,0 +1,98 @@
+{
+  "baseline_samples": 120,
+  "calibration_seed": 8801,
+  "calibration_streams": 50,
+  "change_index": 300,
+  "detectors": [
+    {
+      "detected_streams": 145,
+      "detection_rate": 0.966667,
+      "detection_rate_by_scenario": {
+        "amplitude_drift": 0.966667,
+        "clock_drift": 0.933333,
+        "compound": 1.0,
+        "noise_jump": 0.933333,
+        "packet_loss": 1.0
+      },
+      "detection_rate_wilson_95": [
+        0.924348,
+        0.98568
+      ],
+      "detector": "EWMA",
+      "false_alarm_crossings_per_1000_prechange_samples": 0.333333,
+      "median_detection_delay_samples": 8,
+      "streams": 150
+    },
+    {
+      "detected_streams": 143,
+      "detection_rate": 0.953333,
+      "detection_rate_by_scenario": {
+        "amplitude_drift": 0.966667,
+        "clock_drift": 0.9,
+        "compound": 0.966667,
+        "noise_jump": 0.933333,
+        "packet_loss": 1.0
+      },
+      "detection_rate_wilson_95": [
+        0.906814,
+        0.977213
+      ],
+      "detector": "CUSUM",
+      "false_alarm_crossings_per_1000_prechange_samples": 0.0,
+      "median_detection_delay_samples": 21,
+      "streams": 150
+    },
+    {
+      "detected_streams": 145,
+      "detection_rate": 0.966667,
+      "detection_rate_by_scenario": {
+        "amplitude_drift": 0.966667,
+        "clock_drift": 0.933333,
+        "compound": 1.0,
+        "noise_jump": 0.933333,
+        "packet_loss": 1.0
+      },
+      "detection_rate_wilson_95": [
+        0.924348,
+        0.98568
+      ],
+      "detector": "ROBUST-WINDOW",
+      "false_alarm_crossings_per_1000_prechange_samples": 0.148148,
+      "median_detection_delay_samples": 15,
+      "streams": 150
+    },
+    {
+      "detected_streams": 143,
+      "detection_rate": 0.953333,
+      "detection_rate_by_scenario": {
+        "amplitude_drift": 0.966667,
+        "clock_drift": 0.9,
+        "compound": 0.966667,
+        "noise_jump": 0.933333,
+        "packet_loss": 1.0
+      },
+      "detection_rate_wilson_95": [
+        0.906814,
+        0.977213
+      ],
+      "detector": "2-OF-3",
+      "false_alarm_crossings_per_1000_prechange_samples": 0.111111,
+      "median_detection_delay_samples": 15,
+      "streams": 150
+    }
+  ],
+  "evidence": "fully synthetic sensor-health telemetry",
+  "sample_false_alarm_target": 0.001,
+  "schema_version": 1,
+  "synthetic_severity_range": [
+    0.05,
+    1.0
+  ],
+  "test_seed": 8802,
+  "test_streams_per_scenario": 30,
+  "thresholds": {
+    "CUSUM": 37.085782,
+    "EWMA": 1.476537,
+    "ROBUST-WINDOW": 1.430529
+  }
+}
