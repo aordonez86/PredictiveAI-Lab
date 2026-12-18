@@ -1,0 +1,69 @@
+{
+  "calibration_frames": 80,
+  "calibration_seed": 8601,
+  "detectors": [
+    {
+      "detection_probability_by_snr_db": {
+        "13": 1.0,
+        "5": 0.078125,
+        "9": 0.865672
+      },
+      "detector": "GLOBAL",
+      "false_alarms_per_frame": 0.816667,
+      "matched_targets": 131,
+      "probability_of_detection": 0.658291,
+      "probability_of_detection_wilson_95": [
+        0.589956,
+        0.720631
+      ],
+      "targets": 199,
+      "threshold": 8.546824,
+      "unmatched_detection_rate_per_eligible_cell": 0.00189043,
+      "unmatched_detections": 196
+    },
+    {
+      "detection_probability_by_snr_db": {
+        "13": 1.0,
+        "5": 0.046875,
+        "9": 0.776119
+      },
+      "detector": "CA-CFAR",
+      "false_alarms_per_frame": 0.404167,
+      "matched_targets": 123,
+      "probability_of_detection": 0.61809,
+      "probability_of_detection_wilson_95": [
+        0.548955,
+        0.682753
+      ],
+      "targets": 199,
+      "threshold": 6.784554,
+      "unmatched_detection_rate_per_eligible_cell": 0.00187114,
+      "unmatched_detections": 97
+    },
+    {
+      "detection_probability_by_snr_db": {
+        "13": 1.0,
+        "5": 0.0625,
+        "9": 0.776119
+      },
+      "detector": "OS-CFAR",
+      "false_alarms_per_frame": 0.466667,
+      "matched_targets": 124,
+      "probability_of_detection": 0.623116,
+      "probability_of_detection_wilson_95": [
+        0.554054,
+        0.687514
+      ],
+      "targets": 199,
+      "threshold": 5.094438,
+      "unmatched_detection_rate_per_eligible_cell": 0.00216049,
+      "unmatched_detections": 112
+    }
+  ],
+  "evidence": "fully synthetic range-Doppler power scenes",
+  "matching_tolerance_bins": 1,
+  "schema_version": 1,
+  "target_cell_false_alarm_rate": 0.002,
+  "test_frames": 240,
+  "test_seed": 8602
+}

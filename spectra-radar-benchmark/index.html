@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPECTRA synthetic benchmark</title>
+<style>
+:root{--bg:#080c0e;--ink:#d7e2df;--muted:#82908d;--line:#283438;--signal:#78d6bb;--warn:#e2b866}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+main{width:min(960px,92vw);margin:5rem auto} h1{font-size:clamp(2rem,6vw,4.5rem);letter-spacing:.08em;margin:.2rem 0}
+.eyebrow,.meta{color:var(--signal);letter-spacing:.12em;text-transform:uppercase} .meta{color:var(--muted);font-size:.8rem}
+section{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem} table{width:100%;border-collapse:collapse}
+th,td{padding:.8rem .4rem;border-bottom:1px solid var(--line);text-align:right} th:first-child{text-align:left}
+.bar-row{display:grid;grid-template-columns:7rem 1fr 5rem;gap:1rem;align-items:center;margin:1rem 0} .track{height:8px;background:#172125}
+.bar{height:100%;background:var(--signal)} strong{text-align:right} .notice{color:var(--warn);max-width:70ch} a{color:var(--signal)}
+@media(max-width:600px){main{margin:2rem auto}.bar-row{grid-template-columns:1fr}table{font-size:.78rem}}
+</style>
+<main>
+<p class="eyebrow">Defensive sensing research / synthetic evidence</p>
+<h1>SPECTRA</h1>
+<p>Range-Doppler detection benchmark with independently seeded calibration and test scenes.</p>
+<p class="meta">80 calibration frames · 240 test frames · target cell Pfa 0.002</p>
+<section aria-labelledby="pd-title"><h2 id="pd-title">Probability of detection</h2><div class='bar-row'><span>GLOBAL</span><div class='track'><div class='bar' style='width:65.8%'></div></div><strong>65.8%</strong></div><div class='bar-row'><span>CA-CFAR</span><div class='track'><div class='bar' style='width:61.8%'></div></div><strong>61.8%</strong></div><div class='bar-row'><span>OS-CFAR</span><div class='track'><div class='bar' style='width:62.3%'></div></div><strong>62.3%</strong></div></section>
+<section aria-labelledby="table-title"><h2 id="table-title">Held-out results</h2><div style="overflow:auto"><table><thead><tr><th>Detector</th><th>Pd</th><th>False alarms/frame</th><th>Unmatched detections/cell</th></tr></thead><tbody><tr><th scope='row'>GLOBAL</th><td>0.658</td><td>0.817</td><td>0.00189</td></tr><tr><th scope='row'>CA-CFAR</th><td>0.618</td><td>0.404</td><td>0.00187</td></tr><tr><th scope='row'>OS-CFAR</th><td>0.623</td><td>0.467</td><td>0.00216</td></tr></tbody></table></div></section>
+<section><h2>Evidence boundary</h2><p class="notice">All scenes are synthetic. These measurements establish software behavior on the frozen generator. They do not establish field performance, object identity, intent, coverage, or deployment readiness.</p></section>
+</main>
+</html>
