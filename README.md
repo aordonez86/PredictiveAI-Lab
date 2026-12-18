@@ -2,7 +2,7 @@
 
 Applied mathematics, machine learning, optimization and software engineering projects by **Alejandro Ordóñez Ocaña**, mathematician (Universidad El Bosque, Bogotá; graduated August 2026).
 
-The portfolio covers mobility, consumer economics, civil-service analytics, industrial operations, energy and quantitative research. Each project documents its reproduction procedure, data provenance, assumptions, experiments and limitations.
+The portfolio covers mobility, consumer economics, civil-service analytics, industrial operations, energy, quantitative research and civil defensive sensing. Each project documents its reproduction procedure, data provenance, assumptions, experiments and limitations.
 
 ## Research and engineering
 
@@ -22,6 +22,18 @@ Three complementary decisions form one manufacturing workflow:
 | Retrieve workshop procedures and textile-care guidance | [VECTOR Taller](vector-taller/) | Synthetic retrieval benchmark and sourced textile-care catalog |
 
 The projects are separate tools, not a deployed integrated production system. Factory performance requires prospective validation; no private employer data are used.
+
+## Civil defensive sensing track
+
+Three bounded research projects study anonymous detection, uncertainty-aware fusion and sensor integrity using fully synthetic evidence:
+
+| Decision | Project | Evidence |
+| --- | --- | --- |
+| Compare adaptive detection under non-stationary clutter | [SPECTRA](spectra-radar-benchmark/) | Seeded synthetic range-Doppler scenes |
+| Combine anonymous event scores with human abstention | [VIGIA Fusion](vigia-sensor-fusion/) | Seeded synthetic multi-sensor events |
+| Detect drift and degradation in sensor-health telemetry | [PULSEGUARD](pulseguard-sensor-health/) | Seeded synthetic maintenance streams |
+
+The track is restricted to civil, preventive detection, reliability and human decision support. See the [shared scope and architecture](docs/DEFENSIVE_SENSING_TRACK.md).
 
 ## Getting started
 
@@ -55,4 +67,7 @@ Select a project below and follow its README to install and reproduce its result
 | [LUMEN](lumen/) | Education access | Min-cost flow, seeded baselines and aggregate allocation-equity audit | Synthetic MVP v1.0 |
 | [CUSTODIA](custodia/) | Defensive digital safety | Synthetic Spanish message audit, calibrated classifiers, abstention and local redaction | Research MVP v1.0 |
 | [AIREA](airea/) | Air-quality decisions | Official station metadata, synthetic exposure interpolation and uncertainty indicators | Synthetic MVP v1.0 |
+| [SPECTRA](spectra-radar-benchmark/) | Civil defensive sensing | Synthetic range-Doppler generation, global threshold, CA-CFAR, OS-CFAR and held-out evaluation | Research MVP v1.0 |
+| [VIGIA Fusion](vigia-sensor-fusion/) | Civil defensive sensing | Missingness-aware logistic fusion, calibration, abstention and paired policy evaluation | Research MVP v1.0 |
+| [PULSEGUARD](pulseguard-sensor-health/) | Sensor reliability | EWMA, CUSUM, robust change detection and health-sensor ensemble | Research MVP v1.0 |
 

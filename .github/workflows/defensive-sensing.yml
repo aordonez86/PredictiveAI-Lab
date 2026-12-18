@@ -1,0 +1,54 @@
+name: Defensive sensing
+
+on:
+  push:
+    paths:
+      - 'spectra-radar-benchmark/**'
+      - 'vigia-sensor-fusion/**'
+      - 'pulseguard-sensor-health/**'
+      - 'docs/DEFENSIVE_SENSING_TRACK.md'
+      - '.github/workflows/defensive-sensing.yml'
+  pull_request:
+    paths:
+      - 'spectra-radar-benchmark/**'
+      - 'vigia-sensor-fusion/**'
+      - 'pulseguard-sensor-health/**'
+      - 'docs/DEFENSIVE_SENSING_TRACK.md'
+      - '.github/workflows/defensive-sensing.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify SPECTRA
+        working-directory: spectra-radar-benchmark
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          g++ -std=c++20 -O2 -Wall -Wextra -pedantic reference.cpp -o spectra-reference
+          ./spectra-reference
+          git diff --exit-code results.json results.md index.html
+
+      - name: Verify VIGIA Fusion
+        working-directory: vigia-sensor-fusion
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          python -m json.tool schema/event.schema.json >/dev/null
+          git diff --exit-code results.json results.md index.html
+
+      - name: Verify PULSEGUARD
+        working-directory: pulseguard-sensor-health
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          git diff --exit-code results.json results.md index.html
