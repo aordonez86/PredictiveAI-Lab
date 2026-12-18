@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vigia/event.schema.json",
+  "title": "Anonymous sensor event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "observed_at", "sensors"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "sensors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "score", "quality"],
+        "properties": {
+          "kind": {"enum": ["radar", "acoustic", "optical"]},
+          "score": {"type": "number", "minimum": 0, "maximum": 1},
+          "quality": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    }
+  }
+}
