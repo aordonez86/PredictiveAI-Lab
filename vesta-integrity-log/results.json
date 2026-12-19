@@ -1,0 +1,122 @@
+{
+  "project": "VESTA",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "tree": {
+    "events": 12,
+    "root_hash": "cae67129da8425124bbde412c2342f1dd78bdf408e8f3c052d225f5a1a68b368",
+    "first_checkpoint_size": 6,
+    "inclusion_proofs": [
+      [
+        "37dd5457e44df14fac8e9f2e02fb74ef83bf1804bd01db626be7999bd0a12aaa",
+        "51348f533107a653748ee3157bb631e647aadfb62602999450e43acf2fd129f0",
+        "fb0407b117c81ab1e55d711231bb9ba5002fbf2344ba9555bd85460e875e98e6",
+        "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+      ],
+      [
+        "3b61531876bc4af77635ed94e533c334ae81e8b96179c04a4ea4999f179b7a25",
+        "51348f533107a653748ee3157bb631e647aadfb62602999450e43acf2fd129f0",
+        "fb0407b117c81ab1e55d711231bb9ba5002fbf2344ba9555bd85460e875e98e6",
+        "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+      ],
+      [
+        "2ef0ff18b6fc8dadd348a52e92363b6557427fd314661c161bd2ae8e4e1409b8",
+        "2a1c2c9f8e7180555a4335840d44fc7cdec9736229496841d1c9c1415a44b822",
+        "fb0407b117c81ab1e55d711231bb9ba5002fbf2344ba9555bd85460e875e98e6",
+        "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+      ],
+      [
+        "9fcf644124cac26f00e8f9c15b4aa300a3d063197e60f3618b7bcfcbff63fe44",
+        "2a1c2c9f8e7180555a4335840d44fc7cdec9736229496841d1c9c1415a44b822",
+        "fb0407b117c81ab1e55d711231bb9ba5002fbf2344ba9555bd85460e875e98e6",
+        "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+      ],
+      [
+        "91c3c3feda01707aacb73ffd2e5824819107ce65743c20e65878eb791ce9c5c0",
+        "e37010ea8e7a1a92decf5d68a2d97a5cd256f0a1a4224f3eca0b8627f055944e",
+        "440e96067f90df17bb70bcd2e312500046e0481b1086e2aa0679fc9cee966c4b",
+        "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+      ],
+      [
+        "6bfe63756f4495ed11027ddcdd0bfab131a4720dc6f079a0e8346c7407cb31a0",
+        "e37010ea8e7a1a92decf5d68a2d97a5cd256f0a1a4224f3eca0b8627f055944e",
+        "440e96067f90df17bb70bcd2e312500046e0481b1086e2aa0679fc9cee966c4b",
+        "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+      ],
+      [
+        "914f08b050525737e162f09b5e7d0cbabdd9a7249b1406d38f34d24ba4b32b4e",
+        "c7083de8f273ffe3f8b3394ee6d82afeba41525527030bbfa11a151bf1ca5942",
+        "440e96067f90df17bb70bcd2e312500046e0481b1086e2aa0679fc9cee966c4b",
+        "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+      ],
+      [
+        "1a18f966768eeab5af865558f00067a9c09357fb11464e9a973a7d405bc36115",
+        "c7083de8f273ffe3f8b3394ee6d82afeba41525527030bbfa11a151bf1ca5942",
+        "440e96067f90df17bb70bcd2e312500046e0481b1086e2aa0679fc9cee966c4b",
+        "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+      ],
+      [
+        "013f946b6023622b48405a03ae4c6532705ed78cc89dda03dd4fc612e6d28a31",
+        "dd3973e2979cc2f6aa47b3bae2689c1628efe428a0d1aa1fff48202624805888",
+        "dacb26b8663cc92f58a9d7a1da64592a67560a27f5d9c1600deaeed71fbd0834"
+      ],
+      [
+        "8ccd96ed2f0c8f2ec02ec66eae6de2e158ed7e8040385992ca72a321a3c8ef52",
+        "dd3973e2979cc2f6aa47b3bae2689c1628efe428a0d1aa1fff48202624805888",
+        "dacb26b8663cc92f58a9d7a1da64592a67560a27f5d9c1600deaeed71fbd0834"
+      ],
+      [
+        "aacc601a3af0582d9b67e787e56242378c75b4dbe722ac7637687fdae9bfe4be",
+        "b83875af4bba7639312e0524c84f892689e14b9b88ad935a26998b12a5a6fd82",
+        "dacb26b8663cc92f58a9d7a1da64592a67560a27f5d9c1600deaeed71fbd0834"
+      ],
+      [
+        "a1d6f8b47880c073304587f9506bd88fcd3f8156d88865258026db69e4d07102",
+        "b83875af4bba7639312e0524c84f892689e14b9b88ad935a26998b12a5a6fd82",
+        "dacb26b8663cc92f58a9d7a1da64592a67560a27f5d9c1600deaeed71fbd0834"
+      ]
+    ],
+    "consistency_proof": [
+      "c7083de8f273ffe3f8b3394ee6d82afeba41525527030bbfa11a151bf1ca5942",
+      "e37010ea8e7a1a92decf5d68a2d97a5cd256f0a1a4224f3eca0b8627f055944e",
+      "440e96067f90df17bb70bcd2e312500046e0481b1086e2aa0679fc9cee966c4b",
+      "8866891c783f7d512f2d0c661f0d2e70db18d092b46484a89d9c5cb3dde230cb"
+    ],
+    "max_inclusion_proof_hashes": 4
+  },
+  "checks": {
+    "all_inclusion_proofs_valid": true,
+    "append_only_consistency_valid": true,
+    "first_checkpoint_signature_valid": true,
+    "rotated_checkpoint_signature_valid": true,
+    "tampered_event_rejected": true,
+    "tampered_root_changed": true,
+    "altered_checkpoint_rejected": true
+  },
+  "checkpoints": [
+    {
+      "version": "vesta-checkpoint-v1",
+      "tree_size": 6,
+      "root_hash": "c87afae1cf596faaf43aa0f8d395991db4ed0005d784a60a47b6f41e6b75dfc3",
+      "timestamp": "2026-12-19T10:20:00Z",
+      "key_id": "demo-2026-Q4",
+      "algorithm": "Ed25519",
+      "signature": "oW+G/GWEr6i9J7NhsBwTVzJYuyUBvHSjbq8PPl4AGxSrUgsTy7Ifp2YMXbQnCxh3gxmC7RBk+9gyFr8ZTqJDAA=="
+    },
+    {
+      "version": "vesta-checkpoint-v1",
+      "tree_size": 12,
+      "root_hash": "cae67129da8425124bbde412c2342f1dd78bdf408e8f3c052d225f5a1a68b368",
+      "timestamp": "2026-12-19T10:45:00Z",
+      "key_id": "demo-2027-Q1",
+      "algorithm": "Ed25519",
+      "signature": "QeoX/2RTf/PzU8eupDDr3HXZbXGvO1vCJohjmshDvp7iT1i5RLAldLBxyBldG57vn/6JFu46r+Cwvravk2hWBA=="
+    }
+  ],
+  "limitations": [
+    "The deterministic demo signing keys are public and unsuitable for operational evidence.",
+    "The log proves integrity relative to a trusted checkpoint, not event truth.",
+    "Independent witnesses are needed to detect split views.",
+    "The experiment uses synthetic anonymous events."
+  ]
+}

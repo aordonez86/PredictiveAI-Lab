@@ -1,0 +1,110 @@
+[
+  {
+    "event_id": "evt-001",
+    "occurred_at": "2026-12-19T10:00:00Z",
+    "recorded_at": "2026-12-19T10:00:01Z",
+    "source_system": "AERIS-synthetic",
+    "event_type": "anonymous_detection_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "radar", "decision": "review", "confidence_band": "medium"}
+  },
+  {
+    "event_id": "evt-002",
+    "occurred_at": "2026-12-19T10:03:00Z",
+    "recorded_at": "2026-12-19T10:03:02Z",
+    "source_system": "SONORA-synthetic",
+    "event_type": "anonymous_detection_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "acoustic", "decision": "no_alert", "confidence_band": "high"}
+  },
+  {
+    "event_id": "evt-003",
+    "occurred_at": "2026-12-19T10:07:00Z",
+    "recorded_at": "2026-12-19T10:07:01Z",
+    "source_system": "CIRRUS-synthetic",
+    "event_type": "fusion_decision_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "multimodal", "decision": "abstain", "set_size": 2}
+  },
+  {
+    "event_id": "evt-004",
+    "occurred_at": "2026-12-19T10:11:00Z",
+    "recorded_at": "2026-12-19T10:11:03Z",
+    "source_system": "PULSEGUARD-synthetic",
+    "event_type": "sensor_health_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "maintenance", "decision": "inspect", "health_band": "degraded"}
+  },
+  {
+    "event_id": "evt-005",
+    "occurred_at": "2026-12-19T10:15:00Z",
+    "recorded_at": "2026-12-19T10:15:01Z",
+    "source_system": "AERIS-synthetic",
+    "event_type": "anonymous_detection_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "radar", "decision": "no_alert", "confidence_band": "high"}
+  },
+  {
+    "event_id": "evt-006",
+    "occurred_at": "2026-12-19T10:19:00Z",
+    "recorded_at": "2026-12-19T10:19:01Z",
+    "source_system": "SONORA-synthetic",
+    "event_type": "privacy_audit_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "acoustic", "raw_audio_retained": false, "audit": "pass"}
+  },
+  {
+    "event_id": "evt-007",
+    "occurred_at": "2026-12-19T10:23:00Z",
+    "recorded_at": "2026-12-19T10:23:01Z",
+    "source_system": "CIRRUS-synthetic",
+    "event_type": "shift_monitor_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "multimodal", "shift_band": "elevated", "decision": "review"}
+  },
+  {
+    "event_id": "evt-008",
+    "occurred_at": "2026-12-19T10:27:00Z",
+    "recorded_at": "2026-12-19T10:27:02Z",
+    "source_system": "VIGIA-synthetic",
+    "event_type": "fusion_decision_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "fusion", "decision": "abstain", "missing_sensors": 1}
+  },
+  {
+    "event_id": "evt-009",
+    "occurred_at": "2026-12-19T10:31:00Z",
+    "recorded_at": "2026-12-19T10:31:01Z",
+    "source_system": "PULSEGUARD-synthetic",
+    "event_type": "sensor_health_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "maintenance", "decision": "normal", "health_band": "stable"}
+  },
+  {
+    "event_id": "evt-010",
+    "occurred_at": "2026-12-19T10:35:00Z",
+    "recorded_at": "2026-12-19T10:35:02Z",
+    "source_system": "AERIS-synthetic",
+    "event_type": "unknown_state_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "radar", "decision": "unknown", "human_review": true}
+  },
+  {
+    "event_id": "evt-011",
+    "occurred_at": "2026-12-19T10:39:00Z",
+    "recorded_at": "2026-12-19T10:39:01Z",
+    "source_system": "SONORA-synthetic",
+    "event_type": "anonymous_detection_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "acoustic", "decision": "review", "confidence_band": "low"}
+  },
+  {
+    "event_id": "evt-012",
+    "occurred_at": "2026-12-19T10:43:00Z",
+    "recorded_at": "2026-12-19T10:43:01Z",
+    "source_system": "CIRRUS-synthetic",
+    "event_type": "fusion_decision_summary",
+    "evidence_label": "synthetic",
+    "payload": {"domain": "multimodal", "decision": "no_alert", "set_size": 1}
+  }
+]

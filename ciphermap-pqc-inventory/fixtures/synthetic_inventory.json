@@ -1,0 +1,64 @@
+{
+  "inventory_id": "synthetic-civil-operator-001",
+  "as_of": "2026-12-19",
+  "source_type": "synthetic",
+  "assumptions": [
+    "Every organization, asset, component and dependency is fictional.",
+    "Reference target years are planning anchors derived from NIST IR 8547, not Colombian legal deadlines."
+  ],
+  "assets": [
+    {
+      "id": "asset-citizen-portal",
+      "name": "Synthetic citizen service portal",
+      "criticality": 5,
+      "exposure": "public",
+      "data_protection_years": 10,
+      "migration_complexity": 4,
+      "vendor_dependency": true,
+      "components": [
+        {"id": "cmp-portal-kex", "algorithm": "ECDH-P256", "usage": "key_establishment", "location": "TLS edge"},
+        {"id": "cmp-portal-sign", "algorithm": "ECDSA-P256", "usage": "signature", "location": "TLS certificate"},
+        {"id": "cmp-portal-data", "algorithm": "AES-256-GCM", "usage": "encryption", "location": "application data"}
+      ]
+    },
+    {
+      "id": "asset-archive",
+      "name": "Synthetic long-term document archive",
+      "criticality": 5,
+      "exposure": "partner",
+      "data_protection_years": 20,
+      "migration_complexity": 5,
+      "vendor_dependency": false,
+      "components": [
+        {"id": "cmp-archive-wrap", "algorithm": "RSA-3072", "usage": "key_establishment", "location": "envelope encryption"},
+        {"id": "cmp-archive-hash", "algorithm": "SHA-384", "usage": "hash", "location": "integrity manifest"}
+      ]
+    },
+    {
+      "id": "asset-sensor-gateway",
+      "name": "Synthetic environmental sensor gateway",
+      "criticality": 3,
+      "exposure": "public",
+      "data_protection_years": 2,
+      "migration_complexity": 3,
+      "vendor_dependency": true,
+      "components": [
+        {"id": "cmp-gateway-update", "algorithm": "ED25519", "usage": "signature", "location": "firmware verification"},
+        {"id": "cmp-gateway-hash", "algorithm": "SHA-256", "usage": "hash", "location": "telemetry batches"}
+      ]
+    },
+    {
+      "id": "asset-legacy-adapter",
+      "name": "Synthetic legacy integration adapter",
+      "criticality": 4,
+      "exposure": "internal",
+      "data_protection_years": 5,
+      "migration_complexity": 5,
+      "vendor_dependency": true,
+      "components": [
+        {"id": "cmp-legacy-unknown", "algorithm": "VENDOR-PROTECT-7", "usage": "key_establishment", "location": "vendor appliance"},
+        {"id": "cmp-legacy-sign", "algorithm": "RSA-2048", "usage": "signature", "location": "batch signatures"}
+      ]
+    }
+  ]
+}

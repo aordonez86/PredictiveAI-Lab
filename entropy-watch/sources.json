@@ -1,0 +1,17 @@
+[
+  {
+    "title": "NIST SP 800-90B — Recommendation for the Entropy Sources Used for Random Bit Generation",
+    "url": "https://doi.org/10.6028/NIST.SP.800-90B",
+    "publisher": "National Institute of Standards and Technology",
+    "published": "2018-01",
+    "use": "Repetition Count Test, Adaptive Proportion Test and entropy-source terminology",
+    "note": "NIST lists two 2025 errata for consideration in future revision."
+  },
+  {
+    "title": "NIST SP 800-90C — Recommendation for Random Bit Generator Constructions",
+    "url": "https://doi.org/10.6028/NIST.SP.800-90C",
+    "publisher": "National Institute of Standards and Technology",
+    "published": "2025-09",
+    "use": "Relationship between entropy sources and random bit generator constructions"
+  }
+]

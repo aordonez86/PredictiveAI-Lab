@@ -1,0 +1,242 @@
+{
+  "project": "ENTROPY WATCH",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "seed": 20261219,
+  "config": {
+    "min_entropy_per_sample": 0.8,
+    "alpha": 9.5367431640625e-07,
+    "apt_window_size": 1024,
+    "autocorrelation_lags": 16,
+    "autocorrelation_threshold": 0.2
+  },
+  "scenario_results": [
+    {
+      "scenario": "healthy",
+      "samples": 8192,
+      "configured_min_entropy": 0.8,
+      "rct_cutoff": 26,
+      "apt_cutoff": 664,
+      "health_test_alerts": [],
+      "health_test_failure": false,
+      "first_health_alert_index": null,
+      "mcv_diagnostic": {
+        "observed_max_probability": 0.509277,
+        "upper_max_probability": 0.523505,
+        "min_entropy_lower_bound": 0.933724
+      },
+      "autocorrelation_diagnostic": {
+        "max_absolute_correlation": 0.028684,
+        "signed_correlation": -0.028684,
+        "lag": 4,
+        "threshold": 0.2,
+        "flag": false,
+        "scope": "experimental dependence diagnostic; not an SP 800-90B validation claim"
+      }
+    },
+    {
+      "scenario": "biased",
+      "samples": 8192,
+      "configured_min_entropy": 0.8,
+      "rct_cutoff": 26,
+      "apt_cutoff": 664,
+      "health_test_alerts": [
+        {
+          "test": "adaptive_proportion",
+          "index": 813,
+          "observed": 664,
+          "cutoff": 664
+        },
+        {
+          "test": "repetition_count",
+          "index": 1517,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "repetition_count",
+          "index": 1714,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "adaptive_proportion",
+          "index": 1814,
+          "observed": 664,
+          "cutoff": 664
+        },
+        {
+          "test": "repetition_count",
+          "index": 2426,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "repetition_count",
+          "index": 2616,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "adaptive_proportion",
+          "index": 2864,
+          "observed": 664,
+          "cutoff": 664
+        },
+        {
+          "test": "repetition_count",
+          "index": 3592,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "adaptive_proportion",
+          "index": 3899,
+          "observed": 664,
+          "cutoff": 664
+        },
+        {
+          "test": "repetition_count",
+          "index": 4281,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "repetition_count",
+          "index": 4483,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "adaptive_proportion",
+          "index": 4891,
+          "observed": 664,
+          "cutoff": 664
+        },
+        {
+          "test": "repetition_count",
+          "index": 5908,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "adaptive_proportion",
+          "index": 5916,
+          "observed": 664,
+          "cutoff": 664
+        },
+        {
+          "test": "repetition_count",
+          "index": 6402,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "repetition_count",
+          "index": 6801,
+          "observed": 26,
+          "cutoff": 26
+        },
+        {
+          "test": "adaptive_proportion",
+          "index": 6929,
+          "observed": 664,
+          "cutoff": 664
+        },
+        {
+          "test": "adaptive_proportion",
+          "index": 7983,
+          "observed": 664,
+          "cutoff": 664
+        }
+      ],
+      "health_test_failure": true,
+      "first_health_alert_index": 813,
+      "mcv_diagnostic": {
+        "observed_max_probability": 0.824219,
+        "upper_max_probability": 0.835052,
+        "min_entropy_lower_bound": 0.260062
+      },
+      "autocorrelation_diagnostic": {
+        "max_absolute_correlation": 0.018571,
+        "signed_correlation": -0.018571,
+        "lag": 3,
+        "threshold": 0.2,
+        "flag": false,
+        "scope": "experimental dependence diagnostic; not an SP 800-90B validation claim"
+      }
+    },
+    {
+      "scenario": "stuck_run",
+      "samples": 8192,
+      "configured_min_entropy": 0.8,
+      "rct_cutoff": 26,
+      "apt_cutoff": 664,
+      "health_test_alerts": [
+        {
+          "test": "repetition_count",
+          "index": 2755,
+          "observed": 26,
+          "cutoff": 26
+        }
+      ],
+      "health_test_failure": true,
+      "first_health_alert_index": 2755,
+      "mcv_diagnostic": {
+        "observed_max_probability": 0.521973,
+        "upper_max_probability": 0.536189,
+        "min_entropy_lower_bound": 0.899185
+      },
+      "autocorrelation_diagnostic": {
+        "max_absolute_correlation": 0.038525,
+        "signed_correlation": 0.038525,
+        "lag": 7,
+        "threshold": 0.2,
+        "flag": false,
+        "scope": "experimental dependence diagnostic; not an SP 800-90B validation claim"
+      }
+    },
+    {
+      "scenario": "periodic",
+      "samples": 8192,
+      "configured_min_entropy": 0.8,
+      "rct_cutoff": 26,
+      "apt_cutoff": 664,
+      "health_test_alerts": [],
+      "health_test_failure": false,
+      "first_health_alert_index": null,
+      "mcv_diagnostic": {
+        "observed_max_probability": 0.5,
+        "upper_max_probability": 0.514231,
+        "min_entropy_lower_bound": 0.959513
+      },
+      "autocorrelation_diagnostic": {
+        "max_absolute_correlation": 0.999756,
+        "signed_correlation": -0.999756,
+        "lag": 2,
+        "threshold": 0.2,
+        "flag": true,
+        "scope": "experimental dependence diagnostic; not an SP 800-90B validation claim"
+      }
+    }
+  ],
+  "restart_prefix_audit": {
+    "streams": 4,
+    "prefix_length": 256,
+    "duplicate_prefixes": 1,
+    "pass": false,
+    "scope": "experimental exact-prefix diagnostic; not an SP 800-90B restart assessment"
+  },
+  "summary": {
+    "scenarios": 4,
+    "health_failures": 2,
+    "experimental_dependence_flags": 1,
+    "healthy_health_alerts": 0
+  },
+  "limitations": [
+    "The experiment uses binary synthetic streams and does not validate a physical entropy source.",
+    "RCT and APT are continuous health tests, not a complete SP 800-90B validation campaign.",
+    "MCV and autocorrelation outputs are bounded diagnostics and do not establish independent entropy.",
+    "Cutoffs depend on the declared min-entropy assumption, binary alphabet, window size and alpha."
+  ]
+}

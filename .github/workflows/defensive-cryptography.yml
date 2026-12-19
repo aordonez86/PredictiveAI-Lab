@@ -1,0 +1,67 @@
+name: Defensive cryptography
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ciphermap-pqc-inventory/**'
+      - 'vesta-integrity-log/**'
+      - 'entropy-watch/**'
+      - 'docs/CRYPTOGRAPHY_TRACK.md'
+      - '.github/workflows/defensive-cryptography.yml'
+  pull_request:
+    paths:
+      - 'ciphermap-pqc-inventory/**'
+      - 'vesta-integrity-log/**'
+      - 'entropy-watch/**'
+      - 'docs/CRYPTOGRAPHY_TRACK.md'
+      - '.github/workflows/defensive-cryptography.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: vesta-integrity-log/requirements.txt
+
+      - name: Install VESTA dependency
+        run: |
+          python -m pip install --disable-pip-version-check -r vesta-integrity-log/requirements.txt
+          python -m pip check
+
+      - name: Verify CIPHERMAP
+        working-directory: ciphermap-pqc-inventory
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          python -m json.tool fixtures/synthetic_inventory.json >/dev/null
+          python -m json.tool schema/inventory.schema.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          git diff --exit-code results.json results.md index.html
+
+      - name: Verify VESTA
+        working-directory: vesta-integrity-log
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          python -m json.tool fixtures/synthetic_events.json >/dev/null
+          python -m json.tool schema/event.schema.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          git diff --exit-code results.json results.md index.html
+
+      - name: Verify ENTROPY WATCH
+        working-directory: entropy-watch
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          python -m json.tool fixtures/config.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          git diff --exit-code results.json results.md index.html

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ciphermap/inventory.schema.json",
+  "title": "CIPHERMAP cryptographic inventory",
+  "type": "object",
+  "required": ["inventory_id", "as_of", "source_type", "assets"],
+  "additionalProperties": true,
+  "properties": {
+    "inventory_id": {"type": "string", "minLength": 1},
+    "as_of": {"type": "string", "format": "date"},
+    "source_type": {"enum": ["synthetic", "user_provided", "public"]},
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "criticality", "exposure", "data_protection_years", "migration_complexity", "vendor_dependency", "components"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "criticality": {"type": "integer", "minimum": 1, "maximum": 5},
+          "exposure": {"enum": ["internal", "partner", "public"]},
+          "data_protection_years": {"type": "number", "minimum": 0},
+          "migration_complexity": {"type": "integer", "minimum": 1, "maximum": 5},
+          "vendor_dependency": {"type": "boolean"},
+          "components": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "algorithm", "usage"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "algorithm": {"type": "string", "minLength": 1},
+                "usage": {"enum": ["key_establishment", "signature", "encryption", "hash", "authentication"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

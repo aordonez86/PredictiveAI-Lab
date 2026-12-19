@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/vesta/event.schema.json",
+  "title": "VESTA event",
+  "type": "object",
+  "required": ["event_id", "occurred_at", "recorded_at", "source_system", "event_type", "evidence_label", "payload"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "source_system": {"type": "string", "minLength": 1},
+    "event_type": {"type": "string", "minLength": 1},
+    "evidence_label": {"enum": ["synthetic", "public_aggregate", "user_provided"]},
+    "payload": {"type": "object"}
+  }
+}

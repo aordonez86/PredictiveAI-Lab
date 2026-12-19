@@ -40,6 +40,18 @@ The track is restricted to civil, preventive detection, reliability and human de
 
 The [track integrity gate](defensive-sensing-validation/) checks evidence labels, partition separation and anonymous interfaces across all six modules.
 
+## Defensive cryptography track
+
+Three bounded projects cover cryptographic visibility, evidence integrity and entropy-source health without offensive or key-recovery capabilities:
+
+| Decision | Project | Evidence |
+| --- | --- | --- |
+| Prioritize a post-quantum migration from a declared inventory | [CIPHERMAP](ciphermap-pqc-inventory/) | Synthetic civil-operator inventory, NIST transition references and seeded effort uncertainty |
+| Verify that anonymous event evidence has not changed | [VESTA](vesta-integrity-log/) | Synthetic sensor summaries, Merkle proofs and signed demonstration checkpoints |
+| Detect obvious degradation in a binary entropy-source stream | [ENTROPY WATCH](entropy-watch/) | Seeded healthy, biased, stuck and periodic streams |
+
+The track separates standards-based checks from experimental diagnostics and makes no operational certification claim. See the [shared scope and architecture](docs/CRYPTOGRAPHY_TRACK.md).
+
 ## Getting started
 
 Select a project below and follow its README to install and reproduce its results. Source datasets retain their original terms; see each project for licensing and access details.
@@ -78,4 +90,7 @@ Select a project below and follow its README to install and reproduce its result
 | [AERIS](aeris-radar-classification/) | Civil defensive sensing | Interpretable radar features, temperature calibration, open-set rejection, seed sensitivity and provenance-checked public-data adapter | Research MVP v1.1 |
 | [SONORA](sonora-acoustic-detection/) | Civil defensive sensing | Acoustic features, source-group splitting, leakage audit, persistent-event consolidation and privacy protocol | Research MVP v1.1 |
 | [CIRRUS](cirrus-uncertainty-lab/) | Civil defensive sensing | Calibrated fusion, split conformal sets, shift stress tests, AURC and review frontier | Research MVP v1.1 |
+| [CIPHERMAP](ciphermap-pqc-inventory/) | Defensive cryptography | Declared cryptographic inventory, post-quantum transition mapping, explainable prioritization and seeded effort uncertainty | Research MVP v1.0 |
+| [VESTA](vesta-integrity-log/) | Defensive cryptography | Canonical event hashing, Merkle inclusion and consistency proofs, Ed25519 checkpoints and key rotation | Research MVP v1.0 |
+| [ENTROPY WATCH](entropy-watch/) | Defensive cryptography | Streaming repetition and adaptive-proportion tests, bias diagnostics and restart-prefix audit | Research MVP v1.0 |
 

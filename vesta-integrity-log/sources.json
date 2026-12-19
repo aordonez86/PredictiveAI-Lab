@@ -1,0 +1,23 @@
+[
+  {
+    "title": "RFC 9162 — Certificate Transparency Version 2.0",
+    "url": "https://www.rfc-editor.org/rfc/rfc9162.html",
+    "publisher": "Internet Engineering Task Force",
+    "published": "2021-12",
+    "use": "Append-only Merkle-log design, inclusion proofs and consistency proofs"
+  },
+  {
+    "title": "FIPS 180-4 — Secure Hash Standard",
+    "url": "https://doi.org/10.6028/NIST.FIPS.180-4",
+    "publisher": "National Institute of Standards and Technology",
+    "published": "2015-08",
+    "use": "SHA-256 hash function reference"
+  },
+  {
+    "title": "RFC 8032 — Edwards-Curve Digital Signature Algorithm",
+    "url": "https://www.rfc-editor.org/rfc/rfc8032.html",
+    "publisher": "Internet Engineering Task Force",
+    "published": "2017-01",
+    "use": "Ed25519 checkpoint signature reference"
+  }
+]

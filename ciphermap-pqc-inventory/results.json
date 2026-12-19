@@ -1,0 +1,203 @@
+{
+  "project": "CIPHERMAP",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "inventory_id": "synthetic-civil-operator-001",
+  "as_of": "2026-12-19",
+  "summary": {
+    "assets": 4,
+    "components": 9,
+    "catalog_coverage": 0.8889,
+    "status_counts": {
+      "quantum_vulnerable": 5,
+      "unknown": 1,
+      "monitor": 3
+    },
+    "priority_counts": {
+      "critical": 2,
+      "high": 3,
+      "medium": 1,
+      "low": 0,
+      "monitor": 3
+    }
+  },
+  "effort_model": {
+    "model": "sum of independent triangular work-item estimates",
+    "unit": "sequential engineer-days",
+    "simulations": 5000,
+    "seed": 20261219,
+    "p50": 128.2,
+    "p90": 141.2,
+    "warning": "Illustrative planning output. It is not a delivery commitment."
+  },
+  "findings": [
+    {
+      "asset_id": "asset-citizen-portal",
+      "asset_name": "Synthetic citizen service portal",
+      "component_id": "cmp-portal-kex",
+      "algorithm": "ECDH-P256",
+      "usage": "key_establishment",
+      "quantum_status": "quantum_vulnerable",
+      "risk_score": 100.0,
+      "priority": "critical",
+      "migration_target": "ML-KEM-768 or validated hybrid",
+      "reference_target_year": 2030,
+      "rationale": "ECDH key establishment is vulnerable to a cryptographically relevant quantum computer.",
+      "drivers": [
+        "high criticality",
+        "public exposure",
+        "long protection lifetime",
+        "vendor dependency"
+      ]
+    },
+    {
+      "asset_id": "asset-citizen-portal",
+      "asset_name": "Synthetic citizen service portal",
+      "component_id": "cmp-portal-sign",
+      "algorithm": "ECDSA-P256",
+      "usage": "signature",
+      "quantum_status": "quantum_vulnerable",
+      "risk_score": 100.0,
+      "priority": "critical",
+      "migration_target": "ML-DSA-65",
+      "reference_target_year": 2031,
+      "rationale": "ECDSA is included in the public-key algorithms requiring transition.",
+      "drivers": [
+        "high criticality",
+        "public exposure",
+        "long protection lifetime",
+        "vendor dependency"
+      ]
+    },
+    {
+      "asset_id": "asset-archive",
+      "asset_name": "Synthetic long-term document archive",
+      "component_id": "cmp-archive-wrap",
+      "algorithm": "RSA-3072",
+      "usage": "key_establishment",
+      "quantum_status": "quantum_vulnerable",
+      "risk_score": 73.8,
+      "priority": "high",
+      "migration_target": "ML-KEM-768 or validated hybrid",
+      "reference_target_year": 2030,
+      "rationale": "A larger RSA modulus does not remove the quantum vulnerability.",
+      "drivers": [
+        "high criticality",
+        "long protection lifetime"
+      ]
+    },
+    {
+      "asset_id": "asset-sensor-gateway",
+      "asset_name": "Synthetic environmental sensor gateway",
+      "component_id": "cmp-gateway-update",
+      "algorithm": "ED25519",
+      "usage": "signature",
+      "quantum_status": "quantum_vulnerable",
+      "risk_score": 62.5,
+      "priority": "high",
+      "migration_target": "ML-DSA-65",
+      "reference_target_year": 2031,
+      "rationale": "Ed25519 is an elliptic-curve signature and requires a quantum-safe successor.",
+      "drivers": [
+        "public exposure",
+        "vendor dependency"
+      ]
+    },
+    {
+      "asset_id": "asset-legacy-adapter",
+      "asset_name": "Synthetic legacy integration adapter",
+      "component_id": "cmp-legacy-sign",
+      "algorithm": "RSA-2048",
+      "usage": "signature",
+      "quantum_status": "quantum_vulnerable",
+      "risk_score": 58.7,
+      "priority": "high",
+      "migration_target": "ML-DSA-65",
+      "reference_target_year": 2031,
+      "rationale": "A sufficiently capable quantum computer would break RSA public-key security.",
+      "drivers": [
+        "high criticality",
+        "long protection lifetime",
+        "vendor dependency"
+      ]
+    },
+    {
+      "asset_id": "asset-legacy-adapter",
+      "asset_name": "Synthetic legacy integration adapter",
+      "component_id": "cmp-legacy-unknown",
+      "algorithm": "VENDOR-PROTECT-7",
+      "usage": "key_establishment",
+      "quantum_status": "unknown",
+      "risk_score": 44.1,
+      "priority": "medium",
+      "migration_target": "identify primitive and obtain vendor evidence",
+      "reference_target_year": null,
+      "rationale": "The declared algorithm is absent from the bounded catalog and needs human review.",
+      "drivers": [
+        "high criticality",
+        "long protection lifetime",
+        "vendor dependency",
+        "unclassified algorithm"
+      ]
+    },
+    {
+      "asset_id": "asset-archive",
+      "asset_name": "Synthetic long-term document archive",
+      "component_id": "cmp-archive-hash",
+      "algorithm": "SHA-384",
+      "usage": "hash",
+      "quantum_status": "monitor",
+      "risk_score": 0.0,
+      "priority": "monitor",
+      "migration_target": "retain and monitor standards",
+      "reference_target_year": null,
+      "rationale": "SHA-384 is not classified as a quantum-vulnerable public-key primitive.",
+      "drivers": [
+        "high criticality",
+        "long protection lifetime"
+      ]
+    },
+    {
+      "asset_id": "asset-citizen-portal",
+      "asset_name": "Synthetic citizen service portal",
+      "component_id": "cmp-portal-data",
+      "algorithm": "AES-256-GCM",
+      "usage": "encryption",
+      "quantum_status": "monitor",
+      "risk_score": 0.0,
+      "priority": "monitor",
+      "migration_target": "retain with sound key management",
+      "reference_target_year": null,
+      "rationale": "No public-key migration is assigned to AES-256-GCM.",
+      "drivers": [
+        "high criticality",
+        "public exposure",
+        "long protection lifetime",
+        "vendor dependency"
+      ]
+    },
+    {
+      "asset_id": "asset-sensor-gateway",
+      "asset_name": "Synthetic environmental sensor gateway",
+      "component_id": "cmp-gateway-hash",
+      "algorithm": "SHA-256",
+      "usage": "hash",
+      "quantum_status": "monitor",
+      "risk_score": 0.0,
+      "priority": "monitor",
+      "migration_target": "retain and monitor standards",
+      "reference_target_year": null,
+      "rationale": "SHA-256 is not classified as a quantum-vulnerable public-key primitive.",
+      "drivers": [
+        "public exposure",
+        "vendor dependency"
+      ]
+    }
+  ],
+  "limitations": [
+    "The analyzer trusts the submitted inventory and performs no network discovery.",
+    "Reference target years originate in a US federal transition roadmap and are planning anchors only.",
+    "Migration targets require protocol, provider and interoperability validation before deployment.",
+    "Effort estimates use synthetic assumptions and are not commercial quotations."
+  ]
+}
