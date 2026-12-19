@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/cirrus/event.schema.json",
+  "title": "CIRRUS anonymous event score",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "observed_at", "scores"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["radar", "acoustic"],
+      "properties": {
+        "radar": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "acoustic": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    }
+  }
+}
+
