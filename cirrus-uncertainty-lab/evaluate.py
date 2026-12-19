@@ -25,16 +25,21 @@ def markdown_report(results: dict[str, object]) -> str:
         )
     domain_rows = []
     selective = results["policies"]["cirrus_selective"]["by_domain"]
+    aurc = results["aurc_calibrated_fusion_by_domain"]
     for domain in DOMAINS:
         metrics = selective[domain]
         domain_rows.append(
             f"| {domain.replace('_', ' ').title()} | {pct(metrics['automated_coverage'])} "
             f"| {pct(metrics['error_rate_on_automated'])} | {metrics['false_alerts_per_1000']:.1f} "
-            f"| {pct(metrics['conformal_label_coverage'])} |"
+            f"| {pct(metrics['conformal_label_coverage'])} | {aurc[domain]:.4f} |"
         )
+    frontier_rows = [
+        f"| {point['alpha']:.2f} | {pct(point['nominal_automated_coverage'])} | {pct(point['nominal_automated_error'])} | {pct(point['worst_domain_error_rate_on_automated'])} | {pct(point['mean_review_rate'])} |"
+        for point in results["review_frontier"]
+    ]
     return "\n".join(
         [
-            "# CIRRUS 1.0 benchmark",
+            f"# CIRRUS {results['version']} benchmark",
             "",
             "> Evidence: seeded synthetic anonymous event-score streams. These measurements are not field results.",
             "",
@@ -44,9 +49,15 @@ def markdown_report(results: dict[str, object]) -> str:
             "",
             "## CIRRUS selective policy by stress domain",
             "",
-            "| Domain | Automated coverage | Automated error | False alerts / 1,000 | Label coverage |",
-            "| --- | ---: | ---: | ---: | ---: |",
+            "| Domain | Automated coverage | Automated error | False alerts / 1,000 | Label coverage | Calibrated AURC |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |",
             *domain_rows,
+            "",
+            "## Review frontier",
+            "",
+            "| Alpha | Nominal coverage | Nominal error | Worst-domain error | Mean review |",
+            "| ---: | ---: | ---: | ---: | ---: |",
+            *frontier_rows,
             "",
             "Split-conformal calibration uses nominal calibration events. Label coverage under shifted domains is an observed audit metric and carries no exchangeability guarantee.",
             "",
@@ -63,6 +74,11 @@ def dashboard(results: dict[str, object]) -> str:
     naive = policies["naive_mean"]["summary"]
     calibrated = policies["calibrated_fusion"]["summary"]
     selective = policies["cirrus_selective"]
+    frontier = results["review_frontier"]
+    frontier_rows = "".join(
+        f"<tr><td>{point['alpha']:.2f}</td><td>{pct(point['nominal_automated_coverage'])}</td><td>{pct(point['worst_domain_error_rate_on_automated'])}</td><td>{pct(point['mean_review_rate'])}</td></tr>"
+        for point in frontier
+    )
     rows = "".join(
         f"<tr><td>{domain.replace('_', ' ')}</td><td>{pct(metrics['automated_coverage'])}</td><td>{pct(metrics['error_rate_on_automated'])}</td><td>{metrics['false_alerts_per_1000']:.1f}</td><td>{pct(metrics['conformal_label_coverage'])}</td></tr>"
         for domain, metrics in selective["by_domain"].items()
@@ -72,8 +88,9 @@ def dashboard(results: dict[str, object]) -> str:
 <header><div class="muted">MULTIMODAL UNCERTAINTY / SYNTHETIC EVIDENCE</div><h1>CIRRUS</h1><p>Calibrate. Test the shift. Abstain when the evidence stops agreeing.</p></header>
 <div class="grid"><div class="metric"><span class="muted">Naive worst-domain error</span><span class="value">{pct(naive['worst_domain_error_rate_on_automated'])}</span></div><div class="metric"><span class="muted">Calibrated worst-domain error</span><span class="value">{pct(calibrated['worst_domain_error_rate_on_automated'])}</span></div><div class="metric"><span class="muted">Selective worst-domain error</span><span class="value">{pct(selective['summary']['worst_domain_error_rate_on_automated'])}</span></div><div class="metric"><span class="muted">Mean human review</span><span class="value">{pct(selective['summary']['mean_review_rate'])}</span></div></div>
 <section><h2>Selective policy under shift</h2><table><thead><tr><th>Domain</th><th>Auto coverage</th><th>Auto error</th><th>False alerts / 1k</th><th>Label coverage</th></tr></thead><tbody>{rows}</tbody></table></section>
+<section><h2>Review frontier</h2><table><thead><tr><th>Alpha</th><th>Nominal coverage</th><th>Worst-domain error</th><th>Mean review</th></tr></thead><tbody>{frontier_rows}</tbody></table></section>
 <section><h2>Interpretation</h2><p class="notice">Conformal coverage is calibrated only under the nominal exchangeability assumption. Shifted-domain values above are stress-test observations. They are not guarantees. Review is a first-class output.</p></section>
-<footer class="muted">CIRRUS 1.0 · anonymous scores · accountable human decision</footer></main></body></html>"""
+<footer class="muted">CIRRUS 1.1 · anonymous scores · accountable human decision</footer></main></body></html>"""
 
 
 def main() -> None:

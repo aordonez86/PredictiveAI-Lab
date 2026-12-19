@@ -1,6 +1,7 @@
 import unittest
 
 from cirrus import (
+    area_under_risk_coverage,
     conformal_set,
     conformal_threshold,
     fit_logistic,
@@ -39,6 +40,13 @@ class CirrusTests(unittest.TestCase):
             for domain in policy["by_domain"].values():
                 self.assertGreaterEqual(domain["automated_coverage"], 0.0)
                 self.assertLessEqual(domain["automated_coverage"], 1.0)
+        self.assertEqual(len(first["review_frontier"]), 3)
+
+    def test_aurc_requires_increasing_coverage(self):
+        curve = [{"coverage": 0.5, "risk": 0.1}, {"coverage": 1.0, "risk": 0.2}]
+        self.assertAlmostEqual(area_under_risk_coverage(curve), 0.1)
+        with self.assertRaises(ValueError):
+            area_under_risk_coverage(list(reversed(curve)))
 
 
 if __name__ == "__main__":

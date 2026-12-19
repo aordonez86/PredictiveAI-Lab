@@ -17,6 +17,18 @@
       "publisher": "National Institute of Standards and Technology",
       "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
       "use": "Human oversight, measurement and risk documentation context"
+    },
+    {
+      "title": "A Novel Characterization of the Population Area Under the Risk Coverage Curve and Rates of Finite Sample Estimators",
+      "authors": "Han Zhou, Jordy Van Landeghem, Teodora Popordanoska and Matthew B. Blaschko",
+      "url": "https://proceedings.mlr.press/v267/zhou25y.html",
+      "use": "Risk-coverage evaluation context"
+    },
+    {
+      "title": "Conformal Risk Control",
+      "authors": "Anastasios Angelopoulos, Stephen Bates, Adam Fisch, Lihua Lei and Tal Schuster",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html",
+      "use": "Future extension from marginal label coverage to explicit monotone risk control"
     }
   ]
 }

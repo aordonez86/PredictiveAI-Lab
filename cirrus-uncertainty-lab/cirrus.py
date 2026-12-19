@@ -278,12 +278,32 @@ def risk_coverage_curve(events: Sequence[Event], probabilities: Sequence[float])
         reverse=True,
     )
     output = []
-    for coverage in (0.25, 0.50, 0.75, 1.00):
+    for step in range(1, 21):
+        coverage = step / 20.0
         count = max(1, round(len(ranked) * coverage))
         selected = ranked[:count]
         errors = sum(int(probability >= 0.5) != event.truth for event, probability in selected)
         output.append({"coverage": coverage, "risk": round(errors / count, 6)})
     return output
+
+
+def area_under_risk_coverage(curve: Sequence[dict[str, float]]) -> float:
+    """Approximate AURC with a trapezoidal rule including the zero origin."""
+
+    if not curve:
+        raise ValueError("risk-coverage curve cannot be empty")
+    area = 0.0
+    previous_coverage = 0.0
+    previous_risk = 0.0
+    for point in curve:
+        coverage = float(point["coverage"])
+        risk = float(point["risk"])
+        if coverage <= previous_coverage:
+            raise ValueError("coverage values must be strictly increasing")
+        area += (coverage - previous_coverage) * (risk + previous_risk) / 2.0
+        previous_coverage = coverage
+        previous_risk = risk
+    return round(area, 6)
 
 
 def summarize_policy(domain_metrics: dict[str, dict[str, float | int]]) -> dict[str, float]:
@@ -337,7 +357,7 @@ def run_benchmark(
 
     return {
         "project": "CIRRUS",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "evidence": "seeded synthetic event-score streams",
         "seeds": {"train": train_seed, "calibration": calibration_seed, "test_base": test_seed},
         "sample_counts": {
@@ -357,6 +377,18 @@ def run_benchmark(
             for name, metrics in policy_results.items()
         },
         "risk_coverage_calibrated_fusion": risk_curves,
+        "aurc_calibrated_fusion_by_domain": {
+            domain: area_under_risk_coverage(curve)
+            for domain, curve in risk_curves.items()
+        },
+        "review_frontier": _review_frontier(
+            calibration_probabilities,
+            calibration_truths,
+            disagreement_threshold,
+            domain_events,
+            model,
+            temperature,
+        ),
         "limitations": [
             "All inputs are synthetic anonymous event scores.",
             "Nominal conformal coverage does not guarantee coverage under domain shift.",
@@ -364,4 +396,43 @@ def run_benchmark(
             "No physical sensors, locations, people or infrastructure sites were evaluated.",
         ],
     }
+
+
+def _review_frontier(
+    calibration_probabilities: Sequence[float],
+    calibration_truths: Sequence[int],
+    disagreement_threshold: float,
+    domain_events: dict[str, Sequence[Event]],
+    model: LogisticModel,
+    temperature: float,
+) -> list[dict[str, object]]:
+    """Audit the coverage-risk trade-off across three declared alpha values."""
+
+    frontier = []
+    for alpha in (0.05, 0.10, 0.20):
+        threshold = conformal_threshold(
+            calibration_probabilities,
+            calibration_truths,
+            alpha=alpha,
+        )
+        by_domain = {}
+        for domain, events in domain_events.items():
+            probabilities = [model.probability(event, temperature) for event in events]
+            by_domain[domain] = evaluate_selective(
+                events,
+                probabilities,
+                conformal_q=threshold,
+                disagreement_threshold=disagreement_threshold,
+            )
+        summary = summarize_policy(by_domain)
+        frontier.append(
+            {
+                "alpha": alpha,
+                "nonconformity_threshold": round(threshold, 6),
+                "nominal_automated_coverage": by_domain["nominal"]["automated_coverage"],
+                "nominal_automated_error": by_domain["nominal"]["error_rate_on_automated"],
+                **summary,
+            }
+        )
+    return frontier
 

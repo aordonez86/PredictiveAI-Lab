@@ -1,4 +1,11 @@
 {
+  "aurc_calibrated_fusion_by_domain": {
+    "acoustic_noise": 0.001361,
+    "correlated_shift": 0.008056,
+    "nominal": 0.000175,
+    "radar_clutter": 0.003856,
+    "sensor_dropout": 0.002564
+  },
   "calibration": {
     "conformal_alpha_nominal": 0.1,
     "conformal_nonconformity_threshold": 0.002834,
@@ -192,10 +199,71 @@
     }
   },
   "project": "CIRRUS",
+  "review_frontier": [
+    {
+      "alpha": 0.05,
+      "mean_review_rate": 0.3546,
+      "nominal_automated_coverage": 0.921,
+      "nominal_automated_error": 0.0,
+      "nonconformity_threshold": 0.015347,
+      "worst_domain_error_rate_on_automated": 0.008333,
+      "worst_domain_false_alerts_per_1000": 4.0
+    },
+    {
+      "alpha": 0.1,
+      "mean_review_rate": 0.4144,
+      "nominal_automated_coverage": 0.872,
+      "nominal_automated_error": 0.0,
+      "nonconformity_threshold": 0.002834,
+      "worst_domain_error_rate_on_automated": 0.004831,
+      "worst_domain_false_alerts_per_1000": 2.0
+    },
+    {
+      "alpha": 0.2,
+      "mean_review_rate": 0.5014,
+      "nominal_automated_coverage": 0.778,
+      "nominal_automated_error": 0.0,
+      "nonconformity_threshold": 0.000436,
+      "worst_domain_error_rate_on_automated": 0.001988,
+      "worst_domain_false_alerts_per_1000": 1.0
+    }
+  ],
   "risk_coverage_calibrated_fusion": {
     "acoustic_noise": [
       {
+        "coverage": 0.05,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.1,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.15,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.2,
+        "risk": 0.0
+      },
+      {
         "coverage": 0.25,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.3,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.35,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.45,
         "risk": 0.0
       },
       {
@@ -203,8 +271,40 @@
         "risk": 0.0
       },
       {
+        "coverage": 0.55,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.65,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.7,
+        "risk": 0.0
+      },
+      {
         "coverage": 0.75,
         "risk": 0.0
+      },
+      {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.85,
+        "risk": 0.002353
+      },
+      {
+        "coverage": 0.9,
+        "risk": 0.004444
+      },
+      {
+        "coverage": 0.95,
+        "risk": 0.008421
       },
       {
         "coverage": 1.0,
@@ -213,16 +313,80 @@
     ],
     "correlated_shift": [
       {
+        "coverage": 0.05,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.1,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.15,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.2,
+        "risk": 0.0
+      },
+      {
         "coverage": 0.25,
         "risk": 0.0
+      },
+      {
+        "coverage": 0.3,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.35,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.45,
+        "risk": 0.002222
       },
       {
         "coverage": 0.5,
         "risk": 0.002
       },
       {
+        "coverage": 0.55,
+        "risk": 0.001818
+      },
+      {
+        "coverage": 0.6,
+        "risk": 0.003333
+      },
+      {
+        "coverage": 0.65,
+        "risk": 0.004615
+      },
+      {
+        "coverage": 0.7,
+        "risk": 0.007143
+      },
+      {
         "coverage": 0.75,
         "risk": 0.008
+      },
+      {
+        "coverage": 0.8,
+        "risk": 0.0125
+      },
+      {
+        "coverage": 0.85,
+        "risk": 0.014118
+      },
+      {
+        "coverage": 0.9,
+        "risk": 0.025556
+      },
+      {
+        "coverage": 0.95,
+        "risk": 0.046316
       },
       {
         "coverage": 1.0,
@@ -231,7 +395,39 @@
     ],
     "nominal": [
       {
+        "coverage": 0.05,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.1,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.15,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.2,
+        "risk": 0.0
+      },
+      {
         "coverage": 0.25,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.3,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.35,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.45,
         "risk": 0.0
       },
       {
@@ -239,7 +435,39 @@
         "risk": 0.0
       },
       {
+        "coverage": 0.55,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.65,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.7,
+        "risk": 0.0
+      },
+      {
         "coverage": 0.75,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.85,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.9,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.95,
         "risk": 0.0
       },
       {
@@ -249,7 +477,39 @@
     ],
     "radar_clutter": [
       {
+        "coverage": 0.05,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.1,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.15,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.2,
+        "risk": 0.0
+      },
+      {
         "coverage": 0.25,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.3,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.35,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.45,
         "risk": 0.0
       },
       {
@@ -257,8 +517,40 @@
         "risk": 0.0
       },
       {
+        "coverage": 0.55,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.65,
+        "risk": 0.001538
+      },
+      {
+        "coverage": 0.7,
+        "risk": 0.001429
+      },
+      {
         "coverage": 0.75,
         "risk": 0.001333
+      },
+      {
+        "coverage": 0.8,
+        "risk": 0.00625
+      },
+      {
+        "coverage": 0.85,
+        "risk": 0.008235
+      },
+      {
+        "coverage": 0.9,
+        "risk": 0.012222
+      },
+      {
+        "coverage": 0.95,
+        "risk": 0.022105
       },
       {
         "coverage": 1.0,
@@ -267,7 +559,39 @@
     ],
     "sensor_dropout": [
       {
+        "coverage": 0.05,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.1,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.15,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.2,
+        "risk": 0.0
+      },
+      {
         "coverage": 0.25,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.3,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.35,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.4,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.45,
         "risk": 0.0
       },
       {
@@ -275,8 +599,40 @@
         "risk": 0.0
       },
       {
+        "coverage": 0.55,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.6,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.65,
+        "risk": 0.0
+      },
+      {
+        "coverage": 0.7,
+        "risk": 0.0
+      },
+      {
         "coverage": 0.75,
         "risk": 0.0
+      },
+      {
+        "coverage": 0.8,
+        "risk": 0.00125
+      },
+      {
+        "coverage": 0.85,
+        "risk": 0.003529
+      },
+      {
+        "coverage": 0.9,
+        "risk": 0.01
+      },
+      {
+        "coverage": 0.95,
+        "risk": 0.02
       },
       {
         "coverage": 1.0,
@@ -295,5 +651,5 @@
     "test_base": 9303,
     "train": 9301
   },
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

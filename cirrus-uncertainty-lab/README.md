@@ -33,6 +33,7 @@ All policies receive the same held-out events across nominal, radar-clutter, aco
 - expected calibration error
 - conformal label coverage and average set size
 - risk-coverage curves
+- area under the risk-coverage curve and a three-point review frontier
 - worst-domain summaries
 
 See the [methodology](docs/METHODOLOGY.md), [model card](docs/MODEL_CARD.md) and machine-readable [event schema](schema/event.schema.json).
