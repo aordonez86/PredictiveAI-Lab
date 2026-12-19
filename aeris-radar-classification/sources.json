@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "title": "Radar signatures of drones and birds at K-band and W-band",
+      "publisher": "KTH Royal Institute of Technology",
+      "record": "https://zenodo.org/records/5896641",
+      "doi": "10.5281/zenodo.5896641",
+      "license": "CC BY 4.0",
+      "archive_file": "data_SAAB_SIRS_77GHz_FMCW.npy",
+      "archive_md5": "01d66ba7b1ccc04477a9e69b2813f251",
+      "use_in_committed_results": false,
+      "notes": "Optional validation source. Human-labelled records are excluded from the project scope."
+    },
+    {
+      "title": "Swedish National Data Service catalogue entry",
+      "publisher": "Researchdata.se",
+      "url": "https://researchdata.se/en/catalogue/dataset/2022-37/1",
+      "use_in_committed_results": false,
+      "notes": "Catalogue metadata and license cross-check."
+    }
+  ]
+}
+

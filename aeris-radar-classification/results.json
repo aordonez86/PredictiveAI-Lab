@@ -1,0 +1,90 @@
+{
+  "calibration": {
+    "open_set_distance_threshold": 3.790026,
+    "temperature": 0.25
+  },
+  "evidence": "seeded synthetic IQ fixtures",
+  "limitations": [
+    "All committed measurements use synthetic IQ windows.",
+    "The benchmark does not establish field accuracy or deployment readiness.",
+    "Human-labelled records in the referenced KTH dataset are excluded by design.",
+    "Open-set behavior is evaluated against a controlled synthetic unknown class."
+  ],
+  "policies": {
+    "closed_set_prototype": {
+      "bird_to_drone_false_alert_rate": 0.0,
+      "bird_to_drone_false_alert_rate_ci_95": [
+        0.0,
+        0.017964
+      ],
+      "by_condition": {
+        "clutter_shift": {
+          "samples": 210,
+          "three_way_accuracy": 0.647619
+        },
+        "low_snr": {
+          "samples": 210,
+          "three_way_accuracy": 0.666667
+        },
+        "nominal": {
+          "samples": 210,
+          "three_way_accuracy": 0.666667
+        }
+      },
+      "drone_precision": 1.0,
+      "ece_known": 0.010027,
+      "known_balanced_accuracy": 0.990476,
+      "known_balanced_accuracy_ci_95": [
+        0.975771,
+        0.99629
+      ],
+      "known_coverage": 1.0,
+      "samples": 630,
+      "unknown_rejection_rate": 0.0
+    },
+    "open_set_aeris": {
+      "bird_to_drone_false_alert_rate": 0.0,
+      "bird_to_drone_false_alert_rate_ci_95": [
+        0.0,
+        0.017964
+      ],
+      "by_condition": {
+        "clutter_shift": {
+          "samples": 210,
+          "three_way_accuracy": 0.909524
+        },
+        "low_snr": {
+          "samples": 210,
+          "three_way_accuracy": 0.928571
+        },
+        "nominal": {
+          "samples": 210,
+          "three_way_accuracy": 0.97619
+        }
+      },
+      "drone_precision": 1.0,
+      "ece_known": 0.010027,
+      "known_balanced_accuracy": 0.978571,
+      "known_balanced_accuracy_ci_95": [
+        0.959782,
+        0.988686
+      ],
+      "known_coverage": 0.988095,
+      "samples": 630,
+      "unknown_rejection_rate": 0.857143
+    }
+  },
+  "project": "AERIS",
+  "sample_counts": {
+    "calibration": 630,
+    "test": 630,
+    "train": 630
+  },
+  "scope": "anonymous civil defensive sensing research",
+  "seeds": {
+    "calibration": 9102,
+    "test": 9103,
+    "train": 9101
+  },
+  "version": "1.0.0"
+}
