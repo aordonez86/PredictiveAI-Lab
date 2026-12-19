@@ -25,11 +25,14 @@ The projects are separate tools, not a deployed integrated production system. Fa
 
 ## Civil defensive sensing track
 
-Three bounded research projects study anonymous detection, uncertainty-aware fusion and sensor integrity using fully synthetic evidence:
+Six bounded research projects study anonymous detection, classification, uncertainty-aware fusion and sensor integrity using fully synthetic committed evidence:
 
 | Decision | Project | Evidence |
 | --- | --- | --- |
 | Compare adaptive detection under non-stationary clutter | [SPECTRA](spectra-radar-benchmark/) | Seeded synthetic range-Doppler scenes |
+| Classify radar windows with an explicit unknown state | [AERIS](aeris-radar-classification/) | Seeded synthetic IQ windows; optional KTH validation adapter |
+| Audit acoustic detection without overlapping-window leakage | [SONORA](sonora-acoustic-detection/) | Seeded synthetic audio; optional ITU ARIS group-split adapter |
+| Stress-test multimodal calibration and human abstention | [CIRRUS](cirrus-uncertainty-lab/) | Seeded synthetic score streams across five domains |
 | Combine anonymous event scores with human abstention | [VIGIA Fusion](vigia-sensor-fusion/) | Seeded synthetic multi-sensor events |
 | Detect drift and degradation in sensor-health telemetry | [PULSEGUARD](pulseguard-sensor-health/) | Seeded synthetic maintenance streams |
 
@@ -70,4 +73,7 @@ Select a project below and follow its README to install and reproduce its result
 | [SPECTRA](spectra-radar-benchmark/) | Civil defensive sensing | Synthetic range-Doppler generation, global threshold, CA-CFAR, OS-CFAR and held-out evaluation | Research MVP v1.0 |
 | [VIGIA Fusion](vigia-sensor-fusion/) | Civil defensive sensing | Missingness-aware logistic fusion, calibration, abstention and paired policy evaluation | Research MVP v1.0 |
 | [PULSEGUARD](pulseguard-sensor-health/) | Sensor reliability | EWMA, CUSUM, robust change detection and health-sensor ensemble | Research MVP v1.0 |
+| [AERIS](aeris-radar-classification/) | Civil defensive sensing | Interpretable radar features, temperature calibration, open-set rejection and provenance-checked public-data adapter | Research MVP v1.0 |
+| [SONORA](sonora-acoustic-detection/) | Civil defensive sensing | Acoustic features, source-group splitting, leakage audit and privacy-conscious public-data protocol | Research MVP v1.0 |
+| [CIRRUS](cirrus-uncertainty-lab/) | Civil defensive sensing | Calibrated fusion, split conformal sets, disagreement gating, shift stress tests and risk-coverage analysis | Research MVP v1.0 |
 

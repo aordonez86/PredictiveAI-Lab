@@ -1,0 +1,56 @@
+name: Defensive classification and uncertainty
+
+on:
+  push:
+    paths:
+      - 'aeris-radar-classification/**'
+      - 'sonora-acoustic-detection/**'
+      - 'cirrus-uncertainty-lab/**'
+      - 'docs/DEFENSIVE_SENSING_TRACK.md'
+      - '.github/workflows/defensive-classification.yml'
+  pull_request:
+    paths:
+      - 'aeris-radar-classification/**'
+      - 'sonora-acoustic-detection/**'
+      - 'cirrus-uncertainty-lab/**'
+      - 'docs/DEFENSIVE_SENSING_TRACK.md'
+      - '.github/workflows/defensive-classification.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify AERIS
+        working-directory: aeris-radar-classification
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          python -m json.tool sources.json >/dev/null
+          git diff --exit-code results.json results.md index.html
+
+      - name: Verify SONORA
+        working-directory: sonora-acoustic-detection
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          python -m json.tool sources.json >/dev/null
+          git diff --exit-code results.json results.md index.html
+
+      - name: Verify CIRRUS
+        working-directory: cirrus-uncertainty-lab
+        run: |
+          python -m unittest -v
+          python evaluate.py
+          python -m json.tool sources.json >/dev/null
+          python -m json.tool schema/event.schema.json >/dev/null
+          git diff --exit-code results.json results.md index.html
+
