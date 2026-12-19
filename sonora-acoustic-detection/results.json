@@ -1,0 +1,62 @@
+{
+  "dataset": {
+    "source_groups": 40,
+    "window_duration_assumption_seconds": 1.0,
+    "window_overlap": 0.5,
+    "windows": 720
+  },
+  "evidence": "seeded synthetic overlapping acoustic windows",
+  "group_disjoint_feature_noise_stress": {
+    "average_precision": 0.534935,
+    "balanced_accuracy": 0.537037,
+    "ece": 0.416791,
+    "false_alerts_per_minute": 46.666667,
+    "false_positive_rate": 0.388889,
+    "groups": 6,
+    "recall": 0.462963,
+    "threshold": 0.3,
+    "windows": 108
+  },
+  "group_disjoint_split": {
+    "average_precision": 0.657628,
+    "balanced_accuracy": 0.648148,
+    "calibration_groups": 6,
+    "ece": 0.247773,
+    "false_alerts_per_minute": 84.444444,
+    "false_positive_rate": 0.703704,
+    "groups": 6,
+    "groups_shared_between_partitions": 0,
+    "recall": 1.0,
+    "test_groups": 6,
+    "threshold": 0.3,
+    "train_groups": 28,
+    "valid_for_model_selection": true,
+    "windows": 108
+  },
+  "leaky_random_window_split": {
+    "average_precision": 0.995063,
+    "balanced_accuracy": 0.972458,
+    "ece": 0.035467,
+    "false_alerts_per_minute": 4.324324,
+    "false_positive_rate": 0.036036,
+    "groups": 40,
+    "groups_shared_between_train_and_test": 40,
+    "recall": 0.980952,
+    "threshold": 0.54,
+    "valid_for_model_selection": false,
+    "windows": 216
+  },
+  "limitations": [
+    "All committed audio-derived features come from synthetic waveforms.",
+    "The public ITU ARIS corpus has not been executed for committed results.",
+    "False alerts per minute assume consecutive one-second windows with 50 percent overlap.",
+    "Feature-noise stress is a controlled perturbation, not a recording environment."
+  ],
+  "project": "SONORA",
+  "seeds": {
+    "dataset": 9201,
+    "split": 9202,
+    "stress": 9203
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "title": "ITU ARIS Lab Acoustic Drone Dataset",
+      "publisher": "Istanbul Technical University ARIS Lab",
+      "dataset": "https://huggingface.co/datasets/imm61/itu-aris-lab-acoustic-drone-dataset",
+      "doi": "10.5281/zenodo.22682339",
+      "license": "CC BY 4.0",
+      "reported_segments": 5491,
+      "reported_format": "one-second mono WAV, 22050 Hz, 16-bit PCM",
+      "use_in_committed_results": false,
+      "notes": "The publisher provides source-interval groups and interval-disjoint/temporal splits. Fifty-percent overlap makes random segment splitting invalid."
+    }
+  ]
+}
+
