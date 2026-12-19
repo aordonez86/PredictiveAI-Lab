@@ -1,6 +1,7 @@
 name: Defensive classification and uncertainty
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'aeris-radar-classification/**'
