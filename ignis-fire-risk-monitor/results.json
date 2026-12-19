@@ -1,0 +1,98 @@
+{
+  "project": "IGNIS",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "seed": 20261219,
+  "dataset": {
+    "observations": 413,
+    "positive_review_labels": 96,
+    "synthetic_sites": 3,
+    "train": {
+      "days": "0-53",
+      "rows": 241
+    },
+    "validation": {
+      "days": "54-71",
+      "rows": 77
+    },
+    "test": {
+      "days": "72-89",
+      "rows": 95
+    }
+  },
+  "model": {
+    "type": "L2-regularized logistic regression implemented with the Python standard library",
+    "threshold_selected_on_validation": 0.1,
+    "features": [
+      "confidence",
+      "brightness",
+      "log_frp",
+      "infrastructure_proximity",
+      "recent_cluster_density",
+      "historical_recurrence"
+    ],
+    "coefficients": [
+      {
+        "feature": "confidence",
+        "standardized_coefficient": -0.215312
+      },
+      {
+        "feature": "brightness",
+        "standardized_coefficient": 1.878499
+      },
+      {
+        "feature": "log_frp",
+        "standardized_coefficient": 1.35524
+      },
+      {
+        "feature": "infrastructure_proximity",
+        "standardized_coefficient": 0.50965
+      },
+      {
+        "feature": "recent_cluster_density",
+        "standardized_coefficient": 0.71849
+      },
+      {
+        "feature": "historical_recurrence",
+        "standardized_coefficient": -1.093364
+      }
+    ]
+  },
+  "test_metrics": {
+    "temporal_model": {
+      "tp": 32,
+      "fp": 1,
+      "tn": 62,
+      "fn": 0,
+      "precision": 0.969697,
+      "recall": 1.0,
+      "f1": 0.984615,
+      "false_positive_rate": 0.015873,
+      "brier_score": 0.017731
+    },
+    "confidence_proximity_baseline": {
+      "tp": 32,
+      "fp": 33,
+      "tn": 30,
+      "fn": 0,
+      "precision": 0.492308,
+      "recall": 1.0,
+      "f1": 0.659794,
+      "false_positive_rate": 0.52381,
+      "brier_score": 0.347368
+    }
+  },
+  "data_contract": {
+    "committed_benchmark": "synthetic only",
+    "temporal_features": "past observations only",
+    "external_fetch": false,
+    "nasa_firms_adapter": "local authorized CSV normalization only; excluded from benchmark metrics"
+  },
+  "limitations": [
+    "All benchmark observations, labels and infrastructure sites are synthetic.",
+    "Active-fire observations are thermal-anomaly evidence and do not by themselves confirm a wildfire.",
+    "The model is not calibrated or validated for operational alerting.",
+    "The benchmark omits weather, fuels, terrain, cloud, sensor-specific uncertainty and incident verification.",
+    "Human verification remains required before any protective action."
+  ]
+}

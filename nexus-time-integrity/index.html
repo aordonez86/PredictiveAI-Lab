@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXUS · Time Integrity</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080b0d; --panel:#10161a; --line:#2a353b; --ink:#e9f0ed; --muted:#91a09a; --accent:#6ee7b7; --base:#7f8c8d; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    main { width:min(1080px,calc(100% - 32px)); margin:0 auto; padding:56px 0 72px; }
+    header { border-top:1px solid var(--accent); padding-top:18px; margin-bottom:42px; }
+    h1,h2,p { margin-top:0; } h1 { font-size:clamp(2rem,6vw,4.8rem); letter-spacing:-.07em; margin-bottom:8px; }
+    h2 { font-size:1rem; letter-spacing:.08em; text-transform:uppercase; margin:36px 0 14px; }
+    .eyebrow,.muted { color:var(--muted); } .eyebrow { letter-spacing:.14em; text-transform:uppercase; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
+    .metric { padding:18px; border-right:1px solid var(--line); } .metric:last-child { border:0; }
+    .metric b { display:block; font-size:1.65rem; color:var(--accent); } .metric span { color:var(--muted); font-size:.78rem; }
+    .bars { border:1px solid var(--line); padding:20px; } .bar-row { display:grid; grid-template-columns:150px 1fr 64px; gap:12px; align-items:center; margin:12px 0; }
+    .track { height:12px; background:#182126; } .fill { height:100%; background:var(--accent); } .fill.base { background:var(--base); }
+    table { width:100%; border-collapse:collapse; } th,td { padding:12px 10px; text-align:left; border-bottom:1px solid var(--line); } th { color:var(--muted); font-weight:500; }
+    .notice { border-left:2px solid #eab308; padding:12px 16px; color:#e5d99a; background:#15150d; }
+    ul { padding-left:20px; } footer { margin-top:48px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); }
+    @media(max-width:760px) { .metrics { grid-template-columns:1fr 1fr; } .metric:nth-child(2) { border-right:0; } .metric:nth-child(-n+2) { border-bottom:1px solid var(--line); } .bar-row { grid-template-columns:1fr; } .table-wrap { overflow:auto; } }
+  </style>
+</head>
+<body><main>
+  <header><div class="eyebrow">Civil sensor resilience · synthetic benchmark</div><h1>NEXUS</h1><p class="muted">Robust clock-integrity monitoring with transparent evidence boundaries.</p></header>
+  <p class="notice"><strong>SYNTHETIC EVIDENCE.</strong> The benchmark does not establish performance on deployed sensors.</p>
+  <section class="metrics" aria-label="Benchmark summary">
+    <div class="metric"><b>2600</b><span>OBSERVATIONS</span></div>
+    <div class="metric"><b>5</b><span>SCENARIOS</span></div>
+    <div class="metric"><b>97.1%</b><span>ROBUST RECALL</span></div>
+    <div class="metric"><b>0.0%</b><span>ROBUST FALSE-POSITIVE RATE</span></div>
+  </section>
+  <h2>Aggregate detection recall</h2>
+  <div class="bars" role="img" aria-label="Robust monitor recall 97.1%; fixed-offset baseline recall 67.1%">
+    <div class="bar-row"><span>Robust monitor</span><div class="track"><div class="fill" style="width:97.066%"></div></div><b>97.1%</b></div>
+    <div class="bar-row"><span>Fixed offset</span><div class="track"><div class="fill base" style="width:67.136%"></div></div><b>67.1%</b></div>
+  </div>
+  <h2>Scenario audit</h2><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Fault observations</th><th>Robust recall</th><th>Baseline recall</th><th>Delay</th></tr></thead><tbody><tr><td>nominal</td><td>0</td><td>100.0%</td><td>100.0%</td><td>—</td></tr><tr><td>drift</td><td>280</td><td>91.1%</td><td>0.0%</td><td>25</td></tr><tr><td>jump</td><td>280</td><td>100.0%</td><td>100.0%</td><td>0</td></tr><tr><td>replay</td><td>12</td><td>100.0%</td><td>100.0%</td><td>0</td></tr><tr><td>reference_degradation</td><td>280</td><td>100.0%</td><td>100.0%</td><td>0</td></tr></tbody></table></div>
+  <h2>Interpretation boundary</h2><ul><li>All clocks, faults and references are synthetic.</li><li>The monitor detects inconsistency and does not identify a physical cause or actor.</li><li>Thresholds require prospective calibration for each civil sensor network.</li><li>Three references in the fixture are an experimental assumption, not a deployment requirement.</li></ul>
+  <footer>Version 1.0.0 · seed 20261219 · generated from committed code</footer>
+</main></body></html>

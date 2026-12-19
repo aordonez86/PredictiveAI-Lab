@@ -1,0 +1,155 @@
+{
+  "project": "ORBITA",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "summary": {
+    "frames": 2128,
+    "sessions": 56,
+    "monitor": {
+      "tp": 320,
+      "fp": 0,
+      "tn": 1808,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "schema_baseline": {
+      "tp": 64,
+      "fp": 0,
+      "tn": 1808,
+      "fn": 256,
+      "precision": 1.0,
+      "recall": 0.2,
+      "false_positive_rate": 0.0
+    },
+    "low_signal_unknown_rate": 1.0,
+    "retained_sessions_at_end": 1
+  },
+  "scenario_results": [
+    {
+      "scenario": "altitude_rate",
+      "frames": 304,
+      "fault_frames": 64,
+      "review_frames": 64,
+      "unknown_frames": 0,
+      "integrity_metrics": {
+        "tp": 64,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    {
+      "scenario": "impossible_motion",
+      "frames": 304,
+      "fault_frames": 64,
+      "review_frames": 64,
+      "unknown_frames": 0,
+      "integrity_metrics": {
+        "tp": 64,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    {
+      "scenario": "low_signal",
+      "frames": 304,
+      "fault_frames": 64,
+      "review_frames": 0,
+      "unknown_frames": 64,
+      "integrity_metrics": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 304,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    {
+      "scenario": "missing_field",
+      "frames": 304,
+      "fault_frames": 64,
+      "review_frames": 64,
+      "unknown_frames": 0,
+      "integrity_metrics": {
+        "tp": 64,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    {
+      "scenario": "normal",
+      "frames": 304,
+      "fault_frames": 0,
+      "review_frames": 0,
+      "unknown_frames": 0,
+      "integrity_metrics": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 304,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    {
+      "scenario": "replay",
+      "frames": 304,
+      "fault_frames": 64,
+      "review_frames": 64,
+      "unknown_frames": 0,
+      "integrity_metrics": {
+        "tp": 64,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      }
+    },
+    {
+      "scenario": "stale_time",
+      "frames": 304,
+      "fault_frames": 64,
+      "review_frames": 64,
+      "unknown_frames": 0,
+      "integrity_metrics": {
+        "tp": 64,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      }
+    }
+  ],
+  "privacy_contract": {
+    "retention": "one latest frame per ephemeral synthetic session",
+    "ttl_seconds": 15.0,
+    "persistent_trajectory": false,
+    "control_station_location_collected": false
+  },
+  "limitations": [
+    "The message contract is a minimized research envelope and is not a legal conformance test.",
+    "All identifiers, positions and faults are synthetic.",
+    "Thresholds illustrate integrity checks and require aircraft-specific validation.",
+    "The project does not receive radio signals, locate operators or retain trajectories."
+  ]
+}

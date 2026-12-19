@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ignis/firms-normalized.schema.json",
+  "title": "IGNIS normalized FIRMS record",
+  "type": "object",
+  "required": ["latitude_deg", "longitude_deg", "acquired_at_utc", "brightness_k", "frp_mw", "confidence_raw", "confidence_category", "confidence_pct", "satellite", "instrument", "evidence_label"],
+  "properties": {
+    "latitude_deg": {"type": "number", "minimum": -90, "maximum": 90},
+    "longitude_deg": {"type": "number", "minimum": -180, "maximum": 180},
+    "acquired_at_utc": {"type": "string"},
+    "brightness_k": {"type": "number"},
+    "frp_mw": {"type": "number", "minimum": 0},
+    "confidence_raw": {"type": "string"},
+    "confidence_category": {"type": ["string", "null"], "enum": ["low", "nominal", "high", null]},
+    "confidence_pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "satellite": {"type": "string"},
+    "instrument": {"type": "string"},
+    "evidence_label": {"const": "public_nasa_firms"}
+  }
+}

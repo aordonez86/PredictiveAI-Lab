@@ -1,0 +1,12 @@
+{
+  "evidence_label": "synthetic",
+  "seed": 20261219,
+  "days": 90,
+  "split": {
+    "train_days": [0, 53],
+    "validation_days": [54, 71],
+    "test_days": [72, 89]
+  },
+  "feature_history_days": 30,
+  "external_network_fetch": false
+}

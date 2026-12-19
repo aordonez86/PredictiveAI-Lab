@@ -1,0 +1,8 @@
+{
+  "evidence_label": "synthetic",
+  "seed": 20261219,
+  "samples_per_scenario": 520,
+  "fault_start_sample": 240,
+  "reference_count": 3,
+  "scenarios": ["nominal", "drift", "jump", "replay", "reference_degradation"]
+}

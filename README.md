@@ -52,6 +52,18 @@ Three bounded projects cover cryptographic visibility, evidence integrity and en
 
 The track separates standards-based checks from experimental diagnostics and makes no operational certification claim. See the [shared scope and architecture](docs/CRYPTOGRAPHY_TRACK.md).
 
+## Civil resilience and integrity track
+
+Three bounded projects strengthen timing, message and environmental evidence for accountable civil decisions:
+
+| Decision | Project | Evidence |
+| --- | --- | --- |
+| Detect drift, jumps, replay and reference disagreement in sensor clocks | [NEXUS](nexus-time-integrity/) | Seeded synthetic clocks and three-reference consensus |
+| Validate minimized Remote ID-like messages under strict retention | [ORBITA](orbita-remote-id-integrity/) | Seeded synthetic frames, explicit unknown state and one-frame TTL |
+| Prioritize active-fire observations for human review | [IGNIS](ignis-fire-risk-monitor/) | Chronological synthetic benchmark and optional local NASA FIRMS adapter |
+
+The projects use synthetic committed benchmarks and produce decision-support evidence only. They do not receive live signals, persist trajectories, confirm incidents or automate emergency response. See the [shared scope and architecture](docs/CIVIL_RESILIENCE_TRACK.md).
+
 ## Getting started
 
 Select a project below and follow its README to install and reproduce its results. Source datasets retain their original terms; see each project for licensing and access details.
@@ -93,4 +105,7 @@ Select a project below and follow its README to install and reproduce its result
 | [CIPHERMAP](ciphermap-pqc-inventory/) | Defensive cryptography | Declared cryptographic inventory, post-quantum transition mapping, explainable prioritization and seeded effort uncertainty | Research MVP v1.0 |
 | [VESTA](vesta-integrity-log/) | Defensive cryptography | Canonical event hashing, Merkle inclusion and consistency proofs, Ed25519 checkpoints and key rotation | Research MVP v1.0 |
 | [ENTROPY WATCH](entropy-watch/) | Defensive cryptography | Streaming repetition and adaptive-proportion tests, bias diagnostics and restart-prefix audit | Research MVP v1.0 |
+| [NEXUS](nexus-time-integrity/) | Civil sensor resilience | Three-reference consensus, robust affine clock estimation, drift, jump and replay detection | Research MVP v1.0 |
+| [ORBITA](orbita-remote-id-integrity/) | Civil airspace integrity | Minimized message validation, temporal and motion consistency, explicit unknown state and TTL retention | Research MVP v1.0 |
+| [IGNIS](ignis-fire-risk-monitor/) | Civil fire-risk screening | Past-only temporal features, chronological validation, logistic prioritization and local NASA FIRMS adapter | Research MVP v1.0 |
 

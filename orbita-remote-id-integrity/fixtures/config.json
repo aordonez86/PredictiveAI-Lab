@@ -1,0 +1,9 @@
+{
+  "evidence_label": "synthetic",
+  "seed": 20261219,
+  "sessions_per_scenario": 8,
+  "frames_per_session": 38,
+  "retention_seconds": 15,
+  "persistent_trajectory": false,
+  "scenarios": ["normal", "missing_field", "stale_time", "replay", "impossible_motion", "altitude_rate", "low_signal"]
+}

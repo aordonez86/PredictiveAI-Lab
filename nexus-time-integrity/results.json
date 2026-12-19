@@ -1,0 +1,157 @@
+{
+  "project": "NEXUS",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "seed": 20261219,
+  "scenario_results": [
+    {
+      "scenario": "nominal",
+      "samples": 520,
+      "fault_samples": 0,
+      "robust": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 520,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": null,
+        "attribution_accuracy": 1.0,
+        "accepted_time_mae_ms": 1.293866
+      },
+      "fixed_offset_baseline": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 520,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": null
+      }
+    },
+    {
+      "scenario": "drift",
+      "samples": 520,
+      "fault_samples": 280,
+      "robust": {
+        "tp": 255,
+        "fp": 0,
+        "tn": 240,
+        "fn": 25,
+        "precision": 1.0,
+        "recall": 0.910714,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": 25,
+        "attribution_accuracy": 1.0,
+        "accepted_time_mae_ms": 1.415137
+      },
+      "fixed_offset_baseline": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 240,
+        "fn": 280,
+        "precision": 1.0,
+        "recall": 0.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": null
+      }
+    },
+    {
+      "scenario": "jump",
+      "samples": 520,
+      "fault_samples": 280,
+      "robust": {
+        "tp": 280,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": 0,
+        "attribution_accuracy": 1.0,
+        "accepted_time_mae_ms": 1.45461
+      },
+      "fixed_offset_baseline": {
+        "tp": 280,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": 0
+      }
+    },
+    {
+      "scenario": "replay",
+      "samples": 520,
+      "fault_samples": 12,
+      "robust": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 508,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": 0,
+        "attribution_accuracy": 1.0,
+        "accepted_time_mae_ms": 1.377771
+      },
+      "fixed_offset_baseline": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 508,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": 0
+      }
+    },
+    {
+      "scenario": "reference_degradation",
+      "samples": 520,
+      "fault_samples": 280,
+      "robust": {
+        "tp": 280,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": 0,
+        "attribution_accuracy": 1.0,
+        "accepted_time_mae_ms": 1.403976
+      },
+      "fixed_offset_baseline": {
+        "tp": 280,
+        "fp": 0,
+        "tn": 240,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "detection_delay_samples": 0
+      }
+    }
+  ],
+  "summary": {
+    "scenarios": 5,
+    "samples": 2600,
+    "robust_recall": 0.970657,
+    "baseline_recall": 0.671362,
+    "robust_false_positive_rate": 0.0,
+    "baseline_false_positive_rate": 0.0
+  },
+  "limitations": [
+    "All clocks, faults and references are synthetic.",
+    "The monitor detects inconsistency and does not identify a physical cause or actor.",
+    "Thresholds require prospective calibration for each civil sensor network.",
+    "Three references in the fixture are an experimental assumption, not a deployment requirement."
+  ]
+}

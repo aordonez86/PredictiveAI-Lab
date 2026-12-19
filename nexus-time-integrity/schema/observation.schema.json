@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nexus/observation.schema.json",
+  "title": "NEXUS synthetic time observation",
+  "type": "object",
+  "required": ["scenario", "sensor_id", "sequence", "source_time_s", "received_time_s", "references_s", "fault_kind", "fault_active", "evidence_label"],
+  "properties": {
+    "scenario": {"enum": ["nominal", "drift", "jump", "replay", "reference_degradation"]},
+    "sensor_id": {"type": "string", "minLength": 1},
+    "sequence": {"type": "integer"},
+    "source_time_s": {"type": "number"},
+    "received_time_s": {"type": "number"},
+    "references_s": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "fault_kind": {"type": "string"},
+    "fault_active": {"type": "boolean"},
+    "evidence_label": {"const": "synthetic"}
+  }
+}

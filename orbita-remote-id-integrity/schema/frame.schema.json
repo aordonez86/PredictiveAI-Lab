@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/orbita/frame.schema.json",
+  "title": "ORBITA minimized synthetic message",
+  "type": "object",
+  "required": ["scenario", "session_id", "sequence", "received_at_s", "time_mark_s", "latitude_deg", "longitude_deg", "altitude_m", "speed_mps", "heading_deg", "emergency_status", "signal_quality_dbm", "fault_kind", "fault_active", "evidence_label"],
+  "properties": {
+    "scenario": {"type": "string"},
+    "session_id": {"type": "string", "minLength": 1},
+    "sequence": {"type": "integer", "minimum": 0},
+    "received_at_s": {"type": "number"},
+    "time_mark_s": {"type": "number"},
+    "latitude_deg": {"type": "number", "minimum": -90, "maximum": 90},
+    "longitude_deg": {"type": "number", "minimum": -180, "maximum": 180},
+    "altitude_m": {"type": "number"},
+    "speed_mps": {"type": "number", "minimum": 0},
+    "heading_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+    "emergency_status": {"enum": ["none", "declared"]},
+    "signal_quality_dbm": {"type": "number"},
+    "fault_kind": {"type": "string"},
+    "fault_active": {"type": "boolean"},
+    "evidence_label": {"const": "synthetic"}
+  }
+}

@@ -1,0 +1,64 @@
+name: Civil resilience and integrity
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'nexus-time-integrity/**'
+      - 'orbita-remote-id-integrity/**'
+      - 'ignis-fire-risk-monitor/**'
+      - 'docs/CIVIL_RESILIENCE_TRACK.md'
+      - '.github/workflows/civil-resilience.yml'
+  pull_request:
+    paths:
+      - 'nexus-time-integrity/**'
+      - 'orbita-remote-id-integrity/**'
+      - 'ignis-fire-risk-monitor/**'
+      - 'docs/CIVIL_RESILIENCE_TRACK.md'
+      - '.github/workflows/civil-resilience.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify NEXUS
+        working-directory: nexus-time-integrity
+        run: |
+          python -m unittest discover -p 'test_*.py' -v
+          python -m compileall -q .
+          python evaluate.py
+          python -m json.tool fixtures/config.json >/dev/null
+          python -m json.tool schema/observation.schema.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          git diff --exit-code results.json results.md index.html
+
+      - name: Verify ORBITA
+        working-directory: orbita-remote-id-integrity
+        run: |
+          python -m unittest discover -p 'test_*.py' -v
+          python -m compileall -q .
+          python evaluate.py
+          python -m json.tool fixtures/config.json >/dev/null
+          python -m json.tool schema/frame.schema.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          git diff --exit-code results.json results.md index.html
+
+      - name: Verify IGNIS
+        working-directory: ignis-fire-risk-monitor
+        run: |
+          python -m unittest discover -p 'test_*.py' -v
+          python -m compileall -q .
+          python evaluate.py
+          python -m json.tool fixtures/config.json >/dev/null
+          python -m json.tool schema/firms-normalized.schema.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          git diff --exit-code results.json results.md index.html

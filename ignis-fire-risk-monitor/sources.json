@@ -1,0 +1,20 @@
+[
+  {
+    "title": "NASA FIRMS Frequently Asked Questions",
+    "url": "https://www.earthdata.nasa.gov/data/tools/firms/faq",
+    "publisher": "NASA Earthdata",
+    "use": "Active-fire and thermal-anomaly interpretation, delivery and latency context"
+  },
+  {
+    "title": "NASA FIRMS Data Download",
+    "url": "https://firms.modaps.eosdis.nasa.gov/download/",
+    "publisher": "NASA",
+    "use": "Authorized source for user-supplied active-fire CSV exports"
+  },
+  {
+    "title": "NASA FIRMS Fire Information for Resource Management System",
+    "url": "https://www.earthdata.nasa.gov/data/tools/firms",
+    "publisher": "NASA Earthdata",
+    "use": "Service scope and product context"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "title": "NIST SP 800-82 Rev. 3 — Guide to Operational Technology Security",
+    "url": "https://doi.org/10.6028/NIST.SP.800-82r3",
+    "publisher": "National Institute of Standards and Technology",
+    "published": "2023-09",
+    "use": "OT clock synchronization, multiple time sources and event correlation"
+  },
+  {
+    "title": "NIST IR 8323 Rev. 1 — Foundational PNT Profile",
+    "url": "https://doi.org/10.6028/NIST.IR.8323r1",
+    "publisher": "National Institute of Standards and Technology",
+    "published": "2023-01",
+    "use": "Risk-informed resilience to PNT disruption and manipulation"
+  },
+  {
+    "title": "Time Synchronization of IEEE P1451 Standard-Based Sensor Networks",
+    "url": "https://www.nist.gov/news-events/news/2021/12/nist-researchers-collaborate-internationally-time-synchronization-approach",
+    "publisher": "National Institute of Standards and Technology",
+    "published": "2021-12",
+    "use": "Sensor-network synchronization context"
+  }
+]

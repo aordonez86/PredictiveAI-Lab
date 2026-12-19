@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Remote Identification of Drones",
+    "url": "https://www.faa.gov/uas/getting_started/remote_id",
+    "publisher": "Federal Aviation Administration",
+    "use": "Remote ID purpose, broadcast modes and message context"
+  },
+  {
+    "title": "14 CFR Part 89 Remote Identification message elements",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap11_section_4.html",
+    "publisher": "Federal Aviation Administration",
+    "use": "Identifier, position, velocity, time mark and emergency-status fields"
+  },
+  {
+    "title": "RAC 100 — Operación de Sistemas de Aeronaves no Tripuladas UAS, Enmienda 2",
+    "url": "https://aeropuertocali.aerocivil.gov.co/documentos/1633/rac-2025/",
+    "publisher": "Unidad Administrativa Especial de Aeronáutica Civil de Colombia",
+    "published": "2026-06-09",
+    "use": "Current Colombian UAS operational context; not used as a US Remote ID equivalence claim"
+  }
+]
