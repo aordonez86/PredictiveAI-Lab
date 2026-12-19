@@ -4,6 +4,42 @@
     "temperature": 0.25
   },
   "evidence": "seeded synthetic IQ fixtures",
+  "held_out_seed_stability": {
+    "fixed_training_and_calibration": true,
+    "metrics": {
+      "bird_to_drone_false_alert_rate": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "minimum": 0.0,
+        "standard_deviation": 0.0
+      },
+      "known_balanced_accuracy": {
+        "maximum": 0.978571,
+        "mean": 0.969048,
+        "minimum": 0.964286,
+        "standard_deviation": 0.005216
+      },
+      "known_coverage": {
+        "maximum": 0.988095,
+        "mean": 0.976667,
+        "minimum": 0.971429,
+        "standard_deviation": 0.006801
+      },
+      "unknown_rejection_rate": {
+        "maximum": 0.914286,
+        "mean": 0.864762,
+        "minimum": 0.8,
+        "standard_deviation": 0.037326
+      }
+    },
+    "test_seeds": [
+      9103,
+      9104,
+      9105,
+      9106,
+      9107
+    ]
+  },
   "limitations": [
     "All committed measurements use synthetic IQ windows.",
     "The benchmark does not establish field accuracy or deployment readiness.",
@@ -86,5 +122,5 @@
     "test": 9103,
     "train": 9101
   },
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

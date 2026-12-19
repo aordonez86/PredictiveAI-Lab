@@ -349,22 +349,70 @@ def evaluate_policy(
     }
 
 
+def _stability_summary(values: Sequence[float]) -> dict[str, float]:
+    mean = sum(values) / len(values)
+    standard_deviation = math.sqrt(
+        sum((value - mean) ** 2 for value in values) / len(values)
+    )
+    return {
+        "mean": round(mean, 6),
+        "standard_deviation": round(standard_deviation, 6),
+        "minimum": round(min(values), 6),
+        "maximum": round(max(values), 6),
+    }
+
+
 def run_benchmark(
     *,
     train_seed: int = 9101,
     calibration_seed: int = 9102,
     test_seed: int = 9103,
     samples_per_class_condition: int = 70,
+    stability_test_seeds: int = 5,
 ) -> dict[str, object]:
+    if stability_test_seeds <= 0:
+        raise ValueError("stability_test_seeds must be positive")
     train = generate_dataset(train_seed, samples_per_class_condition=samples_per_class_condition)
     calibration = generate_dataset(calibration_seed, samples_per_class_condition=samples_per_class_condition)
     test = generate_dataset(test_seed, samples_per_class_condition=samples_per_class_condition)
     model = fit_model(train)
     temperature = calibrate_temperature(model, calibration)
     threshold = calibrate_rejection_threshold(model, calibration)
+    closed_metrics = evaluate_policy(
+        model,
+        test,
+        rejection_threshold=None,
+        temperature=temperature,
+    )
+    open_metrics = evaluate_policy(
+        model,
+        test,
+        rejection_threshold=threshold,
+        temperature=temperature,
+    )
+    stability_metrics = [open_metrics]
+    for offset in range(1, stability_test_seeds):
+        replicate = generate_dataset(
+            test_seed + offset,
+            samples_per_class_condition=samples_per_class_condition,
+        )
+        stability_metrics.append(
+            evaluate_policy(
+                model,
+                replicate,
+                rejection_threshold=threshold,
+                temperature=temperature,
+            )
+        )
+    stability_fields = (
+        "known_balanced_accuracy",
+        "bird_to_drone_false_alert_rate",
+        "unknown_rejection_rate",
+        "known_coverage",
+    )
     return {
         "project": "AERIS",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "evidence": "seeded synthetic IQ fixtures",
         "scope": "anonymous civil defensive sensing research",
         "seeds": {"train": train_seed, "calibration": calibration_seed, "test": test_seed},
@@ -378,18 +426,18 @@ def run_benchmark(
             "open_set_distance_threshold": round(threshold, 6),
         },
         "policies": {
-            "closed_set_prototype": evaluate_policy(
-                model,
-                test,
-                rejection_threshold=None,
-                temperature=temperature,
-            ),
-            "open_set_aeris": evaluate_policy(
-                model,
-                test,
-                rejection_threshold=threshold,
-                temperature=temperature,
-            ),
+            "closed_set_prototype": closed_metrics,
+            "open_set_aeris": open_metrics,
+        },
+        "held_out_seed_stability": {
+            "test_seeds": [test_seed + offset for offset in range(stability_test_seeds)],
+            "fixed_training_and_calibration": True,
+            "metrics": {
+                field: _stability_summary(
+                    [float(metrics[field]) for metrics in stability_metrics]
+                )
+                for field in stability_fields
+            },
         },
         "limitations": [
             "All committed measurements use synthetic IQ windows.",

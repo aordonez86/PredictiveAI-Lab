@@ -26,15 +26,28 @@ def markdown_report(results: dict[str, object]) -> str:
             f"| {percentage(metrics['unknown_rejection_rate'])} "
             f"| {percentage(metrics['known_coverage'])} | {metrics['ece_known']:.3f} |"
         )
+    stability = results["held_out_seed_stability"]["metrics"]
+    stability_rows = [
+        f"| {name.replace('_', ' ').title()} | {percentage(values['mean'])} | {percentage(values['minimum'])}–{percentage(values['maximum'])} | {percentage(values['standard_deviation'])} |"
+        for name, values in stability.items()
+    ]
     return "\n".join(
         [
-            "# AERIS 1.0 benchmark",
+            f"# AERIS {results['version']} benchmark",
             "",
             "> Evidence: seeded synthetic IQ fixtures. These measurements are not field results.",
             "",
             "| Policy | Known accuracy | Bird→drone false alerts | Unknown rejection | Known coverage | ECE |",
             "| --- | ---: | ---: | ---: | ---: | ---: |",
             *rows,
+            "",
+            "## Held-out seed sensitivity",
+            "",
+            "| Metric | Mean | Range | Population SD |",
+            "| --- | ---: | ---: | ---: |",
+            *stability_rows,
+            "",
+            "Training and calibration remain fixed while five independently seeded synthetic test sets vary.",
             "",
             "The classifier, temperature, and open-set threshold use independent training and calibration seeds. The test seed is untouched until final evaluation.",
             "",
@@ -50,6 +63,7 @@ def dashboard(results: dict[str, object]) -> str:
     policies = results["policies"]
     aeris = policies["open_set_aeris"]
     baseline = policies["closed_set_prototype"]
+    stability = results["held_out_seed_stability"]["metrics"]["unknown_rejection_rate"]
     condition_rows = "".join(
         f"<tr><td>{html.escape(name.replace('_', ' '))}</td><td>{percentage(values['three_way_accuracy'])}</td><td>{values['samples']}</td></tr>"
         for name, values in aeris["by_condition"].items()
@@ -67,10 +81,11 @@ def dashboard(results: dict[str, object]) -> str:
 <div class="metric"><span class="muted">Bird→drone alerts</span><span class="value">{percentage(aeris['bird_to_drone_false_alert_rate'])}</span></div>
 <div class="metric"><span class="muted">Known coverage</span><span class="value">{percentage(aeris['known_coverage'])}</span></div>
 </div></section>
+<section><h2>Seed sensitivity</h2><p>Across five independent synthetic test seeds, unknown rejection ranges from {percentage(stability['minimum'])} to {percentage(stability['maximum'])}. Training and calibration remain fixed.</p></section>
 <section><h2>Why rejection matters</h2><p>The closed-set comparator rejects {percentage(baseline['unknown_rejection_rate'])} of controlled unknowns. AERIS rejects {percentage(aeris['unknown_rejection_rate'])} while retaining {percentage(aeris['known_coverage'])} coverage on known classes.</p></section>
 <section><h2>Stress conditions</h2><table><thead><tr><th>Condition</th><th>Three-way accuracy</th><th>Samples</th></tr></thead><tbody>{condition_rows}</tbody></table></section>
 <section><h2>Evidence boundary</h2><p class="notice">Every number above comes from seeded synthetic IQ windows. No physical sensor or public corpus was executed in this repository. The KTH adapter is a documented future validation path.</p></section>
-<footer class="muted">AERIS 1.0 · human review remains authoritative</footer>
+<footer class="muted">AERIS 1.1 · human review remains authoritative</footer>
 </main></body></html>"""
 
 

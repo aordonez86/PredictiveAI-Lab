@@ -28,6 +28,7 @@ The evaluator deterministically regenerates `results.json`, `results.md` and `in
 - Temperature calibration and distance-based open-set rejection.
 - Identical held-out observations for both policies.
 - Wilson intervals for the principal binomial rates.
+- Five independently seeded held-out test sets with fixed training and calibration.
 
 See [methodology](docs/METHODOLOGY.md) and the machine-readable [source register](sources.json).
 

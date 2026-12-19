@@ -43,6 +43,12 @@ class AerisTests(unittest.TestCase):
             for key in ("known_balanced_accuracy", "unknown_rejection_rate", "known_coverage", "drone_precision"):
                 self.assertGreaterEqual(policy[key], 0.0)
                 self.assertLessEqual(policy[key], 1.0)
+        stability = first["held_out_seed_stability"]
+        self.assertEqual(len(stability["test_seeds"]), 5)
+        self.assertLessEqual(
+            stability["metrics"]["unknown_rejection_rate"]["minimum"],
+            stability["metrics"]["unknown_rejection_rate"]["maximum"],
+        )
 
     def test_human_records_are_removed(self):
         records = [{"label": "drone"}, {"label": "human"}, {"label": "bird"}, {"label": "reflector"}]
