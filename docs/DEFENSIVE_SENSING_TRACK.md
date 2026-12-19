@@ -43,6 +43,8 @@ AERIS and SONORA include optional adapters for primary public datasets. The arch
 
 CIRRUS currently consumes independent synthetic score streams. Connecting AERIS and SONORA requires group-aligned out-of-fold scores so that fusion cannot see evidence derived from its evaluation partition.
 
+The [track integrity gate](../defensive-sensing-validation/) verifies synthetic-evidence labels, partition-seed separation, SONORA source-group separation, bounded decision metrics and the anonymous CIRRUS schema on every relevant push.
+
 ## Maturity
 
 These modules are research MVPs. They demonstrate testable signal-processing, classification, calibration, fusion and reliability concepts. They have not been tested with physical sensors or at civil infrastructure sites. A future pilot would require lawful data governance, independent annotation, site-separated testing, shadow-mode operation and accountable human procedures.

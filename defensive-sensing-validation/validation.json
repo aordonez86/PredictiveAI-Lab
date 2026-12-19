@@ -1,0 +1,68 @@
+{
+  "boundary": "civil preventive detection, robustness, reliability and accountable human review",
+  "contracts": {
+    "cirrus_anonymous_schema": "verified",
+    "new_project_seed_separation": "verified",
+    "sonora_group_separation": "verified",
+    "synthetic_evidence_labels": "verified"
+  },
+  "projects": [
+    {
+      "dashboard_bytes": 2841,
+      "directory": "spectra-radar-benchmark",
+      "evidence": "fully synthetic range-Doppler power scenes",
+      "project": "SPECTRA",
+      "results_bytes": 1813,
+      "status": "verified",
+      "version": 1
+    },
+    {
+      "dashboard_bytes": 3120,
+      "directory": "aeris-radar-classification",
+      "evidence": "seeded synthetic IQ fixtures",
+      "project": "AERIS",
+      "results_bytes": 3143,
+      "status": "verified",
+      "version": "1.1.0"
+    },
+    {
+      "dashboard_bytes": 2979,
+      "directory": "sonora-acoustic-detection",
+      "evidence": "seeded synthetic overlapping acoustic windows",
+      "project": "SONORA",
+      "results_bytes": 2684,
+      "status": "verified",
+      "version": "1.1.0"
+    },
+    {
+      "dashboard_bytes": 3334,
+      "directory": "cirrus-uncertainty-lab",
+      "evidence": "seeded synthetic event-score streams",
+      "project": "CIRRUS",
+      "results_bytes": 14010,
+      "status": "verified",
+      "version": "1.1.0"
+    },
+    {
+      "dashboard_bytes": 2437,
+      "directory": "vigia-sensor-fusion",
+      "evidence": "fully synthetic anonymous event windows",
+      "project": "VIGIA",
+      "results_bytes": 2181,
+      "status": "verified",
+      "version": 1
+    },
+    {
+      "dashboard_bytes": 1918,
+      "directory": "pulseguard-sensor-health",
+      "evidence": "fully synthetic sensor-health telemetry",
+      "project": "PULSEGUARD",
+      "results_bytes": 2535,
+      "status": "verified",
+      "version": 1
+    }
+  ],
+  "projects_verified": 6,
+  "suite": "civil-defensive-sensing",
+  "version": "1.0.0"
+}
