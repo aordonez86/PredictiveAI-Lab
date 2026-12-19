@@ -2,7 +2,9 @@ import unittest
 
 from itu_adapter import validate_group_partitions, validate_segment_assignment
 from sonora import (
+    evaluate_temporal_consolidation,
     extract_features,
+    fit_knn,
     generate_dataset,
     group_disjoint_split,
     run_benchmark,
@@ -44,6 +46,17 @@ class SonoraTests(unittest.TestCase):
         self.assertEqual(primary["groups_shared_between_partitions"], 0)
         self.assertGreaterEqual(primary["balanced_accuracy"], 0.0)
         self.assertLessEqual(primary["balanced_accuracy"], 1.0)
+        self.assertIn("temporal_consolidation", primary)
+
+    def test_temporal_consolidation_is_bounded(self):
+        samples = generate_dataset(15, groups_per_class=5, windows_per_group=5)
+        model = fit_knn(samples[:40])
+        metrics = evaluate_temporal_consolidation(model, samples[40:], threshold=0.5)
+        self.assertGreaterEqual(metrics["drone_group_detection_rate"], 0.0)
+        self.assertLessEqual(metrics["drone_group_detection_rate"], 1.0)
+        self.assertGreaterEqual(metrics["false_alert_events"], 0)
+        self.assertGreaterEqual(metrics["background_alert_reduction"], 0.0)
+        self.assertLessEqual(metrics["background_alert_reduction"], 1.0)
 
 
 if __name__ == "__main__":

@@ -311,6 +311,78 @@ def evaluate(
     }
 
 
+def evaluate_temporal_consolidation(
+    model: KNNModel,
+    samples: Sequence[AcousticWindow],
+    *,
+    threshold: float,
+    required_consecutive: int = 3,
+    cooldown_windows: int = 6,
+) -> dict[str, float | int]:
+    """Consolidate persistent window decisions into auditable alert events."""
+
+    if required_consecutive <= 0 or cooldown_windows < 0:
+        raise ValueError("persistence must be positive and cooldown non-negative")
+    grouped: dict[str, list[tuple[AcousticWindow, float]]] = {}
+    for sample in samples:
+        grouped.setdefault(sample.group_id, []).append((sample, model.probability(sample)))
+
+    alert_events = 0
+    false_alert_events = 0
+    background_windows = 0
+    background_positive_windows = 0
+    drone_groups = 0
+    detected_drone_groups = 0
+    for rows in grouped.values():
+        rows.sort(key=lambda item: item[0].segment_index)
+        label = rows[0][0].label
+        if label == "drone":
+            drone_groups += 1
+        else:
+            background_windows += len(rows)
+        consecutive = 0
+        cooldown = 0
+        group_alerted = False
+        previous_segment: int | None = None
+        for sample, probability in rows:
+            if label == "background" and probability >= threshold:
+                background_positive_windows += 1
+            if previous_segment is not None and sample.segment_index != previous_segment + 1:
+                consecutive = 0
+            previous_segment = sample.segment_index
+            if cooldown:
+                cooldown -= 1
+                continue
+            consecutive = consecutive + 1 if probability >= threshold else 0
+            if consecutive >= required_consecutive:
+                alert_events += 1
+                group_alerted = True
+                if label == "background":
+                    false_alert_events += 1
+                consecutive = 0
+                cooldown = cooldown_windows
+        if label == "drone" and group_alerted:
+            detected_drone_groups += 1
+    return {
+        "required_consecutive_windows": required_consecutive,
+        "cooldown_windows": cooldown_windows,
+        "alert_events": alert_events,
+        "false_alert_events": false_alert_events,
+        "background_positive_windows_before_consolidation": background_positive_windows,
+        "false_alert_events_per_1000_background_windows": round(
+            1000.0 * false_alert_events / max(1, background_windows), 6
+        ),
+        "drone_groups": drone_groups,
+        "detected_drone_groups": detected_drone_groups,
+        "drone_group_detection_rate": round(
+            detected_drone_groups / max(1, drone_groups), 6
+        ),
+        "background_alert_reduction": round(
+            1.0 - false_alert_events / max(1, background_positive_windows), 6
+        ),
+    }
+
+
 def perturb(samples: Sequence[AcousticWindow], seed: int, scale: float = 0.28) -> list[AcousticWindow]:
     rng = random.Random(seed)
     return [
@@ -349,12 +421,25 @@ def run_benchmark(
     calibration_probabilities = [group_model.probability(sample) for sample in calibration]
     calibration_truths = [int(sample.label == "drone") for sample in calibration]
     group_threshold = choose_threshold(calibration_probabilities, calibration_truths)
+    stressed_test = perturb(test, stress_seed)
+    group_metrics = evaluate(group_model, test, threshold=group_threshold)
+    group_consolidation = evaluate_temporal_consolidation(
+        group_model,
+        test,
+        threshold=group_threshold,
+    )
+    stress_metrics = evaluate(group_model, stressed_test, threshold=group_threshold)
+    stress_consolidation = evaluate_temporal_consolidation(
+        group_model,
+        stressed_test,
+        threshold=group_threshold,
+    )
 
     random_train_groups = {sample.group_id for sample in random_train}
     random_test_groups = {sample.group_id for sample in random_test}
     return {
         "project": "SONORA",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "evidence": "seeded synthetic overlapping acoustic windows",
         "seeds": {"dataset": dataset_seed, "split": split_seed, "stress": stress_seed},
         "dataset": {
@@ -369,18 +454,18 @@ def run_benchmark(
             "valid_for_model_selection": False,
         },
         "group_disjoint_split": {
-            **evaluate(group_model, test, threshold=group_threshold),
+            **group_metrics,
             "train_groups": len({sample.group_id for sample in train}),
             "calibration_groups": len({sample.group_id for sample in calibration}),
             "test_groups": len({sample.group_id for sample in test}),
             "groups_shared_between_partitions": 0,
             "valid_for_model_selection": True,
+            "temporal_consolidation": group_consolidation,
         },
-        "group_disjoint_feature_noise_stress": evaluate(
-            group_model,
-            perturb(test, stress_seed),
-            threshold=group_threshold,
-        ),
+        "group_disjoint_feature_noise_stress": {
+            **stress_metrics,
+            "temporal_consolidation": stress_consolidation,
+        },
         "limitations": [
             "All committed audio-derived features come from synthetic waveforms.",
             "The public ITU ARIS corpus has not been executed for committed results.",

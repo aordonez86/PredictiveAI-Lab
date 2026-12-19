@@ -1,4 +1,4 @@
-# SONORA 1.0 benchmark
+# SONORA 1.1.0 benchmark
 
 > Evidence: seeded synthetic overlapping acoustic windows. These measurements are not field results.
 
@@ -9,6 +9,10 @@
 | Group-disjoint + feature-noise stress | 53.7% | 53.5% | 46.67 | 0.417 |
 
 The random split shares 40 source groups between training and test. The primary split shares zero groups. Its calibration threshold is fixed on separate source groups.
+
+## Temporal alert consolidation
+
+The frozen persistence policy requires 3 consecutive positive windows and then applies a 6-window cooldown. It consolidates 38 positive background windows into 5 false alert events, an 86.8% reduction. The resulting rate is 92.59 events per 1,000 background windows while synthetic drone-group detection is 100.0%.
 
 ## Boundary
 

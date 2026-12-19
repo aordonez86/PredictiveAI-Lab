@@ -23,6 +23,7 @@ The evaluator regenerates `results.json`, `results.md` and `index.html`. The das
 - The invalid comparator randomly splits windows and shares source groups.
 - The primary protocol partitions complete source groups into train, calibration and test.
 - A fixed feature-noise perturbation measures sensitivity without claiming environmental realism.
+- A frozen persistence and cooldown policy consolidates correlated window decisions into alert events.
 
 See [methodology](docs/METHODOLOGY.md) for metric definitions.
 
