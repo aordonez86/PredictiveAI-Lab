@@ -1,0 +1,166 @@
+{
+  "project": "ATLAS",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "seed": 20261220,
+  "summary": {
+    "scenarios": 6,
+    "samples": 3120,
+    "monitor_accuracy": 0.98109,
+    "baseline_accuracy": 0.879167,
+    "monitor_errors": 59,
+    "baseline_errors": 377
+  },
+  "scenario_results": [
+    {
+      "scenario": "common_step",
+      "samples": 520,
+      "fault_samples": 280,
+      "expected_review_samples": 280,
+      "expected_unknown_samples": 0,
+      "monitor": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 1.0,
+        "errors": 0,
+        "detection_delay_samples": 0
+      },
+      "single_gps_baseline": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 1.0,
+        "errors": 0,
+        "detection_delay_samples": 0
+      }
+    },
+    {
+      "scenario": "gradual_common_drift",
+      "samples": 520,
+      "fault_samples": 280,
+      "expected_review_samples": 280,
+      "expected_unknown_samples": 0,
+      "monitor": {
+        "accuracy": 0.886538,
+        "review_precision": 1.0,
+        "review_recall": 0.789286,
+        "unknown_recall": 1.0,
+        "errors": 59,
+        "detection_delay_samples": 59
+      },
+      "single_gps_baseline": {
+        "accuracy": 0.461538,
+        "review_precision": 1.0,
+        "review_recall": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 280,
+        "detection_delay_samples": null
+      }
+    },
+    {
+      "scenario": "limited_constellation",
+      "samples": 520,
+      "fault_samples": 65,
+      "expected_review_samples": 0,
+      "expected_unknown_samples": 65,
+      "monitor": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 1.0,
+        "errors": 0,
+        "detection_delay_samples": null
+      },
+      "single_gps_baseline": {
+        "accuracy": 0.875,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 0.0,
+        "errors": 65,
+        "detection_delay_samples": null
+      }
+    },
+    {
+      "scenario": "multipath_burst",
+      "samples": 520,
+      "fault_samples": 32,
+      "expected_review_samples": 32,
+      "expected_unknown_samples": 0,
+      "monitor": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 1.0,
+        "errors": 0,
+        "detection_delay_samples": 0
+      },
+      "single_gps_baseline": {
+        "accuracy": 0.938462,
+        "review_precision": 1.0,
+        "review_recall": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 32,
+        "detection_delay_samples": null
+      }
+    },
+    {
+      "scenario": "nominal",
+      "samples": 520,
+      "fault_samples": 0,
+      "expected_review_samples": 0,
+      "expected_unknown_samples": 0,
+      "monitor": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 1.0,
+        "errors": 0,
+        "detection_delay_samples": null
+      },
+      "single_gps_baseline": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 1.0,
+        "errors": 0,
+        "detection_delay_samples": null
+      }
+    },
+    {
+      "scenario": "single_constellation_bias",
+      "samples": 520,
+      "fault_samples": 280,
+      "expected_review_samples": 280,
+      "expected_unknown_samples": 0,
+      "monitor": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 1.0,
+        "errors": 0,
+        "detection_delay_samples": 0
+      },
+      "single_gps_baseline": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "unknown_recall": 1.0,
+        "errors": 0,
+        "detection_delay_samples": 0
+      }
+    }
+  ],
+  "data_contract": {
+    "benchmark": "synthetic only",
+    "rinex_adapter": "local metadata and availability QC only",
+    "live_navigation_output": false,
+    "autonomous_control": false
+  },
+  "limitations": [
+    "All benchmark positions, trajectories and faults are synthetic.",
+    "The local Cartesian model is not a complete GNSS measurement or RAIM implementation.",
+    "Fault labels describe injected inconsistencies and do not attribute intent or cause.",
+    "The monitor is not calibrated or certified for navigation or safety-of-life use."
+  ]
+}

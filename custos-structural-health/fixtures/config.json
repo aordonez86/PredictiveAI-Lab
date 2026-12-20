@@ -1,0 +1,13 @@
+{
+  "evidence_label": "synthetic",
+  "seed": 20261220,
+  "days": 180,
+  "assets": 4,
+  "samples_per_window": 256,
+  "split": {
+    "train_days": [0, 89],
+    "validation_days": [90, 119],
+    "test_days": [120, 179]
+  },
+  "damage_confirmation": false
+}

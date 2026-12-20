@@ -64,6 +64,18 @@ Three bounded projects strengthen timing, message and environmental evidence for
 
 The projects use synthetic committed benchmarks and produce decision-support evidence only. They do not receive live signals, persist trajectories, confirm incidents or automate emergency response. See the [shared scope and architecture](docs/CIVIL_RESILIENCE_TRACK.md).
 
+## Civil defensive assurance track
+
+Three bounded projects audit whether sensor evidence is fit for accountable civil use before a human decision:
+
+| Decision | Project | Evidence |
+| --- | --- | --- |
+| Verify spatial and temporal alignment before multi-sensor fusion | [PARALLAX](parallax-sensor-calibration/) | Seeded anonymous calibration-beacon sessions |
+| Detect inconsistent or insufficient PNT evidence | [ATLAS](atlas-pnt-integrity/) | Seeded multi-constellation and inertial scenarios, plus a local RINEX metadata boundary |
+| Screen vibration changes while accounting for temperature and sensor dropout | [CUSTOS](custos-structural-health/) | Chronological synthetic vibration benchmark, plus a local INVÍAS inventory boundary |
+
+The projects produce calibration, integrity and review evidence. They do not identify people, receive live signals, guide equipment, confirm structural damage or automate protective action. See the [shared assurance contract](docs/DEFENSIVE_ASSURANCE_TRACK.md).
+
 ## Getting started
 
 Select a project below and follow its README to install and reproduce its results. Source datasets retain their original terms; see each project for licensing and access details.
@@ -108,4 +120,7 @@ Select a project below and follow its README to install and reproduce its result
 | [NEXUS](nexus-time-integrity/) | Civil sensor resilience | Three-reference consensus, robust affine clock estimation, drift, jump and replay detection | Research MVP v1.0 |
 | [ORBITA](orbita-remote-id-integrity/) | Civil airspace integrity | Minimized message validation, temporal and motion consistency, explicit unknown state and TTL retention | Research MVP v1.0 |
 | [IGNIS](ignis-fire-risk-monitor/) | Civil fire-risk screening | Past-only temporal features, chronological validation, logistic prioritization and local NASA FIRMS adapter | Research MVP v1.0 |
+| [PARALLAX](parallax-sensor-calibration/) | Civil sensor calibration | Robust planar alignment, bounded clock-bias search, geometry abstention and synthetic drift audit | Research MVP v1.0 |
+| [ATLAS](atlas-pnt-integrity/) | Civil PNT integrity | Multi-constellation consensus, independent inertial cross-check, CUSUM and explicit unknown state | Research MVP v1.0 |
+| [CUSTOS](custos-structural-health/) | Civil structural-health screening | Modal features, environmental normalization, chronological validation and sensor-health abstention | Research MVP v1.0 |
 

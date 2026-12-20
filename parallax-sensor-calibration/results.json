@@ -1,0 +1,91 @@
+{
+  "project": "PARALLAX",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "seed": 20261220,
+  "trials": 84,
+  "summary": {
+    "robust": {
+      "accuracy": 0.952381,
+      "review_precision": 0.975,
+      "review_recall": 0.928571,
+      "unknown_recall": 1.0,
+      "errors": 4
+    },
+    "zero_lag_baseline": {
+      "accuracy": 0.77381,
+      "review_precision": 0.72549,
+      "review_recall": 0.880952,
+      "unknown_recall": 1.0,
+      "errors": 19
+    },
+    "robust_median_rotation_error_deg": 0.223073,
+    "baseline_median_rotation_error_deg": 0.410848,
+    "robust_median_translation_error_m": 0.056819,
+    "baseline_median_translation_error_m": 0.09986,
+    "robust_median_time_error_ms": 22.5,
+    "baseline_median_time_error_ms": 40.0
+  },
+  "scenario_results": [
+    {
+      "scenario": "clock_shift",
+      "trials": 14,
+      "expected": "review",
+      "robust_accuracy": 0.785714,
+      "baseline_accuracy": 0.642857,
+      "median_robust_rmse_m": 0.061376
+    },
+    {
+      "scenario": "insufficient_geometry",
+      "trials": 14,
+      "expected": "unknown",
+      "robust_accuracy": 1.0,
+      "baseline_accuracy": 1.0,
+      "median_robust_rmse_m": 0.053141
+    },
+    {
+      "scenario": "nominal",
+      "trials": 14,
+      "expected": "accept",
+      "robust_accuracy": 0.928571,
+      "baseline_accuracy": 1.0,
+      "median_robust_rmse_m": 0.060778
+    },
+    {
+      "scenario": "outliers",
+      "trials": 14,
+      "expected": "accept",
+      "robust_accuracy": 1.0,
+      "baseline_accuracy": 0.0,
+      "median_robust_rmse_m": 0.074906
+    },
+    {
+      "scenario": "translation_shift",
+      "trials": 14,
+      "expected": "review",
+      "robust_accuracy": 1.0,
+      "baseline_accuracy": 1.0,
+      "median_robust_rmse_m": 0.060677
+    },
+    {
+      "scenario": "yaw_drift",
+      "trials": 14,
+      "expected": "review",
+      "robust_accuracy": 1.0,
+      "baseline_accuracy": 1.0,
+      "median_robust_rmse_m": 0.063435
+    }
+  ],
+  "data_contract": {
+    "calibration_object": "anonymous synthetic beacon",
+    "live_reception": false,
+    "person_tracking": false,
+    "persistent_trajectory": false
+  },
+  "limitations": [
+    "All measurements, trajectories and faults are synthetic.",
+    "The two-dimensional model omits elevation, lens distortion and sensor-specific latency.",
+    "Thresholds are research assumptions and require prospective equipment-specific calibration.",
+    "A successful audit does not certify a sensing system or identify the cause of drift."
+  ]
+}

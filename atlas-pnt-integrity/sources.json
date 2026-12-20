@@ -1,0 +1,27 @@
+[
+  {
+    "title": "NIST IR 8323 Rev. 1 — Foundational PNT Profile",
+    "url": "https://doi.org/10.6028/NIST.IR.8323r1",
+    "publisher": "National Institute of Standards and Technology",
+    "published": "2023-01",
+    "use": "Risk-informed detection and management of PNT disruption and manipulation"
+  },
+  {
+    "title": "Red Activa GNSS",
+    "url": "https://redgeodesica.igac.gov.co/documentacion/componentes-de-la-rgn/01_red_activa_gnss.html",
+    "publisher": "Instituto Geográfico Agustín Codazzi",
+    "use": "Colombian RINEX availability and multi-constellation context"
+  },
+  {
+    "title": "IGS Data Access",
+    "url": "https://igs.org/data-access/",
+    "publisher": "International GNSS Service",
+    "use": "Open GNSS data and RINEX access context"
+  },
+  {
+    "title": "Resilience Through Responsible Use of PNT",
+    "url": "https://www.gps.gov/resilience-through-responsible-use-pnt",
+    "publisher": "GPS.gov",
+    "use": "Civil and commercial PNT resilience context"
+  }
+]

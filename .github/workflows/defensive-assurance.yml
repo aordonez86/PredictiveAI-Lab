@@ -1,0 +1,50 @@
+name: Civil defensive assurance
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'parallax-sensor-calibration/**'
+      - 'atlas-pnt-integrity/**'
+      - 'custos-structural-health/**'
+      - 'docs/DEFENSIVE_ASSURANCE_TRACK.md'
+      - '.github/workflows/defensive-assurance.yml'
+  pull_request:
+    paths:
+      - 'parallax-sensor-calibration/**'
+      - 'atlas-pnt-integrity/**'
+      - 'custos-structural-health/**'
+      - 'docs/DEFENSIVE_ASSURANCE_TRACK.md'
+      - '.github/workflows/defensive-assurance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - parallax-sensor-calibration
+          - atlas-pnt-integrity
+          - custos-structural-health
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test and reproduce ${{ matrix.project }}
+        working-directory: ${{ matrix.project }}
+        run: |
+          python -m unittest discover -p 'test_*.py' -v
+          python -m compileall -q .
+          python evaluate.py
+          python -m json.tool fixtures/config.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          for schema in schema/*.json; do python -m json.tool "$schema" >/dev/null; done
+          grep -q 'SYNTHETIC EVIDENCE' index.html
+          git diff --exit-code results.json results.md index.html

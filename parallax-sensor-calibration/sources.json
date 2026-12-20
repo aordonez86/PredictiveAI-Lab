@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Targetless Radar–Camera Extrinsic Parameter Calibration Using Track-to-Track Association",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11820831/",
+    "published": "2025-02-05",
+    "use": "Primary research context for radar-camera extrinsic calibration"
+  },
+  {
+    "title": "Targetless Radar–Camera Calibration via Trajectory Alignment",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12737237/",
+    "published": "2025-12-13",
+    "use": "Primary research context for rigid-transform estimation and trajectory alignment"
+  },
+  {
+    "title": "RAC 100 — Operación de Sistemas de Aeronaves no Tripuladas UAS, Enmienda 2",
+    "url": "https://aeropuertocali.aerocivil.gov.co/documentos/1633/rac-2025/",
+    "publisher": "Unidad Administrativa Especial de Aeronáutica Civil de Colombia",
+    "published": "2026-06-09",
+    "use": "Colombian civil UAS operating context only"
+  }
+]

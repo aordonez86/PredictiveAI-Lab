@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/custos/window.schema.json",
+  "title": "CUSTOS synthetic vibration window",
+  "type": "object",
+  "required": ["asset_id", "archetype", "day", "temperature_c", "samples", "fault_kind", "expected_decision", "evidence_label"],
+  "properties": {
+    "asset_id": {"enum": ["SYN-CONCRETE-01", "SYN-STEEL-01", "SYN-PRESTRESSED-01", "SYN-COMPOSITE-01"]},
+    "archetype": {"enum": ["reinforced_concrete", "steel", "prestressed_concrete", "composite"]},
+    "day": {"type": "integer", "minimum": 0},
+    "temperature_c": {"type": "number"},
+    "samples": {"type": "array", "minItems": 256, "maxItems": 256, "items": {"type": "number"}},
+    "fault_kind": {"enum": ["none", "modal_shift", "sensor_dropout"]},
+    "expected_decision": {"enum": ["accept", "review", "unknown"]},
+    "evidence_label": {"const": "synthetic"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Puentes",
+    "url": "https://www.datos.gov.co/Transporte/Puentes/nsdj-ep2p",
+    "publisher": "Instituto Nacional de Vías — INVÍAS",
+    "updated": "2026-12-10",
+    "use": "Colombian public bridge inventory context; excluded from synthetic benchmark labels"
+  },
+  {
+    "title": "Long-Term Bridge Performance InfoBridge",
+    "url": "https://infobridge.fhwa.dot.gov/",
+    "publisher": "Federal Highway Administration",
+    "use": "Bridge performance, inspection, NDE and structural-monitoring research context"
+  },
+  {
+    "title": "Effective Wireless Sensor Systems to Monitor Structural Health and Detect Damage",
+    "url": "https://www.fhwa.dot.gov/publications/research/ear/17043/index.cfm",
+    "publisher": "Federal Highway Administration",
+    "published": "2017-07",
+    "use": "Primary government research context for vibration monitoring and modal features"
+  }
+]

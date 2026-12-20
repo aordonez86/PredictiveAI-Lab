@@ -1,0 +1,8 @@
+{
+  "evidence_label": "synthetic",
+  "seed": 20261220,
+  "samples_per_scenario": 520,
+  "minimum_constellations": 2,
+  "live_navigation_output": false,
+  "autonomous_control": false
+}

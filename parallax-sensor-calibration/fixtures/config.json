@@ -1,0 +1,12 @@
+{
+  "evidence_label": "synthetic",
+  "seed": 20261220,
+  "trials_per_scenario": 14,
+  "declared_calibration": {
+    "rotation_deg": 5.0,
+    "translation_m": [8.0, -4.0],
+    "time_bias_s": 0.04
+  },
+  "live_reception": false,
+  "person_tracking": false
+}

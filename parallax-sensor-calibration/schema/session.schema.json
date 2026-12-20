@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/parallax/session.schema.json",
+  "title": "PARALLAX synthetic calibration session",
+  "type": "object",
+  "required": ["scenario", "source", "target", "expected_decision", "evidence_label"],
+  "properties": {
+    "scenario": {"enum": ["nominal", "yaw_drift", "translation_shift", "clock_shift", "outliers", "insufficient_geometry"]},
+    "source": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/point"}},
+    "target": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/point"}},
+    "expected_decision": {"enum": ["accept", "review", "unknown"]},
+    "evidence_label": {"const": "synthetic"}
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["reported_time_s", "x_m", "y_m"],
+      "properties": {
+        "reported_time_s": {"type": "number"},
+        "x_m": {"type": "number"},
+        "y_m": {"type": "number"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

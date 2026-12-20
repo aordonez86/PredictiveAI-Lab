@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/atlas/observation.schema.json",
+  "title": "ATLAS synthetic PNT observation",
+  "type": "object",
+  "required": ["scenario", "sequence", "time_s", "fixes", "inertial_dx_m", "inertial_dy_m", "expected_decision", "evidence_label"],
+  "properties": {
+    "scenario": {"enum": ["nominal", "single_constellation_bias", "common_step", "gradual_common_drift", "limited_constellation", "multipath_burst"]},
+    "sequence": {"type": "integer", "minimum": 0},
+    "time_s": {"type": "number"},
+    "fixes": {"type": "array", "items": {"$ref": "#/$defs/fix"}},
+    "inertial_dx_m": {"type": "number"},
+    "inertial_dy_m": {"type": "number"},
+    "expected_decision": {"enum": ["accept", "review", "unknown"]},
+    "evidence_label": {"const": "synthetic"}
+  },
+  "$defs": {
+    "fix": {
+      "type": "object",
+      "required": ["constellation", "x_m", "y_m", "uncertainty_m"],
+      "properties": {
+        "constellation": {"type": "string", "minLength": 1},
+        "x_m": {"type": "number"},
+        "y_m": {"type": "number"},
+        "uncertainty_m": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

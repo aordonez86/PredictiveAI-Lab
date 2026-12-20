@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PARALLAX · Calibration Assurance</title>
+  <style>
+    :root { color-scheme:dark; --bg:#070a0c; --panel:#0d1316; --line:#29343a; --ink:#edf3f0; --muted:#91a19b; --accent:#71e7bd; --warn:#e4c66a; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    main { width:min(1080px,calc(100% - 32px)); margin:auto; padding:56px 0 72px; }
+    header { border-top:1px solid var(--accent); padding-top:18px; margin-bottom:40px; }
+    h1 { font-size:clamp(2.4rem,7vw,5rem); letter-spacing:-.07em; margin:0 0 8px; }
+    h2 { margin:36px 0 14px; font-size:1rem; letter-spacing:.08em; text-transform:uppercase; }
+    p { margin-top:0; } .muted,.eyebrow { color:var(--muted); } .eyebrow { text-transform:uppercase; letter-spacing:.14em; }
+    .notice { border-left:2px solid var(--warn); background:#15140d; color:#e7dba9; padding:12px 16px; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); }
+    .metric { padding:18px; border-right:1px solid var(--line); } .metric:last-child { border:0; }
+    .metric b { display:block; color:var(--accent); font-size:1.55rem; } .metric span { color:var(--muted); font-size:.76rem; }
+    .compare { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); }
+    .model { padding:20px; } .model:first-child { border-right:1px solid var(--line); }
+    .stat { display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-bottom:1px solid var(--line); }
+    .stat span { color:var(--muted); } table { width:100%; border-collapse:collapse; } th,td { padding:11px 9px; border-bottom:1px solid var(--line); text-align:left; } th { color:var(--muted); font-weight:500; }
+    ul { padding-left:20px; } footer { margin-top:48px; border-top:1px solid var(--line); padding-top:14px; color:var(--muted); }
+    @media(max-width:760px) { .metrics { grid-template-columns:1fr 1fr; } .metric:nth-child(2) { border-right:0; } .metric:nth-child(-n+2) { border-bottom:1px solid var(--line); } .compare { grid-template-columns:1fr; } .model:first-child { border-right:0; border-bottom:1px solid var(--line); } .table-wrap { overflow:auto; } }
+  </style>
+</head>
+<body><main>
+  <header><div class="eyebrow">Civil sensor assurance · calibration audit</div><h1>PARALLAX</h1><p class="muted">Spatial and temporal alignment checks with explicit abstention.</p></header>
+  <p class="notice"><strong>SYNTHETIC EVIDENCE.</strong> Anonymous calibration beacons and injected faults only. No people or live signals are processed.</p>
+  <section class="metrics" aria-label="Benchmark summary">
+    <div class="metric"><b>84</b><span>SESSIONS</span></div>
+    <div class="metric"><b>6</b><span>SCENARIOS</span></div>
+    <div class="metric"><b>95.2%</b><span>ROBUST ACCURACY</span></div>
+    <div class="metric"><b>100.0%</b><span>UNKNOWN RECALL</span></div>
+  </section>
+  <h2>Estimator audit</h2>
+  <div class="compare">
+    <section class="model"><h3>ROBUST + TIME SEARCH</h3><div class="stat"><span>Decision accuracy</span><b>95.2%</b></div><div class="stat"><span>Review precision</span><b>97.5%</b></div><div class="stat"><span>Review recall</span><b>92.9%</b></div><div class="stat"><span>Median time error</span><b>22.5 ms</b></div></section>
+    <section class="model"><h3>ZERO-LAG BASELINE</h3><div class="stat"><span>Decision accuracy</span><b>77.4%</b></div><div class="stat"><span>Review precision</span><b>72.5%</b></div><div class="stat"><span>Review recall</span><b>88.1%</b></div><div class="stat"><span>Median time error</span><b>40.0 ms</b></div></section>
+  </div>
+  <h2>Scenario audit</h2><div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Expected</th><th>Robust</th><th>Baseline</th><th>RMSE (m)</th></tr></thead><tbody><tr><td>clock_shift</td><td>review</td><td>78.6%</td><td>64.3%</td><td>0.061</td></tr><tr><td>insufficient_geometry</td><td>unknown</td><td>100.0%</td><td>100.0%</td><td>0.053</td></tr><tr><td>nominal</td><td>accept</td><td>92.9%</td><td>100.0%</td><td>0.061</td></tr><tr><td>outliers</td><td>accept</td><td>100.0%</td><td>0.0%</td><td>0.075</td></tr><tr><td>translation_shift</td><td>review</td><td>100.0%</td><td>100.0%</td><td>0.061</td></tr><tr><td>yaw_drift</td><td>review</td><td>100.0%</td><td>100.0%</td><td>0.063</td></tr></tbody></table></div>
+  <h2>Interpretation boundary</h2><ul><li>All measurements, trajectories and faults are synthetic.</li><li>The two-dimensional model omits elevation, lens distortion and sensor-specific latency.</li><li>Thresholds are research assumptions and require prospective equipment-specific calibration.</li><li>A successful audit does not certify a sensing system or identify the cause of drift.</li></ul>
+  <footer>Version 1.0.0 · seed 20261220 · generated from committed code</footer>
+</main></body></html>

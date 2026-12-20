@@ -1,0 +1,151 @@
+{
+  "project": "CUSTOS",
+  "version": "1.0.0",
+  "evidence_label": "synthetic",
+  "seed": 20261220,
+  "dataset": {
+    "windows": 720,
+    "assets": 4,
+    "samples_per_window": 256,
+    "train": {
+      "days": "0-89",
+      "windows": 360
+    },
+    "validation": {
+      "days": "90-119",
+      "windows": 120
+    },
+    "test": {
+      "days": "120-179",
+      "windows": 240
+    }
+  },
+  "thresholds": {
+    "environmentally_normalized": 3.5,
+    "raw_frequency_baseline": 6.070417
+  },
+  "test_metrics": {
+    "environmental_model": {
+      "accuracy": 0.9125,
+      "review_precision": 1.0,
+      "review_recall": 0.79,
+      "false_positive_rate": 0.0,
+      "unknown_recall": 1.0,
+      "errors": 21
+    },
+    "raw_frequency_baseline": {
+      "accuracy": 0.6,
+      "review_precision": 0.642857,
+      "review_recall": 0.09,
+      "false_positive_rate": 0.035714,
+      "unknown_recall": 1.0,
+      "errors": 96
+    }
+  },
+  "asset_results": [
+    {
+      "asset_id": "SYN-CONCRETE-01",
+      "archetype": "reinforced_concrete",
+      "test_windows": 60,
+      "expected_review_windows": 50,
+      "expected_unknown_windows": 0,
+      "environmental_model": {
+        "accuracy": 0.766667,
+        "review_precision": 1.0,
+        "review_recall": 0.72,
+        "false_positive_rate": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 14
+      },
+      "raw_baseline": {
+        "accuracy": 0.233333,
+        "review_precision": 1.0,
+        "review_recall": 0.08,
+        "false_positive_rate": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 46
+      }
+    },
+    {
+      "asset_id": "SYN-STEEL-01",
+      "archetype": "steel",
+      "test_windows": 60,
+      "expected_review_windows": 0,
+      "expected_unknown_windows": 13,
+      "environmental_model": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 0
+      },
+      "raw_baseline": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 0
+      }
+    },
+    {
+      "asset_id": "SYN-PRESTRESSED-01",
+      "archetype": "prestressed_concrete",
+      "test_windows": 60,
+      "expected_review_windows": 50,
+      "expected_unknown_windows": 0,
+      "environmental_model": {
+        "accuracy": 0.883333,
+        "review_precision": 1.0,
+        "review_recall": 0.86,
+        "false_positive_rate": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 7
+      },
+      "raw_baseline": {
+        "accuracy": 0.166667,
+        "review_precision": 0.5,
+        "review_recall": 0.1,
+        "false_positive_rate": 0.5,
+        "unknown_recall": 1.0,
+        "errors": 50
+      }
+    },
+    {
+      "asset_id": "SYN-COMPOSITE-01",
+      "archetype": "composite",
+      "test_windows": 60,
+      "expected_review_windows": 0,
+      "expected_unknown_windows": 0,
+      "environmental_model": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 0
+      },
+      "raw_baseline": {
+        "accuracy": 1.0,
+        "review_precision": 1.0,
+        "review_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "unknown_recall": 1.0,
+        "errors": 0
+      }
+    }
+  ],
+  "data_contract": {
+    "benchmark": "synthetic vibration only",
+    "invias_adapter": "local public inventory metadata only",
+    "automated_closure_decision": false,
+    "damage_confirmation": false
+  },
+  "limitations": [
+    "All vibration windows, damage labels and asset identifiers are synthetic.",
+    "The signal model is a simplified modal mixture and is not a finite-element bridge model.",
+    "Public inventory metadata supplies context and does not provide damage labels.",
+    "A review score cannot establish structural damage or replace a professional inspection."
+  ]
+}
