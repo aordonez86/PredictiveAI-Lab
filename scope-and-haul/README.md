@@ -1,8 +1,41 @@
-# Scope & Haul 5.0
+# Scope & Haul 6.0
 
-A local flooring contractor pilot for estimating, job tracking, bidding and
-reusing materials. Prices, competitor scenarios and schedules are synthetic.
-Use project codes only. No external data, accounts or credentials are required.
+A local remodeling contractor pilot for room-level material planning, estimating,
+job tracking, bidding and material reuse. The committed product offers remain
+synthetic. Authorized retailer connectors are disabled until their credentials
+or licensed feeds are supplied outside the repository. Use project codes only.
+
+## 6.0 room material planner
+
+Open `materials.html` to select a bathroom, kitchen, bedroom, living room or
+laundry room. Enter dimensions and scope choices. The planner produces a
+traceable material schedule with quantities, formulas, compatibility notes and
+trade-review gates. The bathroom template covers floor and shower tile,
+waterproofing, mortar, grout, drain, valve and trim, toilet, vanity, plumbing
+connections, ventilation, GFCI, primer, paint, protection and cleanup supplies.
+
+The market panel supports three explicitly different evidence sources:
+
+- Lowe's partner API for store-level catalog, price and inventory. It requires
+  an approved partner ID and short-lived bearer token.
+- Home Depot's authorized daily affiliate feed after normalization to the
+  documented local schema. The interface labels it as daily rather than live.
+- Another retailer's written-authorized quote or feed through the same local
+  normalized format.
+
+The ZIP field supports Florida-wide searches. Ocala stores are convenient
+presets, while an empty store ID allows ZIP-level results when the provider
+supports that mode.
+
+Every offer retains provider, retailer, product ID, declared store, declared ZIP code, observed
+time, source frequency, stock state, package coverage and product URL. An
+extended material subtotal is calculated only when unit or package coverage is
+explicit. Missing coverage remains visible instead of using an inferred
+conversion. Prices exclude tax, delivery and labor.
+
+The committed synthetic button tests the interface without external calls and
+marks every row `SYNTHETIC DEMO`. See [retailer data](docs/RETAIL_DATA.md) and
+[room templates](docs/ROOM_TEMPLATES.md) for the contracts and assumptions.
 
 ## Try it
 
@@ -66,7 +99,7 @@ replaces the older version. Use a single writer and keep both backups before
 switching devices. The English customer estimate is separate from bilingual
 operator controls. Detailed scenario output remains in English.
 
-For a shared demo use Node 24 and PostgreSQL 16 with a dedicated empty database.
+For a shared demo and authorized catalog access use Node 24 and PostgreSQL 16 with a dedicated empty database.
 Install the driver with `npm install --no-save --ignore-scripts pg@8.16.3`.
 Set DATABASE_URL in your environment and set SCOPE_TOKEN to a random secret
 of at least 32 characters shared only with authorized demo devices. Start
@@ -80,6 +113,13 @@ payload. PUT requires the last known revision in If-Match and returns 409
 on conflict. Both require a bearer token. No automatic background merge,
 per-user accounts or hosted deployment is included. Use synthetic records.
 The workflow tests a second isolated Chrome session against PostgreSQL.
+
+Copy `.env.example` to a private deployment configuration. Lowe's credentials,
+Home Depot feed paths and other retailer feed paths must remain outside source
+control. The catalog endpoint is same-origin, bearer-authenticated, limited to
+20 requests per user per minute, bounded to 40 material queries and cached for
+five minutes. It accepts only the official Lowe's HTTPS host. Provider failures
+are returned separately and never replaced with invented offers.
 
 ## RECLAIM Logistics
 
@@ -112,3 +152,4 @@ profiles with divergent copies require manual reconciliation too.
 The summary reports booked contribution before overhead at page load.
 Reload after edits. This synthetic pilot has no hosted service or user
 administration UI.
+

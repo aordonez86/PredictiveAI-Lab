@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Affiliate Program FAQs",
+    "publisher": "The Home Depot",
+    "url": "https://www.homedepot.com/c/SF_MS_Affiliate_Program_FAQs",
+    "use": "Authorized daily product feed and affiliate-access conditions"
+  },
+  {
+    "title": "Terms of Use",
+    "publisher": "The Home Depot",
+    "url": "https://www.homedepot.com/c/Terms_of_Use",
+    "use": "Automation, price-locality and reseller restrictions"
+  },
+  {
+    "title": "Developer Hub",
+    "publisher": "Lowe's",
+    "url": "https://developer.lowes.com/",
+    "use": "Official partner catalog, pricing and inventory API"
+  },
+  {
+    "title": "Product Catalog",
+    "publisher": "Lowe's",
+    "url": "https://developer.lowes.com/portal/business-components/Product%20Catalog/",
+    "use": "Store and ZIP-level product API contract"
+  },
+  {
+    "title": "Terms and Conditions",
+    "publisher": "Floor & Decor",
+    "url": "https://www.flooranddecor.com/policies/terms.html",
+    "use": "Restriction on automated collection without separate permission"
+  },
+  {
+    "title": "Building Services",
+    "publisher": "City of Ocala",
+    "url": "https://www.ocalafl.gov/Business-and-Development/Building-Services",
+    "use": "Current local permit and code review context"
+  },
+  {
+    "title": "Discretionary Sales Surtax",
+    "publisher": "Florida Department of Revenue",
+    "url": "https://floridarevenue.com/taxes/taxesfees/Pages/discretionary.aspx",
+    "use": "Delivery-county tax context"
+  },
+  {
+    "title": "Marion County Surtax Rate Update",
+    "publisher": "Florida Department of Revenue",
+    "url": "https://www.floridarevenue.com/taxes/tips/Documents/TIP_24A01-18.pdf",
+    "published": "2024-11-25",
+    "use": "Marion County combined rate effective 2025-01-01"
+  }
+]

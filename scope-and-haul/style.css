@@ -7,6 +7,9 @@ form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 1
 label { display: grid; gap: .4rem; }
 input, button { font: inherit; padding: .6rem; border: 1px solid #67767e; border-radius: .15rem; }
 button { background: #acd2c0; color: #101416; cursor: pointer; }
+button.secondary { background: transparent; color: #e8edf0; }
+button:disabled { opacity: .55; cursor: wait; }
+a { color: #acd2c0; }
 :focus-visible { outline: 2px solid #efc87c; outline-offset: 3px; }
 dl { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
 dd { margin: 0; }
@@ -14,6 +17,7 @@ table { width: 100%; border-collapse: collapse; font-size: clamp(.7rem, 2vw, 1re
 caption { text-align: left; padding-bottom: .6rem; }
 th, td { padding: .4rem .2rem; border-bottom: 1px solid #58646a; text-align: right; }
 th:first-child { text-align: left; }
+#offer-table th, #offer-table td, #schedule th, #schedule td { text-align: left; vertical-align: top; }
 #total { font-size: 1.3rem; font-weight: bold; }
 @media print {
   :root { color-scheme: light; color: #000; background: #fff; }
@@ -24,9 +28,17 @@ th:first-child { text-align: left; }
 fieldset { grid-column: 1 / -1; min-width: 0; border: 1px solid #67767e; }
 fieldset label { margin-block: .6rem; }
 select { font: inherit; padding: .6rem; }
+.check { grid-template-columns: auto 1fr; align-items: center; align-self: center; }
+.check input { min-width: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; grid-column: 1 / -1; }
+.notice { border-left: 2px solid #efc87c; padding: .8rem 1rem; background: #191711; }
+.muted { color: #aeb9bd; }
+.warning { color: #efc87c; }
+.table-wrap { overflow-x: auto; }
 
 pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
 details, #identity { margin-block: 1.4rem; }
 summary { cursor: pointer; padding: .7rem 0; }
 input, select { min-width: 0; }
 #approved, #review { white-space: pre-line; overflow-wrap: anywhere; }
+

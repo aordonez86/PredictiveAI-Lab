@@ -28,6 +28,14 @@ async function run() {
     await page.waitForSelector('#receipts');
     assert.match(await page.innerText('#receipts'), /4,686.67/);
     assert.match(await page.innerText('#review'), /approved/);
+    await page.goto('http://127.0.0.1:8177/materials.html');
+    await page.waitForSelector('#bom-rows tr');
+    assert.match(await page.innerText('#plan-summary'), /BATHROOM/);
+    assert.match(await page.innerText('#bom-rows'), /Shower waterproofing system/);
+    await page.click('#demo-prices');
+    await page.waitForFunction(() => document.querySelector('#offer-rows').textContent.includes('SYNTHETIC DEMO'));
+    assert.match(await page.innerText('#quote-summary'), /Known material subtotal/);
+    await page.goto('http://127.0.0.1:8177/');
     if (process.env.SCOPE_TOKEN) {
       await page.click('#desk summary');
       await page.fill('#token', process.env.SCOPE_TOKEN);
@@ -49,3 +57,4 @@ async function run() {
   }
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });
+

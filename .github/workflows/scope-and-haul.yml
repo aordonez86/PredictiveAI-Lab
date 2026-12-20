@@ -1,4 +1,5 @@
 name: Scope and Haul
+
 on:
   push:
     paths:
@@ -8,11 +9,14 @@ on:
     paths:
       - 'scope-and-haul/**'
       - '.github/workflows/scope-and-haul.yml'
+
 permissions:
   contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     services:
       postgres:
         image: postgres:16
@@ -25,15 +29,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --check scope-and-haul/app.mjs
-      - run: node --test scope-and-haul/*.test.mjs
-      - name: Verify the saved estimate in Chrome
+
+      - name: Verify modules, tests and source registry
+        working-directory: scope-and-haul
+        run: |
+          node --check app.mjs
+          node --check planner.mjs
+          node --check remodel.mjs
+          node --check catalog.mjs
+          node --check retail-server.mjs
+          node --experimental-strip-types --check server.mts
+          node --test *.test.mjs
+          python -m json.tool sources.json >/dev/null
+
+      - name: Verify saved estimate and room planner in Chrome
         working-directory: scope-and-haul
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.51.1 pg@8.16.3
           export DATABASE_URL=postgres://postgres:demo@127.0.0.1:5432/postgres
           export SCOPE_TOKEN=$(openssl rand -hex 32)
           node --experimental-strip-types server.mts &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8177/ -o /dev/null
-          trap 'kill $!' EXIT
           node browser.cjs
