@@ -1,0 +1,21 @@
+[
+  {
+    "publisher": "Copernicus Data Space Ecosystem",
+    "title": "Copernicus Emergency Management Service documentation",
+    "url": "https://documentation.dataspace.copernicus.eu/Data/CopernicusServices/CEMS.html",
+    "use": "Official Rapid Mapping products and data organization"
+  },
+  {
+    "publisher": "Copernicus Emergency Management Service",
+    "title": "On Demand Mapping",
+    "url": "https://mapping.emergency.copernicus.eu/about/",
+    "use": "Official response, recovery and preparedness product scope"
+  },
+  {
+    "publisher": "Copernicus Data Space Ecosystem",
+    "title": "Terms and conditions",
+    "url": "https://dataspace.copernicus.eu/terms-and-conditions",
+    "use": "Access, attribution and reuse review"
+  }
+]
+

@@ -1,0 +1,50 @@
+name: Civil hazard intelligence
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'nimbus-radar-integrity/**'
+      - 'seismolog-event-integrity/**'
+      - 'civitas-damage-review/**'
+      - 'docs/CIVIL_HAZARD_INTELLIGENCE_TRACK.md'
+      - '.github/workflows/civil-hazard-intelligence.yml'
+  pull_request:
+    paths:
+      - 'nimbus-radar-integrity/**'
+      - 'seismolog-event-integrity/**'
+      - 'civitas-damage-review/**'
+      - 'docs/CIVIL_HAZARD_INTELLIGENCE_TRACK.md'
+      - '.github/workflows/civil-hazard-intelligence.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - nimbus-radar-integrity
+          - seismolog-event-integrity
+          - civitas-damage-review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test and reproduce ${{ matrix.project }}
+        working-directory: ${{ matrix.project }}
+        run: |
+          python -m unittest discover -s tests -v
+          python -m compileall -q .
+          python evaluate.py
+          python -m json.tool results.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          grep -qi synthetic index.html
+          git diff --exit-code results.json results.md index.html
+

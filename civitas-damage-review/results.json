@@ -1,0 +1,48 @@
+{
+  "project": "CIVITAS Damage Review",
+  "evidence": "seeded synthetic pre/post image grids",
+  "seeds": {
+    "calibration": 8301,
+    "test": 8302
+  },
+  "counts": {
+    "calibration_scenes": 90,
+    "test_scenes": 140
+  },
+  "threshold": 6.0,
+  "calibration": {
+    "precision": 1.0,
+    "recall": 0.9929211892402077,
+    "dice": 0.9964480227326545,
+    "iou": 0.9929211892402077,
+    "false_positive_rate": 0.0,
+    "review_fraction": 0.0005277777777777777,
+    "registration_accuracy": 1.0,
+    "evaluated_cells": 36000.0
+  },
+  "test_registered": {
+    "precision": 0.9351593068753493,
+    "recall": 0.9925838030258084,
+    "dice": 0.9630162613325658,
+    "iou": 0.9286705523175132,
+    "false_positive_rate": 0.004408216002584127,
+    "review_fraction": 0.01755357142857143,
+    "registration_accuracy": 1.0,
+    "evaluated_cells": 56000.0
+  },
+  "test_unregistered": {
+    "precision": 0.12506596306068601,
+    "recall": 0.6327499258380302,
+    "dice": 0.20885146382062078,
+    "iou": 0.11660197889903241,
+    "false_positive_rate": 0.28353189306276005,
+    "review_fraction": 0.09551785714285714,
+    "registration_accuracy": 0.07142857142857142,
+    "evaluated_cells": 56000.0
+  },
+  "limitations": [
+    "Synthetic change masks do not establish disaster-mapping performance.",
+    "Review candidates do not confirm physical damage.",
+    "Real deployment requires source-specific registration, licensing and expert validation."
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "publisher": "IDEAM",
+    "title": "Guía de descarga y visualización de datos de radar meteorológico",
+    "url": "https://www.ideam.gov.co/nuestra-entidad/servicio-de-pronosticos-y-alertas/guia-de-descarga-y-visualizacion-de-datos-de-radar-meteorologico-de-ideam",
+    "use": "Official Colombian radar archive, scan cadence, variables and access method"
+  },
+  {
+    "publisher": "IDEAM",
+    "title": "Datos Crudos de Radares Meteorológicos",
+    "url": "https://ideam.gov.co/transparencia/datos-abiertos/seccion-de-datos-abiertos/datos-crudos-de-radares-meteorologicos-del-ideam",
+    "use": "Open-data registry entry"
+  },
+  {
+    "publisher": "NOAA NCEI",
+    "title": "NEXRAD Level II Base Data",
+    "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00345",
+    "use": "International validation boundary and Level II metadata"
+  },
+  {
+    "publisher": "NOAA National Weather Service",
+    "title": "Dual Polarization Radar",
+    "url": "https://www.weather.gov/bmx/radar_dualpol",
+    "use": "Interpretation of dual-polarization variables and non-weather echoes"
+  }
+]
+

@@ -1,0 +1,27 @@
+[
+  {
+    "publisher": "Servicio Geológico Colombiano",
+    "title": "Catálogo de Sismicidad",
+    "url": "https://bdrsnc.sgc.gov.co/paginas1/catalogo/index.php",
+    "use": "Official Colombian instrumental catalog and review context"
+  },
+  {
+    "publisher": "Servicio Geológico Colombiano",
+    "title": "Catálogo de sismos FeatureServer",
+    "url": "https://srvags.sgc.gov.co/arcgis/rest/services/catalogo_sismos/catalogo_de_sismos_2/FeatureServer",
+    "use": "Official ArcGIS integration boundary"
+  },
+  {
+    "publisher": "U.S. Geological Survey",
+    "title": "Access ComCat Earthquake Data",
+    "url": "https://earthquake.usgs.gov/data/catalog/access/",
+    "use": "Official international catalog and integration methods"
+  },
+  {
+    "publisher": "U.S. Geological Survey",
+    "title": "FDSN Event Web Service",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+    "use": "Official GeoJSON query contract"
+  }
+]
+

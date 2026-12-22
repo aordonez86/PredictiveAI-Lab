@@ -76,6 +76,18 @@ Three bounded projects audit whether sensor evidence is fit for accountable civi
 
 The projects produce calibration, integrity and review evidence. They do not identify people, receive live signals, guide equipment, confirm structural damage or automate protective action. See the [shared assurance contract](docs/DEFENSIVE_ASSURANCE_TRACK.md).
 
+## Civil hazard intelligence track
+
+Three independent projects evaluate the quality and consistency of evidence used in civil hazard review:
+
+| Decision | Project | Evidence |
+| --- | --- | --- |
+| Screen weather-radar volumes for integrity degradation | [NIMBUS](nimbus-radar-integrity/) | Seeded synthetic dual-variable volumes and six injected degradations, with an IDEAM raw-data boundary |
+| Reconcile likely representations of the same seismic event | [SEISMOLOG](seismolog-event-integrity/) | Seeded paired catalogs with missing reports, confusers, duplicates and distribution shift |
+| Prioritize registered post-event image cells for human review | [CIVITAS](civitas-damage-review/) | Seeded pre/post grids, controlled masks and a Copernicus EMS adapter boundary |
+
+The projects produce data-quality, linkage and review evidence. Synthetic metrics verify controlled algorithms and do not estimate field performance or confirm incidents. See the [shared evidence contract](docs/CIVIL_HAZARD_INTELLIGENCE_TRACK.md).
+
 ## Getting started
 
 Select a project below and follow its README to install and reproduce its results. Source datasets retain their original terms; see each project for licensing and access details.
@@ -123,4 +135,7 @@ Select a project below and follow its README to install and reproduce its result
 | [PARALLAX](parallax-sensor-calibration/) | Civil sensor calibration | Robust planar alignment, bounded clock-bias search, geometry abstention and synthetic drift audit | Research MVP v1.0 |
 | [ATLAS](atlas-pnt-integrity/) | Civil PNT integrity | Multi-constellation consensus, independent inertial cross-check, CUSUM and explicit unknown state | Research MVP v1.0 |
 | [CUSTOS](custos-structural-health/) | Civil structural-health screening | Modal features, environmental normalization, chronological validation and sensor-health abstention | Research MVP v1.0 |
+| [NIMBUS](nimbus-radar-integrity/) | Civil weather-radar integrity | Robust clean-reference features, calibrated threshold, synthetic degradations and per-class recall | Research MVP v1.0 |
+| [SEISMOLOG](seismolog-event-integrity/) | Civil seismic-catalog integrity | Probabilistic record linkage, geodesic scoring, ambiguity abstention and revision audit | Research MVP v1.0 |
+| [CIVITAS](civitas-damage-review/) | Civil post-disaster review | Robust image registration, change segmentation, uncertainty band and human-review prioritization | Research MVP v1.0 |
 

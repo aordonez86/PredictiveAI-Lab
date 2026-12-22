@@ -1,0 +1,37 @@
+{
+  "project": "SEISMOLOG Event Integrity",
+  "evidence": "seeded synthetic paired catalogs",
+  "seeds": {
+    "calibration": 7201,
+    "test": 7202
+  },
+  "threshold": 0.25,
+  "ambiguity_margin": 0.1,
+  "calibration": {
+    "precision": 0.9788359788359788,
+    "recall": 0.9487179487179487,
+    "f1": 0.9635416666666666,
+    "false_link_rate": 0.021164021164021163,
+    "abstention_rate": 0.047619047619047616,
+    "median_time_error_seconds": 2.449141025543213,
+    "median_distance_error_km": 3.1941809886905883,
+    "predicted_links": 189.0,
+    "matchable_events": 195.0
+  },
+  "test": {
+    "precision": 0.9724770642201835,
+    "recall": 0.9177489177489178,
+    "f1": 0.9443207126948776,
+    "false_link_rate": 0.027522935779816515,
+    "abstention_rate": 0.036290322580645164,
+    "median_time_error_seconds": 7.863071084022522,
+    "median_distance_error_km": 6.231923706120833,
+    "predicted_links": 218.0,
+    "matchable_events": 231.0
+  },
+  "limitations": [
+    "Synthetic perturbations do not establish performance on official catalogs.",
+    "Cross-source agreement does not confirm an event.",
+    "Official source revisions and analyst review remain authoritative."
+  ]
+}
