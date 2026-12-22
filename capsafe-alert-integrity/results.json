@@ -1,0 +1,127 @@
+{
+  "project": "CAPSAFE Alert Integrity",
+  "version": "1.0.0",
+  "evidence": "seeded synthetic CAP 1.2 exercise messages",
+  "seeds": {
+    "calibration": 9201,
+    "test": 9202
+  },
+  "counts": {
+    "calibration_cases": 240,
+    "test_cases": 360
+  },
+  "clarity_threshold": 0.25,
+  "calibration": {
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "exact_match": 1.0,
+    "clean_false_rejection_rate": 0.0,
+    "per_issue": {
+      "malformed_xml": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 18
+      },
+      "missing_required": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 25
+      },
+      "time_order": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 27
+      },
+      "invalid_polygon": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 32
+      },
+      "broken_reference": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 14
+      },
+      "duplicate_identifier": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 29
+      },
+      "unregistered_sender": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 25
+      },
+      "language_gap": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 21
+      },
+      "ambiguous_instruction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 21
+      }
+    }
+  },
+  "test": {
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "exact_match": 1.0,
+    "clean_false_rejection_rate": 0.0,
+    "per_issue": {
+      "malformed_xml": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 37
+      },
+      "missing_required": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 40
+      },
+      "time_order": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 37
+      },
+      "invalid_polygon": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 29
+      },
+      "broken_reference": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 34
+      },
+      "duplicate_identifier": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 28
+      },
+      "unregistered_sender": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 39
+      },
+      "language_gap": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 18
+      },
+      "ambiguous_instruction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 34
+      }
+    }
+  },
+  "limitations": [
+    "The validator implements a bounded CAP 1.2 profile and is not a complete XSD or IPAWS conformance certification.",
+    "Synthetic corruptions test known invariants and do not represent every operational failure.",
+    "Language clarity flags require trained human review before any dissemination decision."
+  ]
+}

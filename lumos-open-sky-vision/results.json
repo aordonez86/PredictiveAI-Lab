@@ -1,0 +1,171 @@
+{
+  "project": "LUMOS Open-Sky Vision",
+  "version": "1.0.0",
+  "evidence": "seeded synthetic anonymous image candidates",
+  "seeds": {
+    "train": 9101,
+    "calibration": 9102,
+    "test": 9103
+  },
+  "counts": {
+    "train": 480,
+    "calibration": 280,
+    "test": 400
+  },
+  "session_ranges": {
+    "train": [
+      0,
+      23
+    ],
+    "calibration": [
+      100,
+      113
+    ],
+    "test": [
+      200,
+      219
+    ]
+  },
+  "model": {
+    "temperature": 0.55,
+    "distance_threshold": 1.7,
+    "confidence_threshold": 0.4,
+    "feature_names": [
+      "log_aspect",
+      "density",
+      "area_fraction",
+      "horizontal_symmetry",
+      "vertical_symmetry",
+      "center_fraction",
+      "edge_fraction",
+      "moment_x",
+      "moment_y",
+      "moment_xy",
+      "top_fraction",
+      "right_fraction",
+      "row_peak_count",
+      "column_peak_count"
+    ]
+  },
+  "calibration": {
+    "metrics": {
+      "accuracy": 0.921429,
+      "macro_f1": 0.921545,
+      "drone_average_precision": 0.9559,
+      "bird_to_drone_rate": 0.0,
+      "brier": 0.097117,
+      "ece": 0.396421
+    },
+    "per_class": {
+      "drone": {
+        "precision": 1.0,
+        "recall": 0.828571,
+        "f1": 0.90625
+      },
+      "bird": {
+        "precision": 0.887324,
+        "recall": 0.9,
+        "f1": 0.893617
+      },
+      "aircraft": {
+        "precision": 0.985507,
+        "recall": 0.971429,
+        "f1": 0.978417
+      },
+      "unknown": {
+        "precision": 0.841463,
+        "recall": 0.985714,
+        "f1": 0.907895
+      }
+    },
+    "confusion": {
+      "drone": {
+        "drone": 58,
+        "bird": 8,
+        "aircraft": 0,
+        "unknown": 4
+      },
+      "bird": {
+        "drone": 0,
+        "bird": 63,
+        "aircraft": 0,
+        "unknown": 7
+      },
+      "aircraft": {
+        "drone": 0,
+        "bird": 0,
+        "aircraft": 68,
+        "unknown": 2
+      },
+      "unknown": {
+        "drone": 0,
+        "bird": 0,
+        "aircraft": 1,
+        "unknown": 69
+      }
+    }
+  },
+  "test": {
+    "metrics": {
+      "accuracy": 0.875,
+      "macro_f1": 0.875068,
+      "drone_average_precision": 0.851082,
+      "bird_to_drone_rate": 0.02,
+      "brier": 0.108233,
+      "ece": 0.370589
+    },
+    "per_class": {
+      "drone": {
+        "precision": 0.972603,
+        "recall": 0.71,
+        "f1": 0.820809
+      },
+      "bird": {
+        "precision": 0.887755,
+        "recall": 0.87,
+        "f1": 0.878788
+      },
+      "aircraft": {
+        "precision": 0.979381,
+        "recall": 0.95,
+        "f1": 0.964467
+      },
+      "unknown": {
+        "precision": 0.734848,
+        "recall": 0.97,
+        "f1": 0.836207
+      }
+    },
+    "confusion": {
+      "drone": {
+        "drone": 71,
+        "bird": 9,
+        "aircraft": 0,
+        "unknown": 20
+      },
+      "bird": {
+        "drone": 2,
+        "bird": 87,
+        "aircraft": 0,
+        "unknown": 11
+      },
+      "aircraft": {
+        "drone": 0,
+        "bird": 1,
+        "aircraft": 95,
+        "unknown": 4
+      },
+      "unknown": {
+        "drone": 0,
+        "bird": 1,
+        "aircraft": 2,
+        "unknown": 97
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic silhouettes and noise do not establish field performance.",
+    "The MVP classifies one anonymous candidate frame at a time and does not track objects.",
+    "External challenge data require a separate usage agreement and prospective evaluation."
+  ]
+}

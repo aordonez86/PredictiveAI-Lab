@@ -1,0 +1,89 @@
+{
+  "project": "THERMIS Battery Safety",
+  "version": "1.0.0",
+  "evidence": "seeded synthetic multichannel battery series",
+  "seeds": {
+    "train": 9301,
+    "calibration": 9302,
+    "test": 9303
+  },
+  "counts": {
+    "train_clean": 180,
+    "calibration": 260,
+    "test": 380
+  },
+  "thresholds": {
+    "multichannel": 51.821043,
+    "temperature_only": 2.22148
+  },
+  "feature_names": [
+    "missing_fraction",
+    "maximum_temperature_rise",
+    "temperature_slope",
+    "temperature_acceleration",
+    "impedance_slope",
+    "voltage_slope",
+    "temperature_variability",
+    "voltage_variability",
+    "impedance_variability",
+    "temperature_current_correlation",
+    "voltage_current_correlation",
+    "mean_impedance"
+  ],
+  "calibration_multichannel": {
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "average_precision": 1.0,
+      "false_alarms_per_100_series": 0.0,
+      "median_warning_steps": 12.0
+    },
+    "per_anomaly_recall": {
+      "thermal_rise": 1.0,
+      "resistance_growth": 1.0,
+      "cooling_loss": 1.0,
+      "sensor_dropout": 1.0
+    }
+  },
+  "test_multichannel": {
+    "metrics": {
+      "precision": 1.0,
+      "recall": 0.768868,
+      "f1": 0.869333,
+      "false_positive_rate": 0.0,
+      "average_precision": 1.0,
+      "false_alarms_per_100_series": 0.0,
+      "median_warning_steps": 12
+    },
+    "per_anomaly_recall": {
+      "thermal_rise": 0.873016,
+      "resistance_growth": 0.566667,
+      "cooling_loss": 0.680851,
+      "sensor_dropout": 1.0
+    }
+  },
+  "test_temperature_baseline": {
+    "metrics": {
+      "precision": 0.957265,
+      "recall": 0.528302,
+      "f1": 0.680851,
+      "false_positive_rate": 0.029762,
+      "average_precision": 0.865849,
+      "false_alarms_per_100_series": 2.97619,
+      "median_warning_steps": 30.0
+    },
+    "per_anomaly_recall": {
+      "thermal_rise": 1.0,
+      "resistance_growth": 0.033333,
+      "cooling_loss": 1.0,
+      "sensor_dropout": 0.0
+    }
+  },
+  "limitations": [
+    "Injected degradation patterns do not establish field performance or a thermal-runaway prediction claim.",
+    "Warning steps are synthetic sample intervals and have no real-time interpretation.",
+    "Maintenance and emergency decisions require qualified personnel and equipment-specific procedures."
+  ]
+}

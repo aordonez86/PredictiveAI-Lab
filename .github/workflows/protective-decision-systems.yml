@@ -1,0 +1,49 @@
+name: Protective decision systems
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lumos-open-sky-vision/**'
+      - 'capsafe-alert-integrity/**'
+      - 'thermis-battery-safety/**'
+      - 'docs/PROTECTIVE_DECISION_SYSTEMS_TRACK.md'
+      - '.github/workflows/protective-decision-systems.yml'
+  pull_request:
+    paths:
+      - 'lumos-open-sky-vision/**'
+      - 'capsafe-alert-integrity/**'
+      - 'thermis-battery-safety/**'
+      - 'docs/PROTECTIVE_DECISION_SYSTEMS_TRACK.md'
+      - '.github/workflows/protective-decision-systems.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - lumos-open-sky-vision
+          - capsafe-alert-integrity
+          - thermis-battery-safety
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test and reproduce ${{ matrix.project }}
+        working-directory: ${{ matrix.project }}
+        run: |
+          python -m unittest discover -s tests -v
+          python -m compileall -q .
+          python evaluate.py
+          python -m json.tool results.json >/dev/null
+          python -m json.tool sources.json >/dev/null
+          grep -qi synthetic index.html
+          git diff --exit-code results.json results.md index.html

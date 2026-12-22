@@ -88,6 +88,21 @@ Three independent projects evaluate the quality and consistency of evidence used
 
 The projects produce data-quality, linkage and review evidence. Synthetic metrics verify controlled algorithms and do not estimate field performance or confirm incidents. See the [shared evidence contract](docs/CIVIL_HAZARD_INTELLIGENCE_TRACK.md).
 
+## Protective decision systems track
+
+Three independent projects add privacy-bounded visual review, public-warning
+message assurance, and critical backup-power screening:
+
+| Decision | Project | Evidence |
+| --- | --- | --- |
+| Classify one anonymous airborne image candidate with an explicit unknown state | [LUMOS](lumos-open-sky-vision/) | Seeded synthetic capture sessions, bird confusers, generated unknowns and a challenge-data boundary |
+| Audit structure, lifecycle, area, bilingual coverage and clarity before alert review | [CAPSAFE](capsafe-alert-integrity/) | Seeded valid and corrupted CAP 1.2 exercise messages |
+| Prioritize multichannel battery telemetry for qualified maintenance inspection | [THERMIS](thermis-battery-safety/) | Seeded synthetic thermal and electrical series, plus Sandia and NASA adapter boundaries |
+
+The projects produce bounded review evidence. LUMOS has no tracking or
+geolocation, CAPSAFE cannot publish alerts, and THERMIS cannot diagnose or
+control equipment. See the [shared evidence and privacy contract](docs/PROTECTIVE_DECISION_SYSTEMS_TRACK.md).
+
 ## Getting started
 
 Select a project below and follow its README to install and reproduce its results. Source datasets retain their original terms; see each project for licensing and access details.
@@ -138,4 +153,7 @@ Select a project below and follow its README to install and reproduce its result
 | [NIMBUS](nimbus-radar-integrity/) | Civil weather-radar integrity | Robust clean-reference features, calibrated threshold, synthetic degradations and per-class recall | Research MVP v1.0 |
 | [SEISMOLOG](seismolog-event-integrity/) | Civil seismic-catalog integrity | Probabilistic record linkage, geodesic scoring, ambiguity abstention and revision audit | Research MVP v1.0 |
 | [CIVITAS](civitas-damage-review/) | Civil post-disaster review | Robust image registration, change segmentation, uncertainty band and human-review prioritization | Research MVP v1.0 |
+| [LUMOS](lumos-open-sky-vision/) | Civil visual airspace review | Interpretable image features, open-set rejection, session-level splits and bird false-alarm audit | Research MVP v1.0 |
+| [CAPSAFE](capsafe-alert-integrity/) | Civil public-warning assurance | CAP structure, lifecycle, geometry, provenance, bilingual and clarity checks | Research MVP v1.0 |
+| [THERMIS](thermis-battery-safety/) | Civil backup-power safety | Robust multichannel anomaly screening, held-out shift and temperature-only comparison | Research MVP v1.0 |
 
