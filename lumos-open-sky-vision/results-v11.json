@@ -1,0 +1,589 @@
+{
+  "version": "1.1.0",
+  "evidence": "synthetic anonymous confidence-only audit",
+  "calibration_sessions": 24,
+  "test_sessions": 30,
+  "test_frames": 480,
+  "selected": "isotonic",
+  "cv_log_loss": {
+    "temperature": 0.6744056846831616,
+    "isotonic": 0.3915248387488833
+  },
+  "temperature": 2.0,
+  "metrics": {
+    "raw": {
+      "accuracy": 0.8875,
+      "brier": 0.2574885291506323,
+      "log_loss": 0.697664388423571,
+      "ece": 0.4101518463153179,
+      "reliability": [
+        {
+          "bin": 3,
+          "count": 105,
+          "confidence": 0.3690547390411833,
+          "accuracy": 0.8571428571428571
+        },
+        {
+          "bin": 4,
+          "count": 184,
+          "confidence": 0.44709820204791306,
+          "accuracy": 0.9891304347826086
+        },
+        {
+          "bin": 5,
+          "count": 44,
+          "confidence": 0.5287015071969378,
+          "accuracy": 0.9545454545454546
+        },
+        {
+          "bin": 6,
+          "count": 58,
+          "confidence": 0.6304506251523855,
+          "accuracy": 0.41379310344827586
+        },
+        {
+          "bin": 7,
+          "count": 33,
+          "confidence": 0.7428983390930312,
+          "accuracy": 1
+        },
+        {
+          "bin": 8,
+          "count": 43,
+          "confidence": 0.8507480688889429,
+          "accuracy": 0.9767441860465116
+        },
+        {
+          "bin": 9,
+          "count": 13,
+          "confidence": 0.9473657524912047,
+          "accuracy": 1
+        }
+      ]
+    },
+    "temperature": {
+      "accuracy": 0.8875,
+      "brier": 0.24390746845809408,
+      "log_loss": 0.6776847659469111,
+      "ece": 0.3670547687867961,
+      "reliability": [
+        {
+          "bin": 4,
+          "count": 289,
+          "confidence": 0.45882027017935995,
+          "accuracy": 0.9411764705882353
+        },
+        {
+          "bin": 5,
+          "count": 100,
+          "confidence": 0.5428600151531654,
+          "accuracy": 0.64
+        },
+        {
+          "bin": 6,
+          "count": 53,
+          "confidence": 0.648196769444436,
+          "accuracy": 1
+        },
+        {
+          "bin": 7,
+          "count": 30,
+          "confidence": 0.7283850980258109,
+          "accuracy": 0.9666666666666667
+        },
+        {
+          "bin": 8,
+          "count": 8,
+          "confidence": 0.8403337079821099,
+          "accuracy": 1
+        }
+      ]
+    },
+    "isotonic": {
+      "accuracy": 0.8875,
+      "brier": 0.0973647111456554,
+      "log_loss": 0.3627769050381905,
+      "ece": 0.03503044307017322,
+      "reliability": [
+        {
+          "bin": 0,
+          "count": 1,
+          "confidence": 0.0,
+          "accuracy": 0
+        },
+        {
+          "bin": 4,
+          "count": 13,
+          "confidence": 0.42857142857142855,
+          "accuracy": 0.5384615384615384
+        },
+        {
+          "bin": 5,
+          "count": 11,
+          "confidence": 0.5384615384615384,
+          "accuracy": 0.9090909090909091
+        },
+        {
+          "bin": 6,
+          "count": 3,
+          "confidence": 0.6666666666666666,
+          "accuracy": 0.6666666666666666
+        },
+        {
+          "bin": 7,
+          "count": 32,
+          "confidence": 0.7586206896551724,
+          "accuracy": 0.90625
+        },
+        {
+          "bin": 8,
+          "count": 320,
+          "confidence": 0.8893280632411067,
+          "accuracy": 0.871875
+        },
+        {
+          "bin": 9,
+          "count": 100,
+          "confidence": 1.0,
+          "accuracy": 0.99
+        }
+      ]
+    }
+  },
+  "domains": {
+    "0.5": {
+      "raw": {
+        "accuracy": 0.95625,
+        "brier": 0.2510594016470445,
+        "log_loss": 0.681097554831356,
+        "ece": 0.4363033667567201,
+        "reliability": [
+          {
+            "bin": 3,
+            "count": 28,
+            "confidence": 0.37481920412933667,
+            "accuracy": 0.9642857142857143
+          },
+          {
+            "bin": 4,
+            "count": 70,
+            "confidence": 0.44566798352134573,
+            "accuracy": 1
+          },
+          {
+            "bin": 5,
+            "count": 17,
+            "confidence": 0.5236504848656838,
+            "accuracy": 1
+          },
+          {
+            "bin": 6,
+            "count": 13,
+            "confidence": 0.6468871974635431,
+            "accuracy": 0.5384615384615384
+          },
+          {
+            "bin": 7,
+            "count": 8,
+            "confidence": 0.7499945510551812,
+            "accuracy": 1
+          },
+          {
+            "bin": 8,
+            "count": 19,
+            "confidence": 0.8576593747060567,
+            "accuracy": 1
+          },
+          {
+            "bin": 9,
+            "count": 5,
+            "confidence": 0.9423511106524141,
+            "accuracy": 1
+          }
+        ]
+      },
+      "temperature": {
+        "accuracy": 0.95625,
+        "brier": 0.2391348152103641,
+        "log_loss": 0.6672834318931838,
+        "ece": 0.4306170897780556,
+        "reliability": [
+          {
+            "bin": 4,
+            "count": 98,
+            "confidence": 0.462285345935857,
+            "accuracy": 0.9897959183673469
+          },
+          {
+            "bin": 5,
+            "count": 28,
+            "confidence": 0.5348000638010099,
+            "accuracy": 0.7857142857142857
+          },
+          {
+            "bin": 6,
+            "count": 15,
+            "confidence": 0.6489254053021395,
+            "accuracy": 1
+          },
+          {
+            "bin": 7,
+            "count": 16,
+            "confidence": 0.7245400113715648,
+            "accuracy": 1
+          },
+          {
+            "bin": 8,
+            "count": 3,
+            "confidence": 0.8321262286305711,
+            "accuracy": 1
+          }
+        ]
+      },
+      "isotonic": {
+        "accuracy": 0.95625,
+        "brier": 0.04919439574554674,
+        "log_loss": 0.19491849316890503,
+        "ece": 0.059127856775907796,
+        "reliability": [
+          {
+            "bin": 4,
+            "count": 2,
+            "confidence": 0.42857142857142855,
+            "accuracy": 1
+          },
+          {
+            "bin": 5,
+            "count": 4,
+            "confidence": 0.5384615384615384,
+            "accuracy": 0.75
+          },
+          {
+            "bin": 7,
+            "count": 4,
+            "confidence": 0.7586206896551724,
+            "accuracy": 1
+          },
+          {
+            "bin": 8,
+            "count": 113,
+            "confidence": 0.8893280632411067,
+            "accuracy": 0.9469026548672567
+          },
+          {
+            "bin": 9,
+            "count": 37,
+            "confidence": 1.0,
+            "accuracy": 1
+          }
+        ]
+      }
+    },
+    "1.0": {
+      "raw": {
+        "accuracy": 0.90625,
+        "brier": 0.26407766674593774,
+        "log_loss": 0.7131138956836047,
+        "ece": 0.4215365017300545,
+        "reliability": [
+          {
+            "bin": 3,
+            "count": 43,
+            "confidence": 0.3676166681007106,
+            "accuracy": 0.9069767441860465
+          },
+          {
+            "bin": 4,
+            "count": 57,
+            "confidence": 0.4503398330888769,
+            "accuracy": 0.9824561403508771
+          },
+          {
+            "bin": 5,
+            "count": 13,
+            "confidence": 0.532316075138338,
+            "accuracy": 1
+          },
+          {
+            "bin": 6,
+            "count": 20,
+            "confidence": 0.6323907328645161,
+            "accuracy": 0.5
+          },
+          {
+            "bin": 7,
+            "count": 12,
+            "confidence": 0.7411621862042563,
+            "accuracy": 1
+          },
+          {
+            "bin": 8,
+            "count": 12,
+            "confidence": 0.8369028073234468,
+            "accuracy": 1
+          },
+          {
+            "bin": 9,
+            "count": 3,
+            "confidence": 0.956066088984742,
+            "accuracy": 1
+          }
+        ]
+      },
+      "temperature": {
+        "accuracy": 0.90625,
+        "brier": 0.2485286466970435,
+        "log_loss": 0.6876200184378684,
+        "ece": 0.3930716328153441,
+        "reliability": [
+          {
+            "bin": 4,
+            "count": 100,
+            "confidence": 0.4567507056905366,
+            "accuracy": 0.95
+          },
+          {
+            "bin": 5,
+            "count": 33,
+            "confidence": 0.5473307034134385,
+            "accuracy": 0.696969696969697
+          },
+          {
+            "bin": 6,
+            "count": 20,
+            "confidence": 0.6515164324023096,
+            "accuracy": 1
+          },
+          {
+            "bin": 7,
+            "count": 5,
+            "confidence": 0.723960958098616,
+            "accuracy": 1
+          },
+          {
+            "bin": 8,
+            "count": 2,
+            "confidence": 0.8607107646542698,
+            "accuracy": 1
+          }
+        ]
+      },
+      "isotonic": {
+        "accuracy": 0.90625,
+        "brier": 0.09338976026923998,
+        "log_loss": 0.31361453988531,
+        "ece": 0.03598918260649897,
+        "reliability": [
+          {
+            "bin": 4,
+            "count": 5,
+            "confidence": 0.42857142857142855,
+            "accuracy": 0.8
+          },
+          {
+            "bin": 5,
+            "count": 4,
+            "confidence": 0.5384615384615384,
+            "accuracy": 1
+          },
+          {
+            "bin": 6,
+            "count": 2,
+            "confidence": 0.6666666666666666,
+            "accuracy": 1
+          },
+          {
+            "bin": 7,
+            "count": 18,
+            "confidence": 0.7586206896551724,
+            "accuracy": 0.8333333333333334
+          },
+          {
+            "bin": 8,
+            "count": 99,
+            "confidence": 0.8893280632411067,
+            "accuracy": 0.8888888888888888
+          },
+          {
+            "bin": 9,
+            "count": 32,
+            "confidence": 1.0,
+            "accuracy": 1
+          }
+        ]
+      }
+    },
+    "1.5": {
+      "raw": {
+        "accuracy": 0.8,
+        "brier": 0.2573285190589147,
+        "log_loss": 0.6987817147557525,
+        "ece": 0.3726156704591792,
+        "reliability": [
+          {
+            "bin": 3,
+            "count": 34,
+            "confidence": 0.3661262692756548,
+            "accuracy": 0.7058823529411765
+          },
+          {
+            "bin": 4,
+            "count": 57,
+            "confidence": 0.44561297972378633,
+            "accuracy": 0.9824561403508771
+          },
+          {
+            "bin": 5,
+            "count": 14,
+            "confidence": 0.531478506939303,
+            "accuracy": 0.8571428571428571
+          },
+          {
+            "bin": 6,
+            "count": 25,
+            "confidence": 0.620351521380879,
+            "accuracy": 0.28
+          },
+          {
+            "bin": 7,
+            "count": 13,
+            "confidence": 0.7401340420905771,
+            "accuracy": 1
+          },
+          {
+            "bin": 8,
+            "count": 12,
+            "confidence": 0.8536504295773422,
+            "accuracy": 0.9166666666666666
+          },
+          {
+            "bin": 9,
+            "count": 5,
+            "confidence": 0.9471601924338731,
+            "accuracy": 1
+          }
+        ]
+      },
+      "temperature": {
+        "accuracy": 0.8,
+        "brier": 0.24405894346687465,
+        "log_loss": 0.678150847509681,
+        "ece": 0.3055966652200485,
+        "reliability": [
+          {
+            "bin": 4,
+            "count": 91,
+            "confidence": 0.4573628968249162,
+            "accuracy": 0.8791208791208791
+          },
+          {
+            "bin": 5,
+            "count": 39,
+            "confidence": 0.5448637568267897,
+            "accuracy": 0.48717948717948717
+          },
+          {
+            "bin": 6,
+            "count": 18,
+            "confidence": 0.6439010584987125,
+            "accuracy": 1
+          },
+          {
+            "bin": 7,
+            "count": 9,
+            "confidence": 0.7376786631484676,
+            "accuracy": 0.8888888888888888
+          },
+          {
+            "bin": 8,
+            "count": 3,
+            "confidence": 0.8349564828855424,
+            "accuracy": 1
+          }
+        ]
+      },
+      "isotonic": {
+        "accuracy": 0.8,
+        "brier": 0.1495099774221795,
+        "log_loss": 0.5797976820603563,
+        "ece": 0.11927459097624012,
+        "reliability": [
+          {
+            "bin": 0,
+            "count": 1,
+            "confidence": 0.0,
+            "accuracy": 0
+          },
+          {
+            "bin": 4,
+            "count": 6,
+            "confidence": 0.42857142857142855,
+            "accuracy": 0.16666666666666666
+          },
+          {
+            "bin": 5,
+            "count": 3,
+            "confidence": 0.5384615384615384,
+            "accuracy": 1
+          },
+          {
+            "bin": 6,
+            "count": 1,
+            "confidence": 0.6666666666666666,
+            "accuracy": 0
+          },
+          {
+            "bin": 7,
+            "count": 10,
+            "confidence": 0.7586206896551724,
+            "accuracy": 1
+          },
+          {
+            "bin": 8,
+            "count": 108,
+            "confidence": 0.8893280632411067,
+            "accuracy": 0.7777777777777778
+          },
+          {
+            "bin": 9,
+            "count": 31,
+            "confidence": 1.0,
+            "accuracy": 0.967741935483871
+          }
+        ]
+      }
+    }
+  },
+  "risk_coverage": [
+    {
+      "threshold": 0.5,
+      "coverage": 0.9708333333333333,
+      "error_rate": 0.10085836909871249
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.9416666666666667,
+      "error_rate": 0.0995575221238938
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.875,
+      "error_rate": 0.09999999999999998
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.20833333333333334,
+      "error_rate": 0.010000000000000009
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.20833333333333334,
+      "error_rate": 0.010000000000000009
+    }
+  ],
+  "paired_brier_delta_ci": [
+    -0.1894503923433681,
+    -0.1299864326417652
+  ],
+  "decision_rule": "unchanged from v1.0; confidence describes correctness of the existing output, not class probability"
+}

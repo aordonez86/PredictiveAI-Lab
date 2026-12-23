@@ -1,0 +1,62 @@
+{
+  "version": "1.1.0",
+  "evidence": "synthetic battery maintenance audit",
+  "counts": {
+    "train": 120,
+    "calibration": 160,
+    "test": 360
+  },
+  "thresholds": {
+    "residual_cusum": 26.666666666666668,
+    "original_multichannel": 45.47247112019631,
+    "thermal_only": 2.1343099999999993
+  },
+  "metrics": {
+    "residual_cusum": {
+      "precision": 1.0,
+      "recall": 0.9170731707317074,
+      "f1": 0.9567430025445294,
+      "false_positive_rate": 0.0,
+      "average_precision": 1.0000000000000007,
+      "median_post_onset_delay_samples": 27.0,
+      "pre_onset_alerts": 0,
+      "per_anomaly_recall": {
+        "thermal_rise": 0.9622641509433962,
+        "resistance_growth": 0.9347826086956522,
+        "cooling_loss": 0.9827586206896551,
+        "sensor_dropout": 0.7708333333333334
+      }
+    },
+    "original_multichannel": {
+      "precision": 1.0,
+      "recall": 0.7902439024390244,
+      "f1": 0.8828337874659401,
+      "false_positive_rate": 0.0,
+      "average_precision": 1.0000000000000007,
+      "median_post_onset_delay_samples": 25.0,
+      "pre_onset_alerts": 0,
+      "per_anomaly_recall": {
+        "thermal_rise": 0.8490566037735849,
+        "resistance_growth": 0.5217391304347826,
+        "cooling_loss": 0.7758620689655172,
+        "sensor_dropout": 1.0
+      }
+    },
+    "thermal_only": {
+      "precision": 0.8299319727891157,
+      "recall": 0.5951219512195122,
+      "f1": 0.6931818181818181,
+      "false_positive_rate": 0.16129032258064516,
+      "average_precision": 0.8592396646529185,
+      "median_post_onset_delay_samples": 8,
+      "pre_onset_alerts": 17,
+      "per_anomaly_recall": {
+        "thermal_rise": 1.0,
+        "resistance_growth": 0.13043478260869565,
+        "cooling_loss": 1.0,
+        "sensor_dropout": 0.10416666666666667
+      }
+    }
+  },
+  "interpretation": "Sample delays only. First 36 samples are a presumed healthy local reference, not a deployment guarantee."
+}

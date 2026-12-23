@@ -37,6 +37,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Acquire CAP schema and dependency
+        if: matrix.project == 'capsafe-alert-integrity'
+        working-directory: capsafe-alert-integrity
+        run: |
+          python -m pip install -r requirements-v11.txt
+          curl --fail --location --retry 3 --max-time 60 https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.xsd -o "$RUNNER_TEMP/CAP-v1.2.xsd"
+          echo "CAP_SCHEMA=$RUNNER_TEMP/CAP-v1.2.xsd" >> "$GITHUB_ENV"
+
       - name: Test and reproduce ${{ matrix.project }}
         working-directory: ${{ matrix.project }}
         run: |
@@ -47,3 +55,14 @@ jobs:
           python -m json.tool sources.json >/dev/null
           grep -qi synthetic index.html
           git diff --exit-code results.json results.md index.html
+          if [ "${{ matrix.project }}" = "capsafe-alert-integrity" ]; then
+            python evaluate_v11.py --schema "$CAP_SCHEMA"
+            git diff --exit-code results-v11.json conformance.html
+          elif [ "${{ matrix.project }}" = "lumos-open-sky-vision" ]; then
+            python evaluate_v11.py
+            git diff --exit-code results-v11.json confidence.html
+          else
+            python evaluate_v11.py
+            git diff --exit-code results-v11.json residual.html
+          fi
+          python -m json.tool results-v11.json >/dev/null

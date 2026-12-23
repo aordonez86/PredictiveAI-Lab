@@ -153,7 +153,7 @@ Select a project below and follow its README to install and reproduce its result
 | [NIMBUS](nimbus-radar-integrity/) | Civil weather-radar integrity | Robust clean-reference features, calibrated threshold, synthetic degradations and per-class recall | Research MVP v1.0 |
 | [SEISMOLOG](seismolog-event-integrity/) | Civil seismic-catalog integrity | Probabilistic record linkage, geodesic scoring, ambiguity abstention and revision audit | Research MVP v1.0 |
 | [CIVITAS](civitas-damage-review/) | Civil post-disaster review | Robust image registration, change segmentation, uncertainty band and human-review prioritization | Research MVP v1.0 |
-| [LUMOS](lumos-open-sky-vision/) | Civil visual airspace review | Interpretable image features, open-set rejection, session-level splits and bird false-alarm audit | Research MVP v1.0 |
-| [CAPSAFE](capsafe-alert-integrity/) | Civil public-warning assurance | CAP structure, lifecycle, geometry, provenance, bilingual and clarity checks | Research MVP v1.0 |
-| [THERMIS](thermis-battery-safety/) | Civil backup-power safety | Robust multichannel anomaly screening, held-out shift and temperature-only comparison | Research MVP v1.0 |
+| [LUMOS](lumos-open-sky-vision/) | Civil visual airspace review | Interpretable image features, open-set rejection, session-level splits and bird false-alarm audit | Research MVP v1.1 |
+| [CAPSAFE](capsafe-alert-integrity/) | Civil public-warning assurance | CAP structure, lifecycle, geometry, provenance, bilingual and clarity checks | Research MVP v1.1 |
+| [THERMIS](thermis-battery-safety/) | Civil backup-power safety | Robust multichannel anomaly screening, held-out shift and temperature-only comparison | Research MVP v1.1 |
 

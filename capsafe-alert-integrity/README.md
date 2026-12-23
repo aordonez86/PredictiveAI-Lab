@@ -40,11 +40,12 @@ clean-message false rejection, and precision and recall for every corruption.
 
 ## Reproduce
 
-Python 3.11 or newer is sufficient. The reproducible benchmark makes no network
-calls and uses no third-party packages.
+For the original v1.0 benchmark, Python 3.11 or newer is sufficient. It makes
+no network calls and uses no third-party packages. For the full suite and
+v1.1 audit, follow the setup in Version 1.1 below.
 
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -p test_capsafe.py -v
 python -m compileall -q .
 python evaluate.py
 python -m json.tool results.json >/dev/null
@@ -83,3 +84,31 @@ delay, source terms, and the distinction between archived and active alerts.
 Primary references, source terms, and intended uses are listed in
 `sources.json`. Only original code and generated exercise evidence are
 committed. External specifications and datasets retain their own terms.
+
+## Version 1.1 — official schema and exercise lifecycle
+
+Install the explicit dependency and acquire the unmodified official OASIS CAP
+1.2 schema locally. The schema is not redistributed in this repository.
+
+```sh
+python -m pip install -r requirements-v11.txt
+curl --fail --location https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.xsd -o /tmp/CAP-v1.2.xsd
+export CAP_SCHEMA=/tmp/CAP-v1.2.xsd
+python -m unittest discover -s tests -v
+python evaluate_v11.py --schema "$CAP_SCHEMA"
+```
+
+`conformance.py` checks the SHA-256 of the schema, parses without external
+entity resolution or network access, rejects DOCTYPEs, bounds XML size, checks
+schema conformance and exercises sender/identifier/sent references to active
+messages. The existing geometry, language and local policy checks remain in
+v1.0. Results and an offline summary are available in [results-v11.json](results-v11.json)
+and [conformance.html](conformance.html).
+
+The bounded study matched all expected issue sets across 200 generated cases
+from ten known families, including 40 clean controls. No clean control was
+rejected. The original checker flagged only the missing-severity family among
+these mutations. The known families are construction-based tests, not an
+independent sample of real alerts. This is a partial lifecycle policy for
+exercise messages, not full semantic or digital-signature certification.
+The normative schema is from [OASIS CAP 1.2](https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.xsd).

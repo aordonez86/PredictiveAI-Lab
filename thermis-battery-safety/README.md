@@ -84,3 +84,23 @@ synthetic benchmark.
 Primary repositories, intended uses, and access notes are listed in
 `sources.json`. Only original code and generated synthetic evidence are
 committed. External datasets retain their individual terms and citations.
+
+## Version 1.1 — residual monitoring
+
+Run `python evaluate_v11.py` to generate [results-v11.json](results-v11.json)
+and the offline [residual audit](residual.html). This separate synthetic study
+fits current-conditioned thermal and voltage residuals to the first 36 presumed
+healthy samples of each series. Robust scaling and a positive CUSUM monitor
+subsequent windows. The voltage correction uses measured reference impedance.
+Thresholds are selected on 160 calibration series using the same nominal
+false-positive constraint; 120 training series and 360 new held-out series
+are disjoint. Each comparator sees identical series and prefix endpoints.
+
+Residual recall was 91.71% versus 79.02% for the original multichannel score.
+Both had zero observed false positives on the test partition. Median delay
+among detected post-onset cases was 27 versus 25 samples; dropout recall fell
+from 100% to 77.08%. Temperature-only recall was 59.51% with 16.13% false
+positives. Sample delay is conditional on a detected post-onset case. An initial
+healthy reference is an assumption, missing residual channels can reduce
+sensitivity, and zero observed false alarms is not a population guarantee.
+The score is for qualified maintenance review only.

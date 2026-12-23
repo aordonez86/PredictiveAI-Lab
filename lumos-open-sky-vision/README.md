@@ -80,3 +80,23 @@ does not certify this software or provide evaluation data.
 Primary sources, access restrictions, and intended uses are recorded in
 `sources.json`. Only original code and generated synthetic evidence are
 committed. Repository licensing does not override external data terms.
+
+## Version 1.1 — confidence audit
+
+Run `python evaluate_v11.py` to regenerate [results-v11.json](results-v11.json)
+and the offline [confidence audit](confidence.html). The original evaluation
+and decision rule remain available. A new 24-session calibration partition and
+30 held-out sessions (480 frames) compare the raw output score with binary
+correctness calibration using temperature scaling and isotonic regression.
+Four session-grouped folds select the method by log loss before test evaluation.
+The score describes correctness of the existing output, including rejection.
+It is not a class probability. The temperature baseline operates on the binary
+correctness score rather than the original multiclass logits.
+
+Isotonic calibration reduced Brier loss from 0.2575 to 0.0974 and ten-bin ECE
+from 0.4102 to 0.0350; accuracy stayed at 88.75%. The strongest synthetic shift
+had ECE 0.1193 after calibration. Session bootstrap intervals, reliability bins
+and descriptive risk/coverage points are reported in the JSON. The fixed
+classifier is not retrained, and these results do not establish calibration on
+real images. See [Guo et al., ICML 2017](https://proceedings.mlr.press/v70/guo17a.html)
+for calibration methodology.

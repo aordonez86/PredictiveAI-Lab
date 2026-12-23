@@ -1,0 +1,60 @@
+{
+  "version": "1.1.0",
+  "evidence": "synthetic exercise mutations, official unmodified XSD",
+  "cases": 200,
+  "exact_match": 1.0,
+  "clean_false_rejection": 0.0,
+  "families": {
+    "clean": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    },
+    "clean_chain": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    },
+    "enum": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    },
+    "order": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    },
+    "extra": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    },
+    "duplicate_element": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    },
+    "scope_metadata": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    },
+    "missing_severity": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 20
+    },
+    "bad_reference": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    },
+    "cancelled_reference": {
+      "cases": 20,
+      "exact": 20,
+      "legacy_flagged": 0
+    }
+  },
+  "scope": "Schema validation and exercise lifecycle only; v1.0 local language and geometry policy remains separately available."
+}

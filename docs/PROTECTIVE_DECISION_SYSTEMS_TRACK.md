@@ -51,3 +51,12 @@ accuracy. Image and battery generators introduce held-out shifts to test model
 behavior, although their metrics remain synthetic. A real pilot requires a
 frozen data snapshot, licensing review, prospective labels, operator-defined
 acceptance criteria, privacy review, and independent false-alarm analysis.
+
+## Version 1.1 reproducible audits
+
+Each project adds a separate seeded evaluation, retaining the v1.0 evidence.
+LUMOS audits fixed-output confidence by capture session. THERMIS compares
+past-only residual monitoring on paired series. CAPSAFE checks the official
+CAP 1.2 XSD and ten controlled exercise mutation families. Hardware or field
+validation has not been performed. See each project's README for reproduction
+commands, metrics and limitations.
