@@ -1,0 +1,21 @@
+{
+  "dataset": "Nivel Instantáneo del Rio",
+  "source": "https://www.datos.gov.co/Ambiente-y-Desarrollo-Sostenible/Nivel-Instant-neo-del-Rio/bdmn-sqnh",
+  "api": "https://www.datos.gov.co/resource/bdmn-sqnh.json",
+  "retrieved": "2026-12-24",
+  "attribution": "Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), Colombia",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "station_code": "0022057010",
+  "sensor_code": "0230",
+  "query_where": "codigoestacion='0022057010' AND codigosensor='0230' AND fechaobservacion between '2023-01-01T00:00:00' and '2025-12-31T23:59:59'",
+  "query_select": "fechaobservacion,valorobservado,unidadmedida",
+  "query_order": "fechaobservacion",
+  "query_limit": 50000,
+  "raw_sha256": "c24844ccc8121575030e945bc0519b38b3fc145171b6653ea1701599f2eb6697",
+  "raw_rows": 3298,
+  "processed_rows": 2941,
+  "rejected_2025_rows": 0,
+  "transform": "Keep 2025, finite values with declared mt, median by reported local hour; no coordinate fields, no interpolation, no unit correction. Raw source unvalidated.",
+  "snapshot_sha256": "6ecb69f8ee559d350bff722b60bd51d18bdaab937880880aa52af626f12cb839"
+}

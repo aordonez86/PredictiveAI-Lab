@@ -1,0 +1,12 @@
+[
+  {"cue":{"id":"normal-text-pass","foreground":"#FFFFFF","background":"#000000","kind":"text","colorOnly":false},"expected":[]},
+  {"cue":{"id":"normal-text-fail","foreground":"#777777","background":"#FFFFFF","kind":"text","colorOnly":false},"expected":["insufficient-contrast"]},
+  {"cue":{"id":"large-text-pass","foreground":"#777777","background":"#FFFFFF","kind":"large-text","colorOnly":false},"expected":[]},
+  {"cue":{"id":"graphic-fail","foreground":"#CCCCCC","background":"#FFFFFF","kind":"graphic","colorOnly":false},"expected":["insufficient-contrast"]},
+  {"cue":{"id":"color-only-warning","foreground":"#FFFFFF","background":"#000000","kind":"graphic","colorOnly":true},"expected":["color-only-meaning"]},
+  {"cue":{"id":"dark-text-pass","foreground":"#E8EEF0","background":"#0B1013","kind":"text","colorOnly":false},"expected":[]},
+  {"cue":{"id":"unknown-semantics","foreground":"#FFFFFF","background":"#000000","kind":"text"},"expected":["color-independence-not-reviewed"]},
+  {"cue":{"id":"double-failure","foreground":"#555555","background":"#444444","kind":"graphic","colorOnly":true},"expected":["insufficient-contrast","color-only-meaning"]},
+  {"cue":{"id":"equal-colors","foreground":"#123456","background":"#123456","kind":"text","colorOnly":false},"expected":["insufficient-contrast"]},
+  {"cue":{"id":"dark-accent","foreground":"#8CD7BF","background":"#0B1013","kind":"graphic","colorOnly":false},"expected":[]}
+]

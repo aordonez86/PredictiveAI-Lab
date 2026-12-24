@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {audit,recommend,type Cue} from './lucent.ts';
+const cases: {cue:Cue; expected:string[]}[]=JSON.parse(readFileSync(new URL('./fixtures.json',import.meta.url),'utf8'));
+const results=audit(cases.map(x=>x.cue));
+const exact=results.filter((r,i)=>JSON.stringify(r.issues)===JSON.stringify(cases[i].expected)).length;
+const candidates=['#FFFFFF','#E8EEF0','#8CD7BF','#9BC6EB','#E4BC79','#111111','#000000'];
+const suggestions=results.map((r,i)=>({id:r.id,replacement:r.issues.includes('insufficient-contrast')?recommend(cases[i].cue.background,cases[i].cue.foreground,candidates,r.minimum):null}));
+const report={evidence:'hand-labelled synthetic design-token fixtures; no rendered DOM certification',cases:cases.length,exact_issue_matches:exact,results,suggestions};
+writeFileSync(new URL('./results.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify(report,null,2));

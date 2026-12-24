@@ -1,0 +1,47 @@
+name: Civil review evidence
+on:
+  push:
+    paths:
+      - 'rivus-hydrological-intelligence/**'
+      - 'provis-humanitarian-supply/**'
+      - 'lucent-accessibility/**'
+      - 'scripts/render_civil_review_dashboards.py'
+      - '.github/workflows/civil-review-evidence.yml'
+  pull_request:
+    paths:
+      - 'rivus-hydrological-intelligence/**'
+      - 'provis-humanitarian-supply/**'
+      - 'lucent-accessibility/**'
+      - 'scripts/render_civil_review_dashboards.py'
+      - '.github/workflows/civil-review-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [rivus-hydrological-intelligence, provis-humanitarian-supply, lucent-accessibility]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        if: matrix.project == 'lucent-accessibility'
+        with:
+          node-version: '24'
+      - name: Evaluate and regenerate evidence
+        working-directory: ${{ matrix.project }}
+        run: |
+          case '${{ matrix.project }}' in
+            rivus-hydrological-intelligence) python -m unittest -v; python rivus.py ;;
+            provis-humanitarian-supply) python -m unittest -v; python provis.py ;;
+            lucent-accessibility) node --test lucent.test.ts; node evaluate.ts ;;
+          esac
+          python ../scripts/render_civil_review_dashboards.py '${{ matrix.project }}'
+          python -m json.tool results.json >/dev/null
+          git diff --exit-code results.json index.html

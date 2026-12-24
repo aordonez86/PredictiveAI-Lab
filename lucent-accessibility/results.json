@@ -1,0 +1,122 @@
+{
+  "evidence": "hand-labelled synthetic design-token fixtures; no rendered DOM certification",
+  "cases": 10,
+  "exact_issue_matches": 10,
+  "results": [
+    {
+      "id": "normal-text-pass",
+      "ratio": 21,
+      "minimum": 4.5,
+      "issues": []
+    },
+    {
+      "id": "normal-text-fail",
+      "ratio": 4.478089453577214,
+      "minimum": 4.5,
+      "issues": [
+        "insufficient-contrast"
+      ]
+    },
+    {
+      "id": "large-text-pass",
+      "ratio": 4.478089453577214,
+      "minimum": 3,
+      "issues": []
+    },
+    {
+      "id": "graphic-fail",
+      "ratio": 1.6059285649300714,
+      "minimum": 3,
+      "issues": [
+        "insufficient-contrast"
+      ]
+    },
+    {
+      "id": "color-only-warning",
+      "ratio": 21,
+      "minimum": 3,
+      "issues": [
+        "color-only-meaning"
+      ]
+    },
+    {
+      "id": "dark-text-pass",
+      "ratio": 16.323607463699187,
+      "minimum": 4.5,
+      "issues": []
+    },
+    {
+      "id": "unknown-semantics",
+      "ratio": 21,
+      "minimum": 4.5,
+      "issues": [
+        "color-independence-not-reviewed"
+      ]
+    },
+    {
+      "id": "double-failure",
+      "ratio": 1.3064435709202138,
+      "minimum": 3,
+      "issues": [
+        "insufficient-contrast",
+        "color-only-meaning"
+      ]
+    },
+    {
+      "id": "equal-colors",
+      "ratio": 1,
+      "minimum": 4.5,
+      "issues": [
+        "insufficient-contrast"
+      ]
+    },
+    {
+      "id": "dark-accent",
+      "ratio": 11.466718661236627,
+      "minimum": 3,
+      "issues": []
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "normal-text-pass",
+      "replacement": null
+    },
+    {
+      "id": "normal-text-fail",
+      "replacement": "#111111"
+    },
+    {
+      "id": "large-text-pass",
+      "replacement": null
+    },
+    {
+      "id": "graphic-fail",
+      "replacement": "#111111"
+    },
+    {
+      "id": "color-only-warning",
+      "replacement": null
+    },
+    {
+      "id": "dark-text-pass",
+      "replacement": null
+    },
+    {
+      "id": "unknown-semantics",
+      "replacement": null
+    },
+    {
+      "id": "double-failure",
+      "replacement": "#8CD7BF"
+    },
+    {
+      "id": "equal-colors",
+      "replacement": "#8CD7BF"
+    },
+    {
+      "id": "dark-accent",
+      "replacement": null
+    }
+  ]
+}

@@ -156,4 +156,6 @@ Select a project below and follow its README to install and reproduce its result
 | [LUMOS](lumos-open-sky-vision/) | Civil visual airspace review | Interpretable image features, open-set rejection, session-level splits and bird false-alarm audit | Research MVP v1.1 |
 | [CAPSAFE](capsafe-alert-integrity/) | Civil public-warning assurance | CAP structure, lifecycle, geometry, provenance, bilingual and clarity checks | Research MVP v1.1 |
 | [THERMIS](thermis-battery-safety/) | Civil backup-power safety | Robust multichannel anomaly screening, held-out shift and temperature-only comparison | Research MVP v1.1 |
-
+| [RIVUS](rivus-hydrological-intelligence/) | Civil hydrological review | Historical IDEAM observations, quantile regression, conformalized intervals and chronological evaluation | Research MVP v1.0 |
+| [PROVIS](provis-humanitarian-supply/) | Civil humanitarian supply assurance | Synthetic perishable inventory, FEFO, integer policy search and paired Monte Carlo | Research MVP v1.0 |
+| [LUCENT](lucent-accessibility/) | Civil emergency information accessibility | TypeScript design-token audit, WCAG contrast, color-use review and palette search | Research MVP v1.0 |

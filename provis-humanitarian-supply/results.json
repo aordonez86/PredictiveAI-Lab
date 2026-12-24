@@ -1,0 +1,121 @@
+{
+  "evidence": "synthetic aggregate civilian consumable inventory",
+  "horizon_days": 60,
+  "calibration_scenarios": 180,
+  "test_scenarios_per_regime": 300,
+  "policies": {
+    "fifo_fixed": [
+      "FIFO",
+      30,
+      40
+    ],
+    "fefo_fixed": [
+      "FEFO",
+      30,
+      40
+    ],
+    "fefo_tuned": [
+      "FEFO",
+      50,
+      20
+    ]
+  },
+  "cost_weights": {
+    "unmet": 5,
+    "expired": 2,
+    "holding_unit_day": 0.05,
+    "ordered": 1
+  },
+  "regimes": {
+    "standard": {
+      "fifo_fixed": {
+        "fill_rate": 0.992852974685303,
+        "mean_expired": 2.8366666666666664,
+        "mean_unmet": 4.286666666666667,
+        "mean_ordered": 575.0666666666667,
+        "mean_cost_index": 679.368,
+        "cvar90_cost": 735.2633333333333
+      },
+      "fefo_fixed": {
+        "fill_rate": 0.9934031733681608,
+        "mean_expired": 0,
+        "mean_unmet": 3.9566666666666666,
+        "mean_ordered": 573.4666666666667,
+        "mean_cost_index": 670.6596666666667,
+        "cvar90_cost": 728.92
+      },
+      "fefo_tuned": {
+        "fill_rate": 1.0,
+        "mean_expired": 0,
+        "mean_unmet": 0,
+        "mean_ordered": 585.4666666666667,
+        "mean_cost_index": 691.6965,
+        "cvar90_cost": 730.5933333333334
+      },
+      "paired_tuned_minus_fifo_cost_ci95": [
+        9.449166666666663,
+        15.012499999999998
+      ]
+    },
+    "surge": {
+      "fifo_fixed": {
+        "fill_rate": 0.7679670642432587,
+        "mean_expired": 2.64,
+        "mean_unmet": 175.28,
+        "mean_ordered": 552,
+        "mean_cost_index": 1480.5948333333333,
+        "cvar90_cost": 1735.35
+      },
+      "fefo_fixed": {
+        "fill_rate": 0.7697718236895638,
+        "mean_expired": 0.016666666666666666,
+        "mean_unmet": 173.91666666666666,
+        "mean_ordered": 550.8,
+        "mean_cost_index": 1467.5365,
+        "cvar90_cost": 1717.8416666666667
+      },
+      "fefo_tuned": {
+        "fill_rate": 0.9121845532006901,
+        "mean_expired": 0,
+        "mean_unmet": 66.33666666666667,
+        "mean_ordered": 666.2666666666667,
+        "mean_cost_index": 1060.4178333333334,
+        "cvar90_cost": 1222.23
+      },
+      "paired_tuned_minus_fifo_cost_ci95": [
+        -433.304,
+        -405.02483333333333
+      ]
+    },
+    "slow_demand": {
+      "fifo_fixed": {
+        "fill_rate": 0.9638125520478462,
+        "mean_expired": 90.77,
+        "mean_unmet": 14.34,
+        "mean_ordered": 448.53333333333336,
+        "mean_cost_index": 793.8743333333333,
+        "cvar90_cost": 973.37
+      },
+      "fefo_fixed": {
+        "fill_rate": 0.968994204288322,
+        "mean_expired": 80.41,
+        "mean_unmet": 12.286666666666667,
+        "mean_ordered": 440.93333333333334,
+        "mean_cost_index": 756.3896666666667,
+        "cvar90_cost": 931.935
+      },
+      "fefo_tuned": {
+        "fill_rate": 0.9980316450904686,
+        "mean_expired": 86.03,
+        "mean_unmet": 0.78,
+        "mean_ordered": 467.2,
+        "mean_cost_index": 762.249,
+        "cvar90_cost": 870.5933333333334
+      },
+      "paired_tuned_minus_fifo_cost_ci95": [
+        -42.68066666666667,
+        -21.354999999999997
+      ]
+    }
+  }
+}
