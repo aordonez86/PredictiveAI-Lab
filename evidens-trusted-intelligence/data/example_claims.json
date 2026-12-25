@@ -1,0 +1,5 @@
+[
+  {"subject":"UNGRD community risk guide","field":"publication year","value":"2013","unit":"count","as_of":"2026-12-25","citations":["ungrd-guide-year"]},
+  {"subject":"UNGRD community risk guide","field":"publication year","value":"2026","unit":"count","as_of":"2026-12-25","citations":["ungrd-guide-year"]},
+  {"subject":"NIST SP 800-34 Revision 1","field":"publication year","value":"2010","unit":"count","as_of":"2026-12-25","citations":["ungrd-guide-year"]}
+]

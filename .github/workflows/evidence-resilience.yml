@@ -1,0 +1,45 @@
+name: Civil evidence and resilience
+on:
+  push:
+    paths:
+      - 'evidens-trusted-intelligence/**'
+      - 'restora-digital-resilience/**'
+      - 'terrae-landslide-intelligence/**'
+      - 'scripts/render_evidence_resilience_dashboards.py'
+      - '.github/workflows/evidence-resilience.yml'
+  pull_request:
+    paths:
+      - 'evidens-trusted-intelligence/**'
+      - 'restora-digital-resilience/**'
+      - 'terrae-landslide-intelligence/**'
+      - 'scripts/render_evidence_resilience_dashboards.py'
+      - '.github/workflows/evidence-resilience.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [evidens-trusted-intelligence, restora-digital-resilience, terrae-landslide-intelligence]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and reproduce evidence
+        working-directory: ${{ matrix.project }}
+        run: |
+          python -m unittest -v
+          python -m compileall -q .
+          case '${{ matrix.project }}' in
+            evidens-trusted-intelligence) python evaluate.py; python evidens.py data/example_claims.json ;;
+            restora-digital-resilience) python restora.py ;;
+            terrae-landslide-intelligence) python terrae.py ;;
+          esac
+          python ../scripts/render_evidence_resilience_dashboards.py '${{ matrix.project }}'
+          python -m json.tool results.json >/dev/null
+          git diff --exit-code results.json index.html

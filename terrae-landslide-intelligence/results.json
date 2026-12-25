@@ -1,0 +1,117 @@
+{
+  "evidence": "public aggregate historical catalog records, not verified distinct events or population incidence",
+  "nasa_all": {
+    "records": 503,
+    "unknown_trigger_fraction": 0.7455268389662028,
+    "tolima_fraction_of_known": 0.7405189620758483,
+    "department_hhi": 0.5549977888534309
+  },
+  "nasa_by_source": {
+    "Combeima": {
+      "records": 366,
+      "unknown_trigger_fraction": 1.0,
+      "tolima_fraction_of_known": 1.0,
+      "department_hhi": 1.0
+    },
+    "GLC": {
+      "records": 127,
+      "unknown_trigger_fraction": 0.07086614173228346,
+      "tolima_fraction_of_known": 0.032,
+      "department_hhi": 0.091968
+    },
+    "LRC": {
+      "records": 10,
+      "unknown_trigger_fraction": 0.0,
+      "tolima_fraction_of_known": 0.1,
+      "department_hhi": 0.22
+    }
+  },
+  "leave_one_source_out": {
+    "Combeima": {
+      "records": 137,
+      "unknown_trigger_fraction": 0.06569343065693431,
+      "tolima_fraction_of_known": 0.037037037037037035,
+      "department_hhi": 0.09267489711934156
+    },
+    "GLC": {
+      "records": 376,
+      "unknown_trigger_fraction": 0.973404255319149,
+      "tolima_fraction_of_known": 0.976063829787234,
+      "department_hhi": 0.9528491398822997
+    },
+    "LRC": {
+      "records": 493,
+      "unknown_trigger_fraction": 0.7606490872210954,
+      "tolima_fraction_of_known": 0.7535641547861507,
+      "department_hhi": 0.5737532198721591
+    }
+  },
+  "nasa_year_counts": {
+    "1985": 1,
+    "2006": 3,
+    "2007": 5,
+    "2008": 21,
+    "2009": 103,
+    "2010": 46,
+    "2011": 76,
+    "2012": 169,
+    "2013": 3,
+    "2014": 21,
+    "2015": 14,
+    "2016": 9,
+    "2017": 4,
+    "2018": 17,
+    "2019": 7,
+    "2020": 2,
+    "2023": 2
+  },
+  "nasa_department_counts": {
+    "Antioquia": 30,
+    "Bolívar": 1,
+    "Boyacá": 3,
+    "Caldas": 14,
+    "Caquetá": 3,
+    "Cauca": 8,
+    "Cesar": 1,
+    "Chocó": 3,
+    "Cundinamarca": 10,
+    "Córdoba": 3,
+    "Distrito Capital de Bogotá": 4,
+    "Huila": 6,
+    "Magdalena": 3,
+    "Meta": 1,
+    "Nariño": 7,
+    "Norte de Santander": 5,
+    "Putumayo": 2,
+    "Quindío": 2,
+    "Risaralda": 4,
+    "Santander": 13,
+    "Sucre": 1,
+    "Tolima": 371,
+    "Valle del Cauca": 6,
+    "unknown": 2
+  },
+  "nasa_category_counts": {
+    "Landslide": 2,
+    "complex": 11,
+    "debris_flow": 3,
+    "lahar": 1,
+    "landslide": 94,
+    "mudslide": 28,
+    "rock_fall": 3,
+    "rotational_slide": 166,
+    "translational_slide": 19,
+    "unknown": 176
+  },
+  "sgc_total": 6826,
+  "sgc_type_counts": {
+    "Caida": 1196,
+    "Deformaciones gravitacionales": 8,
+    "Deslizamiento": 3900,
+    "Flujo": 1064,
+    "Propagación lateral": 4,
+    "Reptación": 595,
+    "Volcamiento": 59
+  },
+  "comparison_boundary": "SGC layer has no occurrence-date or administrative-division field. Catalog and inventory counts cannot estimate equal coverage, overlap, risk or reporting completeness."
+}

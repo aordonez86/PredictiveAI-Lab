@@ -1,0 +1,122 @@
+{
+  "evidence": "synthetic accidental file loss or corruption in disposable temporary directories",
+  "cases": 100,
+  "files_per_case": 24,
+  "regimes": {
+    "intact": {
+      "presence_only": {
+        "files_expected": 480,
+        "verified": 480,
+        "invalid_written": 0,
+        "complete_restores": 20,
+        "verified_fraction": 1.0
+      },
+      "verified_primary": {
+        "files_expected": 480,
+        "verified": 480,
+        "invalid_written": 0,
+        "complete_restores": 20,
+        "verified_fraction": 1.0
+      },
+      "verified_redundant": {
+        "files_expected": 480,
+        "verified": 480,
+        "invalid_written": 0,
+        "complete_restores": 20,
+        "verified_fraction": 1.0
+      }
+    },
+    "missing": {
+      "presence_only": {
+        "files_expected": 480,
+        "verified": 360,
+        "invalid_written": 0,
+        "complete_restores": 0,
+        "verified_fraction": 0.75
+      },
+      "verified_primary": {
+        "files_expected": 480,
+        "verified": 360,
+        "invalid_written": 0,
+        "complete_restores": 0,
+        "verified_fraction": 0.75
+      },
+      "verified_redundant": {
+        "files_expected": 480,
+        "verified": 480,
+        "invalid_written": 0,
+        "complete_restores": 20,
+        "verified_fraction": 1.0
+      }
+    },
+    "corrupt": {
+      "presence_only": {
+        "files_expected": 480,
+        "verified": 360,
+        "invalid_written": 120,
+        "complete_restores": 0,
+        "verified_fraction": 0.75
+      },
+      "verified_primary": {
+        "files_expected": 480,
+        "verified": 360,
+        "invalid_written": 0,
+        "complete_restores": 0,
+        "verified_fraction": 0.75
+      },
+      "verified_redundant": {
+        "files_expected": 480,
+        "verified": 480,
+        "invalid_written": 0,
+        "complete_restores": 20,
+        "verified_fraction": 1.0
+      }
+    },
+    "mixed": {
+      "presence_only": {
+        "files_expected": 480,
+        "verified": 320,
+        "invalid_written": 80,
+        "complete_restores": 0,
+        "verified_fraction": 0.6666666666666666
+      },
+      "verified_primary": {
+        "files_expected": 480,
+        "verified": 320,
+        "invalid_written": 0,
+        "complete_restores": 0,
+        "verified_fraction": 0.6666666666666666
+      },
+      "verified_redundant": {
+        "files_expected": 480,
+        "verified": 480,
+        "invalid_written": 0,
+        "complete_restores": 20,
+        "verified_fraction": 1.0
+      }
+    },
+    "both_degraded": {
+      "presence_only": {
+        "files_expected": 480,
+        "verified": 320,
+        "invalid_written": 80,
+        "complete_restores": 0,
+        "verified_fraction": 0.6666666666666666
+      },
+      "verified_primary": {
+        "files_expected": 480,
+        "verified": 320,
+        "invalid_written": 0,
+        "complete_restores": 0,
+        "verified_fraction": 0.6666666666666666
+      },
+      "verified_redundant": {
+        "files_expected": 480,
+        "verified": 440,
+        "invalid_written": 0,
+        "complete_restores": 0,
+        "verified_fraction": 0.9166666666666666
+      }
+    }
+  }
+}

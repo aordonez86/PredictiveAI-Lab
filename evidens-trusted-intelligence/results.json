@@ -1,0 +1,85 @@
+{
+  "evidence": "240 synthetic structured citation fixtures; separate three public metadata demonstrations",
+  "cases": 240,
+  "exact_matches": 240,
+  "label_counts": {
+    "supported": 60,
+    "contradicted": 30,
+    "citation_mismatch": 30,
+    "missing_citation": 60,
+    "stale_citation": 30,
+    "conflicting_evidence": 30
+  },
+  "per_label_matches": {
+    "supported": 60,
+    "contradicted": 30,
+    "citation_mismatch": 30,
+    "missing_citation": 60,
+    "stale_citation": 30,
+    "conflicting_evidence": 30
+  },
+  "false_accepts": {
+    "citation_exists": 120,
+    "structured": 0
+  },
+  "accepted": {
+    "citation_exists": 180,
+    "structured": 60
+  },
+  "unsupported_cases": 180,
+  "public_demonstrations": [
+    {
+      "claim": {
+        "subject": "UNGRD community risk guide",
+        "field": "publication year",
+        "value": "2013",
+        "unit": "count",
+        "as_of": "2026-12-25",
+        "citations": [
+          "ungrd-guide-year"
+        ]
+      },
+      "verdict": "supported",
+      "candidate_citations": [
+        "ungrd-guide-year",
+        "ungrd-guide-language",
+        "nist-guide-year"
+      ]
+    },
+    {
+      "claim": {
+        "subject": "UNGRD community risk guide",
+        "field": "publication year",
+        "value": "2026",
+        "unit": "count",
+        "as_of": "2026-12-25",
+        "citations": [
+          "ungrd-guide-year"
+        ]
+      },
+      "verdict": "contradicted",
+      "candidate_citations": [
+        "ungrd-guide-year",
+        "ungrd-guide-language",
+        "nist-guide-year"
+      ]
+    },
+    {
+      "claim": {
+        "subject": "NIST SP 800-34 Revision 1",
+        "field": "publication year",
+        "value": "2010",
+        "unit": "count",
+        "as_of": "2026-12-25",
+        "citations": [
+          "ungrd-guide-year"
+        ]
+      },
+      "verdict": "citation_mismatch",
+      "candidate_citations": [
+        "nist-guide-year",
+        "ungrd-guide-year"
+      ]
+    }
+  ]
+}

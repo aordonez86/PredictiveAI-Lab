@@ -1,0 +1,38 @@
+{
+  "retrieved": "2026-12-25",
+  "snapshot_sha256": "9888320fe478e1b393e599c4e73f49c872da3dc9d32b943ad3adfea4dd916934",
+  "source_response_sha256": {
+    "nasa-cat": "4fe9b12f29276a58ca76d568629864489a3b5d8a6b74a5884f82542ab3651a8e",
+    "sgc-agg": "2183743e9c3034d099291ccb2978049cd73227b1dba43ee9a0cc44d06269bc43",
+    "nasa-count": "45f9f5b92bbf3a8d2b431c085a1d04a787786aa53903a032133c6c7e454fa707",
+    "sgc-count": "e0d48463c81b2a2ba1aa9a8c22f0d015e2c20beaba7f55c6bc37b063445d3465"
+  },
+  "nasa": {
+    "attribution": "NASA Goddard Space Flight Center, COOLR",
+    "endpoint": "https://gis.earthdata.nasa.gov/portal/rest/services/Landslides/COOLR_Reports_Points/FeatureServer/0/query",
+    "query": {
+      "where": "country_code='CO' OR country_name='Colombia'",
+      "outFields": "event_date,admin_division_name,landslide_trigger,event_import_source,landslide_category",
+      "returnGeometry": "false",
+      "f": "json",
+      "resultRecordCount": 2000,
+      "orderByFields": "event_date ASC"
+    },
+    "data_use": "NASA Earthdata data use guidance; aggregate counts only, third-party source material not redistributed",
+    "source": "https://gis.earthdata.nasa.gov/portal/rest/services/Landslides/COOLR_Reports_Points/FeatureServer/0"
+  },
+  "sgc": {
+    "attribution": "Servicio Geológico Colombiano",
+    "endpoint": "https://services1.arcgis.com/Og2nrTKe5bptW02d/arcgis/rest/services/Inventario_de_movimientos_en_masa/FeatureServer/0/query",
+    "query": {
+      "where": "1=1",
+      "groupByFieldsForStatistics": "TIPO",
+      "outStatistics": "[{\"statisticType\": \"count\", \"onStatisticField\": \"FID\", \"outStatisticFieldName\": \"n\"}]",
+      "returnGeometry": "false",
+      "f": "json"
+    },
+    "catalog": "https://www.datos.gov.co/d/ix2x-srre",
+    "license": "CC BY 4.0 (federated catalog metadata)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "nasa_total": 503,
+  "sgc_total": 6826,
+  "nasa_by_import_source": {
+    "Combeima": {
+      "years": {
+        "2006": 3,
+        "2007": 2,
+        "2008": 12,
+        "2009": 101,
+        "2010": 23,
+        "2011": 37,
+        "2012": 164,
+        "2013": 1,
+        "2014": 13,
+        "2015": 10
+      },
+      "departments": {
+        "Tolima": 366
+      },
+      "triggers": {
+        "unknown": 366
+      },
+      "categories": {
+        "complex": 7,
+        "rotational_slide": 166,
+        "translational_slide": 19,
+        "unknown": 174
+      }
+    },
+    "GLC": {
+      "years": {
+        "1985": 1,
+        "2007": 3,
+        "2008": 9,
+        "2009": 2,
+        "2010": 23,
+        "2011": 39,
+        "2012": 5,
+        "2013": 2,
+        "2014": 8,
+        "2015": 4,
+        "2016": 9,
+        "2017": 3,
+        "2018": 15,
+        "2019": 2,
+        "2023": 2
+      },
+      "departments": {
+        "Antioquia": 27,
+        "Bolívar": 1,
+        "Boyacá": 3,
+        "Caldas": 14,
+        "Caquetá": 3,
+        "Cauca": 7,
+        "Cesar": 1,
+        "Chocó": 3,
+        "Cundinamarca": 7,
+        "Córdoba": 3,
+        "Distrito Capital de Bogotá": 4,
+        "Huila": 6,
+        "Magdalena": 3,
+        "Meta": 1,
+        "Nariño": 7,
+        "Norte de Santander": 5,
+        "Putumayo": 1,
+        "Quindío": 1,
+        "Risaralda": 4,
+        "Santander": 13,
+        "Sucre": 1,
+        "Tolima": 4,
+        "Valle del Cauca": 6,
+        "unknown": 2
+      },
+      "triggers": {
+        "other reported trigger": 4,
+        "rain-related reported trigger": 114,
+        "unknown": 9
+      },
+      "categories": {
+        "Landslide": 2,
+        "complex": 4,
+        "debris_flow": 2,
+        "lahar": 1,
+        "landslide": 85,
+        "mudslide": 28,
+        "rock_fall": 3,
+        "unknown": 2
+      }
+    },
+    "LRC": {
+      "years": {
+        "2017": 1,
+        "2018": 2,
+        "2019": 5,
+        "2020": 2
+      },
+      "departments": {
+        "Antioquia": 3,
+        "Cauca": 1,
+        "Cundinamarca": 3,
+        "Putumayo": 1,
+        "Quindío": 1,
+        "Tolima": 1
+      },
+      "triggers": {
+        "rain-related reported trigger": 10
+      },
+      "categories": {
+        "debris_flow": 1,
+        "landslide": 9
+      }
+    }
+  },
+  "sgc_types": {
+    "Caida": 1196,
+    "Deformaciones gravitacionales": 8,
+    "Deslizamiento": 3900,
+    "Flujo": 1064,
+    "Propagación lateral": 4,
+    "Reptación": 595,
+    "Volcamiento": 59
+  }
+}

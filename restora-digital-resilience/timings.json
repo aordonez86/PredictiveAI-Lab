@@ -1,0 +1,9 @@
+{
+  "measurement": "local wall-clock elapsed milliseconds per restore, includes verification and file writes; not reproducible exact",
+  "samples_per_policy": 100,
+  "median_ms": {
+    "presence_only": 1.1077819999769645,
+    "verified_primary": 1.109890499989774,
+    "verified_redundant": 1.2417230000068002
+  }
+}

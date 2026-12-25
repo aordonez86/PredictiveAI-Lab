@@ -159,3 +159,6 @@ Select a project below and follow its README to install and reproduce its result
 | [RIVUS](rivus-hydrological-intelligence/) | Civil hydrological review | Historical IDEAM observations, quantile regression, conformalized intervals and chronological evaluation | Research MVP v1.0 |
 | [PROVIS](provis-humanitarian-supply/) | Civil humanitarian supply assurance | Synthetic perishable inventory, FEFO, integer policy search and paired Monte Carlo | Research MVP v1.0 |
 | [LUCENT](lucent-accessibility/) | Civil emergency information accessibility | TypeScript design-token audit, WCAG contrast, color-use review and palette search | Research MVP v1.0 |
+| [EVIDENS](evidens-trusted-intelligence/) | Civil information assurance | Structured citation entailment checks, lexical retrieval, provenance and controlled fixtures | Research MVP v1.0 |
+| [RESTORA](restora-digital-resilience/) | Civil digital resilience | SHA-256 manifests, isolated synthetic restoration, redundant-copy audit and measured timings | Research MVP v1.0 |
+| [TERRAE](terrae-landslide-intelligence/) | Civil hazard evidence quality | Public NASA and SGC aggregated catalogs, reporting sensitivity, missingness and concentration audit | Research MVP v1.0 |

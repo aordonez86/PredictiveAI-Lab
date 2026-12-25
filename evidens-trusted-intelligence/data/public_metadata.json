@@ -1,0 +1,5 @@
+[
+  {"id":"ungrd-guide-year","subject":"UNGRD community risk guide","field":"publication year","value":"2013","unit":"count","valid_from":"2013-01-01","valid_until":null,"source":"https://repositorio.gestiondelriesgo.gov.co/handle/20.500.11762/157"},
+  {"id":"ungrd-guide-language","subject":"UNGRD community risk guide","field":"language","value":"Spanish","unit":"text","valid_from":"2013-01-01","valid_until":null,"source":"https://repositorio.gestiondelriesgo.gov.co/handle/20.500.11762/157"},
+  {"id":"nist-guide-year","subject":"NIST SP 800-34 Revision 1","field":"publication year","value":"2010","unit":"count","valid_from":"2010-05-01","valid_until":null,"source":"https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"}
+]
