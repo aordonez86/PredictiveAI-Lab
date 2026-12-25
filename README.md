@@ -162,3 +162,6 @@ Select a project below and follow its README to install and reproduce its result
 | [EVIDENS](evidens-trusted-intelligence/) | Civil information assurance | Structured citation entailment checks, lexical retrieval, provenance and controlled fixtures | Research MVP v1.0 |
 | [RESTORA](restora-digital-resilience/) | Civil digital resilience | SHA-256 manifests, isolated synthetic restoration, redundant-copy audit and measured timings | Research MVP v1.0 |
 | [TERRAE](terrae-landslide-intelligence/) | Civil hazard evidence quality | Public NASA and SGC aggregated catalogs, reporting sensitivity, missingness and concentration audit | Research MVP v1.0 |
+| [BOMSAFE](bomsafe-supply-chain/) | Civil software supply-chain assurance | CycloneDX semantic profile, graph reachability and controlled inventory defect evaluation | Research MVP v1.0 |
+| [MOSAIC](mosaic-imagery-quality/) | Civil satellite observation quality | Synthetic SCL mask dilation, coverage and contamination tradeoffs | Research MVP v1.0 |
+| [CALORIS](caloris-climate-resilience/) | Civil climate resilience | NASA POWER snapshots, chronological seasonal quantiles and controlled anomaly evaluation | Research MVP v1.0 |

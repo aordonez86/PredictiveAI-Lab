@@ -1,0 +1,49 @@
+name: Protective quality research
+on:
+  push:
+    paths:
+      - 'bomsafe-supply-chain/**'
+      - 'mosaic-imagery-quality/**'
+      - 'caloris-climate-resilience/**'
+      - 'scripts/render_protective_quality.py'
+      - 'scripts/render_evidence_resilience_dashboards.py'
+      - '.github/workflows/protective-quality.yml'
+  pull_request:
+    paths:
+      - 'bomsafe-supply-chain/**'
+      - 'mosaic-imagery-quality/**'
+      - 'caloris-climate-resilience/**'
+      - 'scripts/render_protective_quality.py'
+      - 'scripts/render_evidence_resilience_dashboards.py'
+      - '.github/workflows/protective-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: bomsafe-supply-chain
+            module: bomsafe.py
+          - project: mosaic-imagery-quality
+            module: mosaic.py
+          - project: caloris-climate-resilience
+            module: caloris.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and reproduce
+        working-directory: ${{ matrix.project }}
+        run: |
+          python -m unittest -v
+          python -m compileall -q .
+          python '${{ matrix.module }}'
+          python ../scripts/render_protective_quality.py '${{ matrix.project }}'
+          python -m json.tool results.json >/dev/null
+          git diff --exit-code results.json index.html

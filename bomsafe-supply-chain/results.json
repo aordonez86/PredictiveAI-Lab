@@ -1,0 +1,45 @@
+{
+  "evidence": "synthetic controlled documents",
+  "cases": [
+    {
+      "case": "clean",
+      "documents": 50,
+      "flagged": 0
+    },
+    {
+      "case": "duplicate",
+      "documents": 50,
+      "flagged": 50
+    },
+    {
+      "case": "dangling",
+      "documents": 50,
+      "flagged": 50
+    },
+    {
+      "case": "license",
+      "documents": 50,
+      "flagged": 50
+    },
+    {
+      "case": "row",
+      "documents": 50,
+      "flagged": 50
+    },
+    {
+      "case": "orphan",
+      "documents": 50,
+      "flagged": 50
+    },
+    {
+      "case": "version",
+      "documents": 50,
+      "flagged": 50
+    }
+  ],
+  "documents": 350,
+  "false_positives": 0,
+  "defects_detected": 300,
+  "defective_documents": 300,
+  "header_only_defects_detected": 0
+}

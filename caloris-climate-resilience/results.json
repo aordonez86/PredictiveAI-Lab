@@ -1,0 +1,147 @@
+{
+  "evidence": "synthetic seasonal temperature series with injected warm anomalies",
+  "series": 10,
+  "scored_days": 10753,
+  "missing_or_invalid_days": 207,
+  "policies": {
+    "monthly": {
+      "tp": 417,
+      "fp": 510,
+      "fn": 13,
+      "tn": 9813,
+      "recall": 0.969767,
+      "false_positive_rate": 0.049404
+    },
+    "global": {
+      "tp": 189,
+      "fp": 517,
+      "fn": 241,
+      "tn": 9806,
+      "recall": 0.439535,
+      "false_positive_rate": 0.050082
+    }
+  },
+  "historical_evidence": "NASA POWER MERRA-2 city-region grid samples, no event labels",
+  "historical": [
+    {
+      "city_grid_sample": "barranquilla",
+      "records": 5844,
+      "sha256": "3c280bfb2acad47a48bd84cc2189ad2ca3220c2f21a671fa1ade5399220482f9",
+      "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX&community=RE&longitude=-74.8&latitude=10.98&start=20100101&end=20251231&format=JSON",
+      "cutoff": "2023-01-01",
+      "reference_counts": {
+        "1": 403,
+        "2": 367,
+        "3": 403,
+        "4": 390,
+        "5": 403,
+        "6": 390,
+        "7": 403,
+        "8": 403,
+        "9": 390,
+        "10": 403,
+        "11": 390,
+        "12": 403
+      },
+      "threshold_c": {
+        "1": 31.579,
+        "2": 32.14,
+        "3": 32.423,
+        "4": 32.781,
+        "5": 32.709,
+        "6": 32.964,
+        "7": 32.919,
+        "8": 32.908,
+        "9": 32.1585,
+        "10": 32.157,
+        "11": 31.6665,
+        "12": 31.719
+      },
+      "missing_or_invalid": 0,
+      "insufficient_reference": 0,
+      "scored": 1096,
+      "monthly_flags": 113,
+      "global_flags": 96
+    },
+    {
+      "city_grid_sample": "bogota",
+      "records": 5844,
+      "sha256": "e4d6dbab79b85d1fb602dedcbbfd0979c2e6bd71d98791caf8df8f293b6836eb",
+      "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX&community=RE&longitude=-74.08&latitude=4.71&start=20100101&end=20251231&format=JSON",
+      "cutoff": "2023-01-01",
+      "reference_counts": {
+        "1": 403,
+        "2": 367,
+        "3": 403,
+        "4": 390,
+        "5": 403,
+        "6": 390,
+        "7": 403,
+        "8": 403,
+        "9": 390,
+        "10": 403,
+        "11": 390,
+        "12": 403
+      },
+      "threshold_c": {
+        "1": 28.896,
+        "2": 28.971,
+        "3": 28.005,
+        "4": 26.05,
+        "5": 25.559,
+        "6": 24.5155,
+        "7": 24.86,
+        "8": 25.899,
+        "9": 26.38,
+        "10": 26.32,
+        "11": 24.8855,
+        "12": 26.609
+      },
+      "missing_or_invalid": 0,
+      "insufficient_reference": 0,
+      "scored": 1096,
+      "monthly_flags": 81,
+      "global_flags": 70
+    },
+    {
+      "city_grid_sample": "cali",
+      "records": 5844,
+      "sha256": "f050a75be8da452e18570a16ed708fe8a454cd05e708badc9688aaf7875e1513",
+      "source_url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX&community=RE&longitude=-76.53&latitude=3.45&start=20100101&end=20251231&format=JSON",
+      "cutoff": "2023-01-01",
+      "reference_counts": {
+        "1": 403,
+        "2": 367,
+        "3": 403,
+        "4": 390,
+        "5": 403,
+        "6": 390,
+        "7": 403,
+        "8": 403,
+        "9": 390,
+        "10": 403,
+        "11": 390,
+        "12": 403
+      },
+      "threshold_c": {
+        "1": 24.957,
+        "2": 24.78,
+        "3": 24.208,
+        "4": 23.4875,
+        "5": 23.233,
+        "6": 22.602,
+        "7": 23.008,
+        "8": 23.867,
+        "9": 24.441,
+        "10": 23.777,
+        "11": 22.6905,
+        "12": 23.561
+      },
+      "missing_or_invalid": 0,
+      "insufficient_reference": 0,
+      "scored": 1096,
+      "monthly_flags": 113,
+      "global_flags": 114
+    }
+  ]
+}

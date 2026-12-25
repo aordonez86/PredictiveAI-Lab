@@ -1,0 +1,60 @@
+{
+  "evidence": "synthetic SCL-like scenes and stipulated contamination truth",
+  "scenes": 120,
+  "policies": [
+    {
+      "regime": "sparse",
+      "radius": 0,
+      "pixels": 61440,
+      "kept": 58741,
+      "contaminated_kept": 1508,
+      "clean_rejected": 0,
+      "contamination_fraction": 0.025672
+    },
+    {
+      "regime": "sparse",
+      "radius": 1,
+      "pixels": 61440,
+      "kept": 57332,
+      "contaminated_kept": 375,
+      "clean_rejected": 276,
+      "contamination_fraction": 0.006541
+    },
+    {
+      "regime": "sparse",
+      "radius": 2,
+      "pixels": 61440,
+      "kept": 55507,
+      "contaminated_kept": 0,
+      "clean_rejected": 1726,
+      "contamination_fraction": 0.0
+    },
+    {
+      "regime": "dense",
+      "radius": 0,
+      "pixels": 61440,
+      "kept": 54596,
+      "contaminated_kept": 4978,
+      "clean_rejected": 0,
+      "contamination_fraction": 0.091179
+    },
+    {
+      "regime": "dense",
+      "radius": 1,
+      "pixels": 61440,
+      "kept": 49821,
+      "contaminated_kept": 1174,
+      "clean_rejected": 971,
+      "contamination_fraction": 0.023564
+    },
+    {
+      "regime": "dense",
+      "radius": 2,
+      "pixels": 61440,
+      "kept": 44283,
+      "contaminated_kept": 0,
+      "clean_rejected": 5335,
+      "contamination_fraction": 0.0
+    }
+  ]
+}
