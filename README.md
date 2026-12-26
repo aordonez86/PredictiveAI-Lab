@@ -165,3 +165,6 @@ Select a project below and follow its README to install and reproduce its result
 | [BOMSAFE](bomsafe-supply-chain/) | Civil software supply-chain assurance | CycloneDX semantic profile, graph reachability and controlled inventory defect evaluation | Research MVP v1.0 |
 | [MOSAIC](mosaic-imagery-quality/) | Civil satellite observation quality | Synthetic SCL mask dilation, coverage and contamination tradeoffs | Research MVP v1.0 |
 | [CALORIS](caloris-climate-resilience/) | Civil climate resilience | NASA POWER snapshots, chronological seasonal quantiles and controlled anomaly evaluation | Research MVP v1.0 |
+| [METRON](metron-uncertainty/) | Civil measurement assurance | C++20 Monte Carlo, covariance propagation, exact moments and independent interval coverage | Research MVP v1.0 |
+| [PROVENIA](provenia-provenance/) | Civil software provenance assurance | Ed25519 signatures, SHA-256, explicit trust policy and paired synthetic verification | Research MVP v1.0 |
+| [PRIVATA](privata-differential-privacy/) | Civil statistical privacy | Synthetic Laplace mechanism, fixed-point privacy-budget accounting and utility evaluation | Research MVP v1.0 |

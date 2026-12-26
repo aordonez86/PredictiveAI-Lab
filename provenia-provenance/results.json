@@ -1,0 +1,54 @@
+{
+  "evidence": "synthetic signed artifacts; ephemeral demonstration keys",
+  "cases": 300,
+  "outcomes": [
+    {
+      "case": "clean",
+      "cases": 50,
+      "decisions": {
+        "accepted": 50
+      },
+      "digest_only_accepted": 50
+    },
+    {
+      "case": "wrong_builder",
+      "cases": 50,
+      "decisions": {
+        "policy_mismatch": 50
+      },
+      "digest_only_accepted": 50
+    },
+    {
+      "case": "wrong_revision",
+      "cases": 50,
+      "decisions": {
+        "policy_mismatch": 50
+      },
+      "digest_only_accepted": 50
+    },
+    {
+      "case": "untrusted_signer",
+      "cases": 50,
+      "decisions": {
+        "invalid_signature_or_claim": 50
+      },
+      "digest_only_accepted": 50
+    },
+    {
+      "case": "changed_artifact",
+      "cases": 50,
+      "decisions": {
+        "digest_mismatch": 50
+      },
+      "digest_only_accepted": 0
+    },
+    {
+      "case": "changed_claim",
+      "cases": 50,
+      "decisions": {
+        "invalid_signature_or_claim": 50
+      },
+      "digest_only_accepted": 50
+    }
+  ]
+}

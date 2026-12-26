@@ -1,0 +1,54 @@
+name: Civil assurance laboratories
+on:
+  push:
+    paths:
+      - 'metron-uncertainty/**'
+      - 'provenia-provenance/**'
+      - 'privata-differential-privacy/**'
+      - 'scripts/render_assurance_labs.py'
+      - 'scripts/render_evidence_resilience_dashboards.py'
+      - '.github/workflows/assurance-labs.yml'
+  pull_request:
+    paths:
+      - 'metron-uncertainty/**'
+      - 'provenia-provenance/**'
+      - 'privata-differential-privacy/**'
+      - 'scripts/render_assurance_labs.py'
+      - 'scripts/render_evidence_resilience_dashboards.py'
+      - '.github/workflows/assurance-labs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: metron-uncertainty
+            module: metron.py
+          - project: provenia-provenance
+            module: provenia.py
+          - project: privata-differential-privacy
+            module: privata.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and check dependencies
+        working-directory: ${{ matrix.project }}
+        run: |
+          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+          python -m pip check
+      - name: Test and reproduce
+        working-directory: ${{ matrix.project }}
+        run: |
+          python -m unittest -v
+          python -m compileall -q .
+          python '${{ matrix.module }}'
+          python ../scripts/render_assurance_labs.py '${{ matrix.project }}'
+          python -m json.tool results.json >/dev/null
+          git diff --exit-code results.json index.html

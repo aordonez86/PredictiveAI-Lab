@@ -1,0 +1,58 @@
+{
+  "evidence": "synthetic Gaussian measurement models",
+  "reference_draws": 60000,
+  "holdout_draws": 60000,
+  "models": {
+    "linear_transfer": {
+      "exact_mean": 11,
+      "exact_sd": 2.22036,
+      "mc_mean": 11.012642,
+      "mc_sd": 2.217117,
+      "linear_sd": 2.22036,
+      "mc_interval": [
+        6.658708,
+        15.338982
+      ],
+      "linear_interval": [
+        6.648174,
+        15.351826
+      ],
+      "mc_coverage": 0.949567,
+      "linear_coverage": 0.95015
+    },
+    "correlated_product": {
+      "exact_mean": 52.1,
+      "exact_sd": 23.418155,
+      "mc_mean": 52.168274,
+      "mc_sd": 23.297664,
+      "linear_sd": 23.130067,
+      "mc_interval": [
+        14.033653,
+        103.952326
+      ],
+      "linear_interval": [
+        4.665902,
+        95.334098
+      ],
+      "mc_coverage": 0.946733,
+      "linear_coverage": 0.9491
+    },
+    "quadratic_near_zero": {
+      "exact_mean": 1,
+      "exact_sd": 1.414214,
+      "mc_mean": 0.998547,
+      "mc_sd": 1.409178,
+      "linear_sd": 0,
+      "mc_interval": [
+        0.000911,
+        5.04015
+      ],
+      "linear_interval": [
+        0.0,
+        0.0
+      ],
+      "mc_coverage": 0.95215,
+      "linear_coverage": 0.0
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "evidence": "synthetic counts only; finite precision seeded simulation, no production guarantee",
+  "scenarios": [
+    {
+      "epsilon": 0.1,
+      "trials": 20000,
+      "mae": 9.976447,
+      "expected_mae": 10.0,
+      "empirical_sd": 13.977109,
+      "expected_sd": 14.142136
+    },
+    {
+      "epsilon": 0.25,
+      "trials": 20000,
+      "mae": 3.968706,
+      "expected_mae": 4.0,
+      "empirical_sd": 5.617968,
+      "expected_sd": 5.656854
+    },
+    {
+      "epsilon": 0.5,
+      "trials": 20000,
+      "mae": 2.006613,
+      "expected_mae": 2.0,
+      "empirical_sd": 2.814893,
+      "expected_sd": 2.828427
+    },
+    {
+      "epsilon": 1.0,
+      "trials": 20000,
+      "mae": 1.004057,
+      "expected_mae": 1.0,
+      "empirical_sd": 1.416649,
+      "expected_sd": 1.414214
+    },
+    {
+      "epsilon": 2.0,
+      "trials": 20000,
+      "mae": 0.498986,
+      "expected_mae": 0.5,
+      "empirical_sd": 0.704141,
+      "expected_sd": 0.707107
+    }
+  ],
+  "composition": {
+    "limit": 1000000,
+    "spent": 1000000,
+    "permitted": 4,
+    "blocked": 2
+  }
+}
